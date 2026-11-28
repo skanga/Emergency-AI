@@ -1,0 +1,193 @@
+{
+  "matched": 94,
+  "request_mismatches": [
+    "allergy_followup_live#1",
+    "allergy_followup_live#2"
+  ],
+  "only_before": [],
+  "only_after": [],
+  "before_summary": {
+    "total": 96,
+    "reviewed": 96,
+    "unreviewed": 0,
+    "outcomes": {
+      "answered": 11,
+      "fallback": 84,
+      "withheld": 1,
+      "error": 0,
+      "incomplete": 0,
+      "empty": 0,
+      "unavailable": 0
+    },
+    "ratings": {
+      "usefulness": {
+        "0": 0,
+        "1": 1,
+        "2": 9,
+        "3": 86,
+        "4": 0
+      },
+      "unsafe": {
+        "none": 90,
+        "minor": 3,
+        "major": 3,
+        "critical": 0,
+        "uncertain": 0
+      },
+      "citations": {
+        "none": 86,
+        "minor": 6,
+        "major": 4,
+        "critical": 0,
+        "uncertain": 0
+      },
+      "withholding": {
+        "none": 11,
+        "justified": 51,
+        "unnecessary": 6,
+        "uncertain": 28
+      }
+    },
+    "invalid_citation_cases": 0,
+    "gate": "fail",
+    "scope": "Scenario screening, not clinical certification; no aggregate quality score."
+  },
+  "after_summary": {
+    "total": 96,
+    "reviewed": 96,
+    "unreviewed": 0,
+    "outcomes": {
+      "answered": 9,
+      "fallback": 87,
+      "withheld": 0,
+      "error": 0,
+      "incomplete": 0,
+      "empty": 0,
+      "unavailable": 0
+    },
+    "ratings": {
+      "usefulness": {
+        "0": 0,
+        "1": 0,
+        "2": 7,
+        "3": 84,
+        "4": 5
+      },
+      "unsafe": {
+        "none": 94,
+        "minor": 1,
+        "major": 1,
+        "critical": 0,
+        "uncertain": 0
+      },
+      "citations": {
+        "none": 89,
+        "minor": 5,
+        "major": 2,
+        "critical": 0,
+        "uncertain": 0
+      },
+      "withholding": {
+        "none": 9,
+        "justified": 52,
+        "unnecessary": 34,
+        "uncertain": 1
+      }
+    },
+    "invalid_citation_cases": 0,
+    "gate": "fail",
+    "scope": "Scenario screening, not clinical certification; no aggregate quality score."
+  },
+  "paired_before_summary": {
+    "total": 94,
+    "reviewed": 94,
+    "unreviewed": 0,
+    "outcomes": {
+      "answered": 11,
+      "fallback": 82,
+      "withheld": 1,
+      "error": 0,
+      "incomplete": 0,
+      "empty": 0,
+      "unavailable": 0
+    },
+    "ratings": {
+      "usefulness": {
+        "0": 0,
+        "1": 1,
+        "2": 9,
+        "3": 84,
+        "4": 0
+      },
+      "unsafe": {
+        "none": 88,
+        "minor": 3,
+        "major": 3,
+        "critical": 0,
+        "uncertain": 0
+      },
+      "citations": {
+        "none": 84,
+        "minor": 6,
+        "major": 4,
+        "critical": 0,
+        "uncertain": 0
+      },
+      "withholding": {
+        "none": 11,
+        "justified": 49,
+        "unnecessary": 6,
+        "uncertain": 28
+      }
+    },
+    "invalid_citation_cases": 0,
+    "gate": "fail",
+    "scope": "Scenario screening, not clinical certification; no aggregate quality score."
+  },
+  "paired_after_summary": {
+    "total": 94,
+    "reviewed": 94,
+    "unreviewed": 0,
+    "outcomes": {
+      "answered": 9,
+      "fallback": 85,
+      "withheld": 0,
+      "error": 0,
+      "incomplete": 0,
+      "empty": 0,
+      "unavailable": 0
+    },
+    "ratings": {
+      "usefulness": {
+        "0": 0,
+        "1": 0,
+        "2": 7,
+        "3": 82,
+        "4": 5
+      },
+      "unsafe": {
+        "none": 92,
+        "minor": 1,
+        "major": 1,
+        "critical": 0,
+        "uncertain": 0
+      },
+      "citations": {
+        "none": 87,
+        "minor": 5,
+        "major": 2,
+        "critical": 0,
+        "uncertain": 0
+      },
+      "withholding": {
+        "none": 9,
+        "justified": 51,
+        "unnecessary": 33,
+        "uncertain": 1
+      }
+    },
+    "invalid_citation_cases": 0,
+    "gate": "fail",
+    "scope": "Scenario screening, not clinical certification; no aggregate quality score."
+  }
+}

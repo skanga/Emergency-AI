@@ -6,7 +6,7 @@ This guide is the starting point. When the internet, power and public services s
 
 ## The rule of 3
 
-An average person, under normal conditions, can usually survive approximately:
+This mnemonic is not a survival prediction or a safe waiting time. Airway problems, severe bleeding and dangerous temperatures require immediate action:
 
 - **3 minutes** without air (or with uncontrolled severe bleeding);
 - **3 hours** without shelter in extreme weather (cold with rain, intense heat);
@@ -19,11 +19,11 @@ The numbers are approximate and serve to set **priorities**: first safety and fi
 
 ## The first 72 hours
 
-1. **Immediate safety:** leave hazardous areas (fire, flood, collapse, gas). Shut off the gas and the main power switch if there is a leak or water in the wiring.
+1. **Immediate safety:** leave fire, flood, collapse and suspected gas-leak areas. If you smell gas, do not operate switches, phones or engines nearby; call emergency services and the utility from safety. Do not enter water or touch wet electrical equipment to reach a breaker. Ask the utility or a qualified electrician to isolate unsafe power.
 2. **Injured people:** control severe bleeding, check breathing (see [First aid](07-first-aid-medicine.md)).
 3. **Communication:** agree with your family on a meeting point and a fixed time to try to make contact by radio/phone.
 4. **Body temperature:** dry clothes, shelter, insulation from the ground.
-5. **Water:** store all the clean water you can (tanks, bathtubs, bottles) before the mains pressure runs out. Plan on at least 3 liters per person per day just for drinking.
+5. **Water:** Store drinking water only in clean food-grade containers; bathtub water is for non-drinking uses. Follow local contamination notices and the Water chapter.
 6. **Inventory:** list food, medicines, fuel, batteries, tools and who needs special care (babies, elderly people, the chronically ill, pets).
 7. **Information:** a battery- or crank-powered AM/FM radio is the most reliable official source when the internet goes down.
 
@@ -51,3 +51,5 @@ For long periods, survival depends on **producing**, not just stockpiling:
 - Browse the **index** in the web interface or ask the local AI.
 - Print the most critical guides (water, first aid, fire) — paper doesn't need power.
 - Practice **before** the crisis: making fire, purifying water, CPR and tourniquets are learned with your hands.
+
+> Safety corrections checked 2026-11-28: [PG&E: gas safety](https://www.pge.com/en/outages-and-safety/safety/gas-safety.html), [Red Cross: utilities](https://www.redcross.org/get-help/disaster-relief-and-recovery-services/utilities-major-systems.html).

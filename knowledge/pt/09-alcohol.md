@@ -1,100 +1,39 @@
-# Álcool: fermentação, destilação e usos (antisséptico e combustível)
+# Álcool: usos, limites de produção e segurança
 
-O álcool etílico (etanol) serve como **antisséptico**, **combustível** para lamparinas e fogareiros, **solvente** para extratos e **conservante**. Pode ser produzido a partir de qualquer açúcar ou amido.
+Etanol pode ser usado em bebidas, antissépticos, solventes e combustíveis, mas **esses produtos não são intercambiáveis**. Ingredientes, pureza, concentração e finalidade importam. Nunca beba combustível, álcool industrial, desnaturado, isopropílico ou antisséptico para mãos. Nunca use álcool não identificado na pele.
 
-> ⚠️ **Legalidade:** em muitos países a destilação doméstica é proibida ou exige licença/registro (no Brasil, a produção comercial de destilados exige registro no Ministério da Agricultura; nos EUA, destilar sem licença federal é ilegal). Verifique a lei local. Em situação de emergência real, siga as regras de segurança abaixo.
->
-> ⚠️ **Segurança:** vapor de álcool é **muito inflamável**. Destilação mal feita pode causar incêndio e explosão. Nunca destile em local fechado, nunca use chama aberta perto da saída do destilado, e nunca beba álcool de origem ou pureza desconhecida.
+## Fermentação e destilação: o que não comprovam
 
-## 1. Fermentação (fazer o "mosto" ou "vinho")
+A fermentação transforma açúcares em etanol e dióxido de carbono. Não produz antisséptico verificado nem comprova a segurança de uma bebida. Use processo alimentício validado para os ingredientes específicos; receita improvisada de mosto, tempo de borbulhamento ou aparência clara não são testes de segurança. A fermentação libera gás: não deve ocorrer em recipiente selado sem alívio de pressão adequado.
 
-A levedura transforma açúcar em álcool e gás carbônico.
+A destilação concentra substâncias voláteis. Exige operadores capacitados, equipamento adequado, ventilação, controle de incêndio, testes de qualidade e cumprimento da legislação local. Este guia não é um procedimento para construir ou operar um destilador.
 
-### Ingredientes (exemplo para ~20 L)
+**Descartar volume fixo de “cabeças”, coletar em determinada faixa de temperatura, cheiro limpo, sabor ou teste de chama não comprovam pureza nem excluem metanol.** Não libere um lote para beber ou usar na pele com esses atalhos. Intoxicação por metanol pode causar cegueira e morte. Os sintomas podem demorar; em caso de suspeita, procure emergência médica imediatamente e descreva o produto consumido. Não espere alterações visuais nem tente antídoto caseiro.
 
-- 4 kg de açúcar (ou caldo de cana, rapadura, mel diluído, frutas maduras amassadas)
-- Água potável até completar 20 L
-- 1 pacote (~10 g) de fermento biológico seco de pão, ou fermento de cachaça/vinho; ou fermento natural/fruta madura amassada (mais lento e imprevisível)
-- Opcional: suco de 1 limão (acidez ajuda a levedura) e um punhado de feijão ou farelo (nutrientes)
+Um alcoômetro estima a concentração nas condições de calibração especificadas; não identifica metanol ou outros contaminantes. Diluir muda a concentração, não a pureza. Adicionar água não torna álcool contaminado adequado para beber ou para antissepsia.
 
-**Regra prática:** cerca de **17 g de açúcar por litro geram 1% de álcool**. 200 g/L → ~11–12% de álcool. Mais que 250 g/L costuma travar a fermentação com fermento de pão.
+> Fonte: NaTHNaC, [Methanol poisoning](https://travelhealthpro.org.uk/diseases/methanol-poisoning), orientação britânica de saúde do viajante. A fonte sustenta os limites de detecção e a urgência do atendimento, não uma receita validada de destilação.
 
-### Passos
+## Escolha o produto para a tarefa
 
-1. Dissolva o açúcar em parte da água morna; complete com água fria. A temperatura deve ficar entre **25 e 30 °C** antes de adicionar o fermento (calor acima de 35 °C mata a levedura).
-2. Coloque em balde ou bombona de grau alimentício, **cheio até 3/4**.
-3. Tampe com **airlock** (válvula de ar): mangueira saindo da tampa com a ponta mergulhada num copo de água. O gás sai e o ar não entra (evita virar vinagre).
-4. Deixe em local escuro, entre 20 e 30 °C, por **7 a 14 dias**, até parar de borbulhar e o líquido clarear.
-5. Deixe decantar e transfira só o líquido limpo (sem a borra do fundo).
-
-### A partir de amido (milho, mandioca, batata, arroz)
-
-O amido precisa virar açúcar antes:
-- **Malte:** grãos (milho, cevada) germinados e secos contêm enzimas. Cozinhe o amido em água, deixe esfriar a 63–68 °C, junte o malte moído (cerca de 20–30% do peso) e mantenha nessa temperatura por 1–2 horas. O mingau fica doce e fino. Depois esfrie e fermente.
-- A tradição indígena do cauim usa a saliva (enzimas) para isso — não recomendado por higiene.
-
-> Fonte: princípios de fermentação descritos em FAO — *Fermented fruits and vegetables: a global perspective* (1998); Appropedia — Ethanol fuel production.
-
-## 2. Destilação
-
-O álcool ferve a **78 °C**, a água a 100 °C. Aquecendo o mosto devagar, o vapor que sai primeiro é rico em álcool; ao condensar, vira destilado.
-
-### Equipamento mínimo
-
-- **Panela ou caldeira** de aço inox ou cobre com tampa vedada (use massa de farinha e água como vedação).
-- **Tubo de saída** de cobre ou inox (nunca plástico, chumbo, solda de chumbo ou zinco/galvanizado — contaminam).
-- **Serpentina/condensador:** o tubo passa por um balde de água fria (trocar a água quando esquentar).
-- **Termômetro** (ideal) e recipientes de vidro numerados para coletar.
-- **Fonte de calor** controlável, de preferência **elétrica** ou com chama bem afastada e protegida da saída do destilado.
-
-### Separação das frações (muito importante)
-
-1. **Cabeça (descarte):** os primeiros ~**50 mL para cada 20 L de mosto** (ou os primeiros 1–2% do volume). Contém metanol, acetona e acetaldeído. Cheiro de solvente/esmalte. **Descarte ou use só como combustível de lamparina ao ar livre.**
-2. **Coração:** o destilado bom, com cheiro limpo. Coleta enquanto a temperatura do vapor está entre ~78 e 92 °C.
-3. **Cauda:** quando o cheiro fica de "cachorro molhado"/óleo e o teor cai (vapor acima de ~95 °C). Separe e junte ao próximo lote para redestilar.
-
-- **Metanol** é tóxico (cegueira, morte). Mostos de **açúcar e cereais** produzem pouco; mostos de **frutas com casca e bagaço** (pectina) produzem mais. Mesmo assim, sempre descarte a cabeça.
-- **Uma destilação** em alambique simples dá cerca de 30–50% de álcool; **uma segunda destilação** do destilado (diluído a ~30%) chega a 70–85%. Colunas com recheio (palha de aço inox, anéis de cobre) chegam a ~90–95%.
-- Desligue o fogo se o fluxo virar vapor saindo pela ponta (água de resfriamento quente): o vapor de álcool pode incendiar.
-
-## 3. Medindo e diluindo
-
-- **Alcoômetro** (densímetro para álcool, Gay-Lussac) é a forma correta de medir o teor.
-- **Teste de fogo improvisado:** álcool acima de ~50% queima sozinho com chama azul; abaixo disso, molhado num pano, não sustenta a chama. É só uma indicação grosseira.
-- **Diluir:** use a fórmula **C1 × V1 = C2 × V2**.
-  - Exemplo: para fazer 1 L de álcool 70% a partir de álcool 92%: V1 = 70 × 1000 ÷ 92 ≈ **760 mL de álcool 92% + água fervida até completar 1 L**.
-
-## 4. Usos
-
-### Antisséptico (pele e superfícies)
-
-- **Álcool 60–80% é mais eficaz que álcool 95%** como desinfetante (a água ajuda a desnaturar as proteínas dos microrganismos). O padrão é **70%**.
-- Não funciona bem em superfícies sujas: limpe primeiro com água e sabão.
-- Não esteriliza (não mata esporos). Para instrumentos, prefira ferver por 20 minutos.
-
-### Fórmula de antisséptico para as mãos da OMS (para 10 L)
-
-| Ingrediente | Quantidade |
+| Tarefa | Ação mais segura e limite |
 |---|---|
-| Etanol 96% | 8.333 mL |
-| Peróxido de hidrogênio (água oxigenada) 3% | 417 mL |
-| Glicerina (glicerol) 98% | 145 mL |
-| Água destilada ou fervida e fria | até completar 10.000 mL |
+| Beber | Use apenas bebida regulamentada de fonte confiável. Diluição ou teste sensorial não torna seguro um destilado caseiro desconhecido. |
+| Higiene das mãos | Prefira água limpa e sabão por pelo menos 20 segundos. Sem eles, use antisséptico para mãos rotulado com pelo menos 60% de álcool; cubra todas as superfícies e esfregue até secar. Lave mãos visivelmente sujas ou engorduradas. |
+| Antissepsia da pele | Use produto rotulado para essa aplicação na pele. Não despeje álcool em feridas abertas; veja [Primeiros socorros](07-first-aid-medicine.md). |
+| Superfícies duras | Limpe primeiro; depois siga o rótulo do desinfetante quanto à superfície, concentração e tempo de contato úmido. Antisséptico para mãos não é desinfetante universal de superfícies. |
+| Instrumentos médicos | Álcool não elimina esporos bacterianos e não esteriliza. Fervura não substitui esterilização validada. Instrumentos que entram em tecido estéril ou vasos sanguíneos exigem material estéril de uso único ou reprocessamento profissional por método validado. Não realize procedimento invasivo com instrumentos improvisados. |
 
-Concentração final: etanol 80%, glicerol 1,45%, peróxido 0,125%. Deixe repousar 72 horas antes do uso (elimina esporos eventualmente presentes). Para quantidades menores, divida tudo por 10 (1 L).
+> Fontes: [FDA, Safely Using Hand Sanitizer](https://www.fda.gov/consumers/consumer-updates/safely-using-hand-sanitizer); CDC, *Guideline for Disinfection and Sterilization in Healthcare Facilities* (2008), [Chemical disinfectants—Alcohol](https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/chemical-disinfectants.html) e [recomendações, seções 2–3](https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/summary-recommendations.html). A regulação da FDA é específica dos EUA; em outros países, use produtos autorizados localmente.
 
-> Fonte: WHO — *Guide to Local Production: WHO-recommended Handrub Formulations* (2010). https://www.who.int/publications/i/item/WHO-IER-PSP-2010.5
+## Produção de antisséptico da OMS: escopo profissional
 
-### Combustível
+O *Guide to Local Production: WHO-recommended Handrub Formulations* (2010) da OMS descreve produção local controlada para serviços de saúde. Não é método para transformar destilado caseiro em produto seguro. Exige ingredientes de qualidade documentada, medição precisa, verificação da concentração, instalações adequadas, precauções contra incêndio e rotulagem. Produtores capacitados devem seguir o **guia completo**, incluindo controle de qualidade e espera de 72 horas, e não uma receita resumida. A espera trata dos esporos na preparação/recipientes; não torna o antisséptico esterilizante de instrumentos. Para uso doméstico, obtenha produto rotulado ou use água e sabão.
 
-- **Lamparina:** frasco de vidro com tampa metálica furada e pavio de algodão. Álcool acima de ~80% queima limpo.
-- **Fogareiro de lata (alcohol stove):** duas bases de latas de alumínio encaixadas com furos na borda; queima álcool acima de ~85–90% com eficiência. Uma colher de sopa ferve um pouco de água.
-- Chama de álcool é **quase invisível de dia**. Nunca reabasteça com o fogareiro aceso ou quente.
+> Fonte: [OMS, WHO/IER/PSP/2010.5](https://www.who.int/publications/i/item/WHO-IER-PSP-2010.5).
 
-### Outros
+## Incêndio, armazenamento e combustível
 
-- **Tinturas:** ervas medicinais deixadas em álcool (40–60%) por 2–4 semanas extraem os princípios ativos (use somente ervas conhecidas).
-- **Conservante** de frutas e extratos (baunilha).
-- **Desengordurante** e limpeza de vidros.
+Álcool e seu vapor são inflamáveis. Guarde nas embalagens originais identificadas, longe de calor, chamas, crianças e alimentos. Deixe o antisséptico secar completamente antes de se aproximar de fontes de ignição. Para combustível, use apenas o especificado pelo fabricante do aparelho; não faça lamparina com pote de bebida nem use fração desconhecida de destilação como combustível. Nunca reabasteça fogareiro aceso ou quente. Siga as exigências do aparelho sobre ventilação e uso externo.
 
-> ⚠️ Nunca beba álcool produzido para combustível ou antisséptico: pode conter metanol, aditivos ou contaminantes do equipamento.
+> Verificação de fontes: **2026-11-28**. Escopo: limites de uso e retirada de atalhos de produção/pureza sem suporte. Não houve revisão independente clínica, por especialista em destilação ou por revisor nativo. Nenhum procedimento doméstico de destilação é validado aqui.

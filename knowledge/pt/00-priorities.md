@@ -6,7 +6,7 @@ Este guia é o ponto de partida. Quando a internet, a energia e os serviços par
 
 ## A regra dos 3
 
-Uma pessoa média, em condições normais, costuma sobreviver aproximadamente:
+Esta regra de memória não prevê sobrevivência nem um tempo seguro de espera. Problemas de respiração, sangramento grave e temperaturas perigosas exigem ação imediata:
 
 - **3 minutos** sem ar (ou com sangramento grave sem controle);
 - **3 horas** sem abrigo em clima extremo (frio com chuva, calor intenso);
@@ -19,11 +19,11 @@ Os números são aproximados e servem para definir **prioridades**: primeiro seg
 
 ## As primeiras 72 horas
 
-1. **Segurança imediata:** saia de áreas de risco (incêndio, enchente, desabamento, gás). Desligue o gás e a energia geral se houver vazamento ou água na instalação.
+1. **Segurança imediata:** saia de áreas de incêndio, enchente, desabamento ou suspeita de vazamento de gás. Se sentir gás, não acione interruptores, telefones ou motores nas proximidades; chame o socorro e a concessionária de um lugar seguro. Não entre na água nem toque em equipamento elétrico molhado para alcançar o disjuntor. Peça à concessionária ou a um eletricista qualificado que isole a energia insegura.
 2. **Feridos:** controle sangramentos graves, verifique respiração (veja [Primeiros socorros](07-first-aid-medicine.md)).
 3. **Comunicação:** combine com a família um ponto de encontro e um horário fixo para tentar contato por rádio/telefone.
 4. **Temperatura corporal:** roupas secas, abrigo, isolamento do chão.
-5. **Água:** armazene toda água limpa possível (caixas, banheiras, garrafas) antes que acabe a pressão da rede. Calcule no mínimo 3 litros por pessoa por dia só para beber.
+5. **Água:** Guarde água potável apenas em recipientes limpos próprios para alimentos; água da banheira é para usos não potáveis. Siga avisos locais de contaminação e o capítulo Água.
 6. **Inventário:** liste comida, remédios, combustível, pilhas, ferramentas e quem precisa de cuidados especiais (bebês, idosos, doentes crônicos, pets).
 7. **Informação:** rádio AM/FM a pilha ou dínamo é a fonte oficial mais confiável quando a internet cai.
 
@@ -51,3 +51,5 @@ Para períodos longos, a sobrevivência depende de **produzir**, não só de est
 - Navegue pelo **índice** na interface web ou pergunte à IA local.
 - Imprima os guias mais críticos (água, primeiros socorros, fogo) — papel não precisa de energia.
 - Pratique **antes** da crise: fazer fogo, purificar água, RCP e torniquete se aprendem com as mãos.
+
+> Correções de segurança verificadas 2026-11-28: [PG&E: gas safety](https://www.pge.com/en/outages-and-safety/safety/gas-safety.html), [Red Cross: utilities](https://www.redcross.org/get-help/disaster-relief-and-recovery-services/utilities-major-systems.html).

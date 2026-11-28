@@ -56,8 +56,10 @@ O chão rouba calor por condução a noite inteira. Faça uma "cama" com **pelo 
 
 ## Aquecimento seguro
 
-- Pedras aquecidas na fogueira (não use pedras de rio molhadas: podem estourar) enroladas em pano aquecem a cama.
+- Use camadas secas e isolante para dormir. Evite pedras aquecidas no fogo na cama: podem queimar a pele ou incendiar o material.
 - Garrafa de água quente dentro do saco de dormir.
-- Nunca use fogo, carvão ou fogareiro dentro de barraca ou cômodo fechado sem ventilação: risco de **monóxido de carbono**.
+- Nunca use carvão, fogareiro de camping ou gerador dentro de barraca, cômodo ou garagem, mesmo com ventilação. Abrir janelas não torna esses aparelhos seguros em ambientes internos. Use apenas aquecedores próprios para uso interno, instalados e operados conforme suas instruções.
 
 > Fontes: US Army ATP 3-50.21 *Survival* (2018), cap. sobre abrigos; Wilderness Medical Society — Clinical Practice Guidelines for the Out-of-Hospital Evaluation and Treatment of Accidental Hypothermia (2019).
+
+> Correções de segurança verificadas 2026-11-28: [CPSC: CO safety](https://www.cpsc.gov/safety-education/safety-guides/carbon-monoxide/carbon-monoxide-fact-sheet).

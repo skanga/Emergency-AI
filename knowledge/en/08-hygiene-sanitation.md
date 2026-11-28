@@ -8,26 +8,23 @@ Wash with soap and water for **at least 20 seconds**: before cooking and eating,
 
 **Improvised tap (tippy-tap):** a jug hung from a frame, with a hole near the cap, tipped by a rope attached to a wooden pedal. Stepping on the pedal makes the water flow. It saves water and doesn't contaminate the container.
 
-Without soap: wood ash rubbed on the hands and rinsed off also reduces germs (better than water alone).
+Without soap, see the safer alternatives below; do not use ash as a skin cleanser.
 
 > Source: WHO — *Guidelines on Hand Hygiene*; CDC — Handwashing in emergencies.
 
 ## Latrines and feces management
 
-- Location: **at least 30 m** from any water source (well, river, spring), at a **lower** point than it, and with the bottom at least 1.5 m above the water table.
-- **Simple pit latrine:** a hole 1–2 m deep, covered with boards or a slab and a lid. After use, throw in a layer of soil, ash or lime: it reduces odor and flies.
-- When it is about 50 cm from full, cover it with soil and dig another.
-- **Emergency indoors (no flushing):** a strong bucket with a double garbage bag and a lid; after each use, cover with sawdust, dry soil, ash or lime. Close the bags and bury them far from water.
-- **Dry/composting toilet:** separate urine (it can be diluted as fertilizer) and cover feces with sawdust; the compost needs at least 1 year before being used on fruit trees (never on vegetables eaten raw).
+Use functioning sanitation or designated emergency toilets where available. Do not flush a damaged or backed-up sewer system. Keep toilets away from food preparation and provide soap and water for handwashing.
 
-> Source: The Sphere Handbook (2018) — excreta management standards; WHO — *Guidelines on Sanitation and Health* (2018).
+- **Temporary indoor toilet:** line a sturdy bucket with a strong waste bag and fit a lid. Use dry absorbent material such as sawdust after use. Tie bags securely before they become too heavy, keep them in a protected, leak-resistant container away from children, animals, food and water, and follow local instructions for collection/disposal. Do not assume burial or household rubbish collection is permitted. Wash hands after handling waste.
+- **Pit latrines:** use a site and design approved by local sanitation responders. Soil, groundwater, flooding and well locations determine whether a pit is safe; a fixed distance alone does not protect drinking water. Keep a secure slab/cover and supervise children. Do not dig in flood-prone ground or where groundwater may enter the pit.
+- **Composting toilets:** use a designed system with verified treatment and local oversight. One year of storage alone does not establish pathogen safety. Do not apply untreated human waste or urine to food crops or handle it as safe fertilizer.
+
+> Sources: [King County Public Health, emergency toilets](https://cd.kingcounty.gov/en/dept/dph/health-safety/safety-injury-prevention/emergency-preparedness/personal-preparedness/emergency-toilets) (US local guidance; disposal rules vary); [WHO, Guidelines on Sanitation and Health](https://www.who.int/publications/i/item/9789241514705) (2018; safe management across the sanitation chain).
 
 ## Garbage
 
-- Separate organic waste (composting or animal feed) from the rest.
-- Burn only paper and wood, away from houses. Burnt plastic releases toxic gases.
-- Bury what cannot be burned in a pit at least 30 m from water.
-- Accumulated garbage attracts rats (leptospirosis) and mosquitoes.
+Keep waste covered and separate from water and food. Use designated collection points; separate sharp, chemical and medical waste for appropriate handling. Do not burn plastics or mixed waste, or bury hazardous waste. Follow local emergency disposal instructions. Accumulated rubbish attracts insects and rodents.
 
 ## Mosquitoes (dengue, malaria, Zika, chikungunya)
 
@@ -37,7 +34,7 @@ Without soap: wood ash rubbed on the hands and rinsed off also reduces germs (be
 
 ## Floodwater and rats
 
-Don't walk barefoot in floodwater or mud (leptospirosis). Wear boots or plastic bags tied on. Wash and disinfect surfaces that were flooded with a solution of **1 cup (240 mL) of 2–2.5% household bleach in 10 liters of water** (with 6% bleach, 1 cup for about 20 liters). Ventilate well and never mix bleach with ammonia or acids.
+Flood cleanup: avoid floodwater and mud; wear waterproof boots and gloves if contact cannot be avoided. Plastic bags are not reliable protective footwear. Clean hard surfaces with soap/detergent and safe water first. Then use a product labeled for that surface, at its stated dilution and wet contact time; food-contact surfaces may require a safe-water rinse. Do not transfer a drinking-water dose to surface disinfection or interchange bleach concentrations. Ventilate and never mix bleach with ammonia, acids or other cleaners.
 
 > Source: Ministério da Saúde (Brazilian Ministry of Health) — Leptospirose (Leptospirosis); CDC — Cleaning and sanitizing after a flood.
 
@@ -49,29 +46,22 @@ Don't walk barefoot in floodwater or mud (leptospirosis). Wear boots or plastic 
 - Change into dry socks and underwear: prevents fungal infections and "trench foot".
 - Reusable cloth pads or a menstrual cup: boil or wash with soap and dry in the sun.
 
-## Homemade soap with ash (no store-bought lye)
+## Homemade soap: chemical safety
 
-Traditional soap is made with **fat + lye** (an alkaline solution from ash).
+Soap-making uses fat and a strong alkali. Ash lye has an unknown composition and strength. Egg, potato and feather tests do not measure the alkali needed for a known fat. A guessed volume ratio, appearance or curing time cannot establish that soap is safe on skin. **Never taste soap or lye, or test it on the tongue.** This guide does not provide a validated ash-lye recipe; use ready-made soap instead. Producing soap requires a validated formula for identified ingredients, accurate weighing, protective equipment and trained supervision.
 
-### 1. Ash lye
+If soap is unavailable, use a labeled hand sanitizer with at least **60% alcohol** when hands are not visibly dirty. If neither is available, rub and rinse hands with clean running water, then obtain soap as soon as possible. Do not rub unknown ash or caustic chemicals onto skin.
 
-1. Use **white** ash from well-burned hardwood (do not use ash from barbecue charcoal with additives, colored paper or treated wood).
-2. Put straw or grass at the bottom of a bucket with holes, fill it with ash and slowly pour water through (preferably rainwater). Collect the brown liquid that drips out the bottom.
-3. Pass the liquid through the ash again until it is strong: **a fresh egg or a potato should float** with a part the size of a coin showing, or a chicken feather should start to dissolve.
+Alkali can severely burn skin and eyes. Keep it in labeled containers away from children and food. For a splash, immediately flush skin or eyes with plenty of running water for at least **15 minutes** and seek urgent poison-service/medical advice. Do not try to neutralize it with acid. If swallowed, do not induce vomiting; seek emergency help.
 
-> ⚠️ Lye is **caustic**: it burns skin and eyes. Use gloves, goggles, and containers of plastic, wood, stainless steel or clay (**never aluminum**). Keep children and animals away. If it splashes on skin or eyes, rinse with plenty of running water for 15–20 minutes.
+## Hand sanitizer and antiseptic
 
-### 2. Saponification
+Use products labeled for skin. Surface disinfectants and fuel are not substitutes. See [Alcohol](09-alcohol.md) for the limits of alcohol, professional production and instrument sterilization.
 
-1. Melt and strain fat (lard, tallow, filtered used cooking oil).
-2. Over low heat, gradually add the lye to the fat (approximate starting ratio: 2 parts lye to 1 part fat, by volume), stirring constantly.
-3. Cook while stirring for 1–3 hours until it becomes a thick, uniform paste, like porridge ("trace").
-4. **Test:** a little cooled sample should not "sting" the tongue or be oily. If it is oily, it needs more lye; if it burns, it needs more fat.
-5. The result is a **soft soap** (potassium soap). Store in jars. To harden it, add a handful of salt at the end.
-6. Let it cure for 2–4 weeks before using it on skin.
+> Source check: **2026-11-28**. Scope: soap/alkali safety, hand hygiene and flood cleanup. No independent clinical, chemical-safety or native-language review has occurred. Other sanitation guidance still needs specialist review.
 
-> Source: traditional technique documented in various rural manuals; see also Appropedia — Lye from wood ash. https://www.appropedia.org
-
-## Hand sanitizer gel and antiseptic
-
-See the [Alcohol](09-alcohol.md) guide for producing and diluting 70% alcohol and the WHO hand-rub formula.
+> Sources / Fontes / Fuentes:
+> - CDC, emergency personal hygiene: https://www.cdc.gov/water-emergency/safety/guidelines-for-personal-hygiene-during-an-emergency.html
+> - FDA, hand sanitizer: https://www.fda.gov/consumers/consumer-updates/safely-using-hand-sanitizer
+> - MedlinePlus, sodium hydroxide exposure: https://www.medlineplus.gov/ency/article/002487.htm
+> - EPA, flood cleanup: https://www.epa.gov/emergencies-iaq/flood-cleanup-protect-indoor-air-and-your-health

@@ -3,7 +3,7 @@
 ## Radio: the internet of the blackout
 
 - **AM/FM/shortwave radio** (battery, dynamo or solar): receives official Civil Defense alerts and news from far away. Shortwave reaches other countries at night.
-- **License-free radios (no exam):**
+- Licensing and permitted frequencies depend on the country; US GMRS requires an individual licence. Check the national regulator before transmitting.
   - **CB / Citizens Band (27 MHz, 40 channels; called "PX" in Brazil):** in Brazil it requires a simple registration with Anatel (the national telecom regulator); range of kilometers, much more with an external antenna. **Channel 9** is traditionally reserved for emergencies.
   - **FRS/PMR walkie-talkies:** short range (hundreds of meters to a few km). PMR446 (Europe), FRS/GMRS (US). In Brazil, check for Anatel certification.
 - **Amateur (ham) radio (VHF/UHF/HF):** requires a license (in Brazil, an Anatel exam; elsewhere, the national telecom regulator's exam). Amateur radio networks often operate in disasters — it is the best independent communication network. It's worth getting your license before the crisis.
@@ -17,7 +17,7 @@
 - **SOS** in Morse code: `··· — — — ···` (3 short, 3 long, 3 short), with light or sound.
 - **Signal mirror:** visible from tens of kilometers on a sunny day. Make a "V" with your extended fingers pointing at the target and move the reflection inside the V.
 - **Ground signals** for aircraft (large, 3 m or more, contrasting): **V** = I need help; **X** = I need medical assistance; **arrow** = we are going in this direction.
-- **Smoke:** by day, dark smoke (rubber, oil) against a light background; or white smoke (green leaves) against a dark forest background.
+- **Signals:** prefer a whistle, mirror, flashlight or contrasting ground marker. Do not burn rubber, plastic or oil to make smoke; toxic fumes and uncontrolled fire add danger.
 - A whistle can be heard much farther than a voice and uses less energy.
 
 > Source: US Army ATP 3-50.21 *Survival* (2018), chapter on signaling; Convention on International Civil Aviation (ICAO), Annex 12 — ground-to-air visual signals.
@@ -48,3 +48,5 @@ Rub a sewing needle **always in the same direction** on a magnet (or on silk/hai
 ## Reliable information
 
 Rumors spread in crises. Trust official sources (Civil Defense, local radio stations) and confirm information with more than one source before acting.
+
+> Safety corrections checked 2026-11-28: [EPA: waste burning](https://www.epa.gov/agriculture/agriculture-and-air-quality).

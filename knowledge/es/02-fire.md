@@ -77,13 +77,15 @@ También funciona con hongos secos, médula de olote/mazorca de maíz y cordón 
 - Haga una plataforma de ramas para que el fuego no quede sobre el suelo mojado.
 - Raspe "palitos de pluma" (feather sticks): virutas finas unidas a una vara, que exponen la madera seca.
 - Las resinas de pino (madera resinosa, "fatwood", ocote) arden incluso húmedas.
-- El algodón con vaselina y el caucho de cámara de neumático son excelentes aceleradores improvisados.
+- Use leña fina seca o un encendedor específico según sus instrucciones. No queme caucho, plástico ni aceite usado.
 
 ## Seguridad
 
 - Limpie un círculo de 3 m alrededor, sin hojas secas. Tenga agua o tierra a mano.
 - Nunca haga fuego bajo ramas bajas, sobre turba o raíces (el fuego puede avanzar bajo tierra).
-- **Monóxido de carbono:** nunca use brasero, hornillo, generador o parrilla en un ambiente cerrado. El gas no tiene olor y mata mientras se duerme. Síntomas: dolor de cabeza, mareo, náuseas, somnolencia. Ventile y salga al aire libre.
+- **Monóxido de carbono:** nunca use parrillas de carbón, hornillos de camping ni generadores dentro de casas, tiendas o garajes, aunque las ventanas estén abiertas. Si sospecha CO, lleve a todos inmediatamente al aire libre y llame a emergencias desde un lugar seguro; no se quede ventilando ni vuelva para apagar equipos.
 - Apague por completo: agua, revuelva, más agua, hasta poder tocar las cenizas con el dorso de la mano.
 
 > Fuentes: US Army ATP 3-50.21 *Survival* (2018), cap. sobre el fuego; CDC — Carbon Monoxide Poisoning Prevention. https://www.cdc.gov/carbon-monoxide/
+
+> Correcciones de seguridad verificadas 2026-11-28: [CDC: CO prevention](https://www.cdc.gov/carbon-monoxide/about/index.html), [EPA: waste burning](https://www.epa.gov/agriculture/agriculture-and-air-quality).

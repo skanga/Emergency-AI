@@ -1,6 +1,6 @@
 # Água: encontrar, purificar e armazenar
 
-Água contaminada mata mais em desastres do que a falta de comida. Toda água de fonte desconhecida deve ser considerada **não potável** até ser tratada.
+Água de fonte desconhecida não se torna automaticamente segura após tratamento. **Fervura, cloro e luz solar combatem microrganismos; não removem combustíveis, produtos químicos tóxicos ou contaminação radioativa.** Se houver suspeita de contaminação química, use água engarrafada lacrada ou outra fonte segura e procure a autoridade local de água/saúde.
 
 ## Quanto é preciso
 
@@ -12,14 +12,14 @@
 
 ## Onde encontrar água
 
-- **Reservatórios da casa:** caixa d'água, aquecedor de água (boiler), canos (abra a torneira mais baixa da casa), descarga (a caixa, não o vaso).
-- **Chuva:** a fonte mais limpa disponível na maioria dos lugares. Use lona, telhado e calhas; descarte os primeiros minutos de chuva, que lavam a sujeira do telhado.
+- **Reservas domésticas:** use apenas água anteriormente potável e protegida de contaminação. Nunca use água de caldeira/radiador de aquecimento nem de caixa de descarga com produtos de limpeza; consulte a orientação local antes de drenar um aquecedor.
+- A chuva pode recolher germes e produtos químicos de telhados e calhas. Desviar as primeiras águas reduz detritos, mas não comprova potabilidade.
 - **Rios, lagos, nascentes:** prefira água corrente, colete acima de povoados e animais.
 - **Orvalho:** passe um pano limpo na vegetação de madrugada e torça.
 - **Transpiração de plantas:** saco plástico transparente amarrado em galho com folhas ao sol; a água condensa no fundo.
 - **Poços rasos:** cave em pontos baixos e úmidos, na parte externa das curvas de rios secos.
 
-**Evite:** água próxima a lixões, indústrias, minas, áreas alagadas por esgoto ou enchente (a enchente arrasta esgoto e produtos químicos). Água do mar ou urina **não** devem ser bebidas sem destilação.
+**Evite:** água de enchente e água perto de lixões, indústrias, minas ou esgoto. Aparência clara não comprova segurança. Nunca beba água do mar nem urina.
 
 ## Passo 1 — clarificar (tirar a sujeira visível)
 
@@ -29,33 +29,33 @@
 2. Filtre em pano limpo dobrado várias vezes (camiseta de algodão, coador de café).
 3. **Filtro improvisado em camadas** (garrafa PET cortada, de cima para baixo): pano → areia fina → carvão vegetal triturado (não use carvão com aditivos de churrasco "acendedor rápido") → areia grossa → cascalho → pano.
 
-> ⚠️ Filtro improvisado de areia e carvão **melhora aparência e cheiro, mas NÃO torna a água segura**. Sempre desinfete depois.
+> ⚠️ Filtro improvisado de areia e carvão **melhora aparência e cheiro, mas NÃO torna a água segura**. A desinfecção posterior combate germes, não produtos químicos.
 
 ## Passo 2 — desinfetar
 
 ### Fervura (método mais confiável)
 
 - Leve a água a **fervura forte (borbulhando) por 1 minuto**.
-- Acima de 2.000 m de altitude, ferva por **3 minutos**.
+- Acima de **6.500 pés (cerca de 1.981 m)**, ferva por **3 minutos**.
 - Deixe esfriar tampada. Para melhorar o sabor, despeje de um recipiente para outro algumas vezes (oxigena).
 
 > Fonte: CDC — Making Water Safe in an Emergency. https://www.cdc.gov/water-emergency/about/index.html
 
-### Água sanitária / hipoclorito (cloro)
+### Água sanitária / hipoclorito
 
-Use somente água sanitária **sem perfume, sem alvejante colorido e sem aditivos**, dentro da validade (o cloro perde força com o tempo e o calor).
+Use produto dentro da validade, sem perfume e sem outros agentes de limpeza ou aditivos. Confira a concentração de hipoclorito de sódio e as instruções para água potável; não deduza pela marca. Não substitua por produtos de piscina. Clarifique a água turva primeiro.
 
-| Produto | Dose por litro de água clara | Tempo de espera |
+| Orientação regional e produto | Dose para 1 litro de água clara | Espera mínima após misturar |
 |---|---|---|
-| Hipoclorito de sódio 2,5% (frasco distribuído pelo SUS) | 2 gotas | 30 minutos |
-| Água sanitária comum 2,0–2,5% | 2 gotas | 30 minutos |
-| Alvejante 6% (padrão EUA) | 2 gotas (8 gotas por galão) | 30 minutos |
-| Alvejante 8,25% | 1–2 gotas (6 gotas por galão) | 30 minutos |
+| Brasil: hipoclorito de sódio 2,5% fornecido para tratar água de consumo, com seu conta-gotas | 2 gotas | 30 minutos |
+| CDC dos EUA: alvejante simples com hipoclorito de sódio 5–9% | 2 gotas OU 0,1 mL | 30 minutos |
 
-- Água turva ou muito fria: **dobre a dose** e espere mais.
-- Depois dos 30 minutos deve haver um **leve cheiro de cloro**. Se não houver, repita a dose e espere mais 15 minutos.
+São orientações separadas de cada autoridade, não conversões de concentração. Siga o rótulo e a autoridade local. No método do CDC para 5–9%, dobre a dose se a água estiver turva, barrenta, colorida ou muito fria; clarifique primeiro e espere pelo menos 30 minutos. Não aplique esse ajuste ao produto brasileiro sem suas instruções. Se a concentração for desconhecida, use fervura para riscos microbiológicos ou obtenha produto adequado. O cloro é menos confiável contra parasitas como Cryptosporidium; prefira fervura. Cheiro de cloro não comprova segurança.
 
-> Fontes: Ministério da Saúde (Brasil) — orientações para uso do hipoclorito de sódio 2,5% na água para consumo humano; CDC — Emergency Disinfection of Drinking Water. https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water
+O folheto de São Paulo orienta consumir água tratada com o produto 2,5% em até **24 horas**, guardada em recipiente limpo e tampado. Os tempos de fervura acima seguem o CDC; a autoridade local pode indicar outro procedimento.
+
+> CDC: https://www.cdc.gov/water-emergency/about/index.html
+> Brasil (São Paulo): https://portal.saude.sp.gov.br/resources/cve-centro-de-vigilancia-epidemiologica/areas-de-vigilancia/doencas-transmitidas-por-agua-e-alimentos/folder/folder_hipoclorito_de_sodio.pdf
 
 ### SODIS — desinfecção solar
 
@@ -65,35 +65,38 @@ Use somente água sanitária **sem perfume, sem alvejante colorido e sem aditivo
 4. **6 horas** de sol forte; **2 dias seguidos** se o céu estiver mais da metade nublado.
 5. Não funciona bem com chuva contínua.
 
-> Fonte: Eawag/SANDEC — SODIS Manual. https://www.sodis.ch
+> Fonte: Eawag/SANDEC — SODIS Manual. https://www.sodis.ch/methode/anwendung/ausbildungsmaterial/dokumente_material/sodismanual_2016_lr.pdf
 
 ### Filtros comerciais e pastilhas
 
-- Filtros de cerâmica ou de membrana (0,1–0,2 mícron) retêm bactérias e protozoários; a maioria **não retém vírus**. Combine com cloro quando a água vier de áreas com esgoto.
+- Use filtro com remoção comprovada dos germes de interesse e siga suas instruções. A maioria dos filtros portáteis não remove vírus; combine filtração com desinfecção adequada. O tamanho nominal dos poros, isoladamente, não comprova desempenho.
 - Pastilhas de dicloroisocianurato de sódio (NaDCC) ou dióxido de cloro: siga a bula.
 - Filtros de barro (vela) domésticos melhoram a água, mas não substituem fervura/cloro em água de risco.
 
-## Destilação (água salgada, contaminada por químicos)
+## Destilação: limites
 
-Destilar remove sal, metais e a maioria dos contaminantes:
+A destilação pode remover sal e muitos metais em sistema adequado, mas **alguns compostos orgânicos voláteis, solventes e pesticidas podem passar para a água coletada**. Panela com tampa invertida ou destilador solar não comprova a segurança de uma fonte desconhecida. Não tente tornar potável água de enchente ou contaminada por combustíveis ou indústrias com destilador improvisado. Não beba água do mar nem urina; obtenha fonte segura ou equipamento próprio de dessalinização adequado à fonte. O rendimento de destiladores solares varia e não deve ser a base do abastecimento diário.
 
-- **Panela + tampa invertida:** ferva água em panela; coloque a tampa de cabeça para baixo e um copo flutuando/apoiado no centro. O vapor condensa na tampa e pinga no copo. Rende pouco, mas funciona.
-- **Destilador solar:** cave um buraco ao sol, coloque um recipiente no centro, cubra com plástico transparente vedado nas bordas com terra e uma pedrinha no centro do plástico, acima do recipiente. Pode-se pôr vegetação ou água suja no buraco. Rende cerca de 0,5–1 L por dia.
+> CDC: https://www.cdc.gov/drinking-water/about/about-home-water-treatment-systems.html
 
 ## Armazenamento
 
 - Recipientes de grau alimentício, limpos e com tampa; nunca reutilize embalagens de produtos químicos.
-- Guarde em local escuro e fresco. Troque a água estocada a cada 6 meses ou trate novamente.
-- Para cada 1.000 litros de cisterna, a dose de manutenção comum é de cerca de 100 mL de água sanitária 2,5%, aguardando 30 minutos (siga a orientação local da vigilância sanitária).
+- Guarde em local escuro e fresco. Troque a água armazenada em casa a cada 6 meses; para água engarrafada comercial, siga a validade do rótulo.
+- Para cisterna ou poço afetado por enchente, siga o procedimento local de limpeza, desinfecção e análise antes de beber; uma dose fixa de manutenção não comprova segurança.
 - Retire água com concha ou torneira, sem mergulhar mãos ou canecas.
+
+> CDC (storage / armazenamento / almacenamiento): https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html
 
 ## Captação de água de chuva
 
 - 1 mm de chuva em 1 m² de telhado = 1 litro de água.
 - Exemplo: telhado de 50 m² com chuva de 20 mm → até 1.000 L (perde-se cerca de 20%).
 - Use desviador das primeiras águas, tela contra mosquito na entrada e tampa na cisterna (dengue).
-- Mesmo água de chuva deve ser desinfetada antes de beber.
+- Antes de beber água de chuva, avalie riscos químicos e microbiológicos; desinfecção isolada não trata produtos químicos.
 
 ## Sinais de desidratação
 
 Sede, urina escura e pouca, boca seca, tontura, dor de cabeça, cansaço. Em crianças: choro sem lágrimas, moleira afundada, fraldas secas por mais de 6 horas. Veja hidratação oral no guia de [Primeiros socorros](07-first-aid-medicine.md).
+
+> Verificação de fontes: **2026-11-28**. Escopo: tratamento microbiológico e limites químicos; orientações de produtos dos EUA e do Brasil identificadas separadamente. Não houve revisão independente por especialista em água nem por revisor nativo.

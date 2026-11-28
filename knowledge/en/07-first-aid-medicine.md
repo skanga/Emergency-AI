@@ -2,136 +2,128 @@
 
 > ⚠️ **MEDICAL WARNING:** these are first aid instructions based on recognized public guidelines, cited in each section. They **do not replace** doctors, nurses or emergency services. Whenever possible, seek care (in Brazil: SAMU 192 / Fire Department 193; 112 in many countries; 911 in the US/Canada). For medicines, follow the package insert and the prescription. Take an in-person first aid course: practice saves lives.
 
+> **Source review: 2026-11-28.** Editorial review against the editions/pages below; **independent qualified clinical review has not occurred**. International lay first aid, with Brazil-specific venomous-animal advice and US tetanus criteria labeled. Emergency numbers and medicine rules vary locally. Procedures marked as requiring training are not taught by this text.
+
 ## Initial assessment: safety and X-ABCDE
 
-1. **Is the scene safe?** Don't become a second victim (fire, electricity, traffic, collapse).
-2. **Responsive?** Tap the shoulders and call out loudly.
-3. **X — eXsanguinating hemorrhage:** severe bleeding? Control it first (see below).
-4. **A — airway:** open? Tilt the head and lift the chin (if there is no suspected neck injury).
-5. **B — breathing:** look, listen and feel for up to 10 seconds. No breathing or only "gasps" (gasping) = cardiac arrest → CPR.
-6. **C — circulation:** pallor, cold and clammy skin, rapid pulse = shock.
-7. **D — level of consciousness (disability).**
-8. **E — exposure:** look for other injuries and protect from the cold.
+1. Check for fire, electricity, traffic and other hazards before approaching.
+2. Check responsiveness and breathing for no more than 10 seconds. If unresponsive and not breathing normally (including gasps), call emergency services on speakerphone, send someone for an AED and start CPR. A lay rescuer should not delay CPR to check a pulse or complete X-ABCDE.
+3. For life-threatening bleeding, apply pressure immediately; ask another helper to control bleeding while you call and assess breathing.
+4. If unconscious but breathing normally, use the recovery position when there is no suspected injury. Keep watching breathing. With possible spinal injury, minimize movement, but opening the airway, CPR and escaping danger take priority. Follow dispatcher guidance.
 
-**Recovery position:** an unconscious person who is breathing normally, with no suspected spinal injury, should be placed on their side so they don't choke on vomit.
+X-ABCDE is a structured assessment for trained responders, not a prerequisite for starting lifesaving first aid.
 
-> Source: International Federation of Red Cross and Red Crescent Societies (IFRC) — *International First Aid, Resuscitation and Education Guidelines 2020*.
+> Sources: [AHA 2025, Part 7: recognition / lay-rescuer CPR](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support/); [AHA/Red Cross 2024, §5.1: positioning](https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines/). Pages checked: 2026-11-28.
 
 ## Cardiac arrest: CPR (cardiopulmonary resuscitation)
 
-**Adult who is unresponsive and not breathing normally:**
+**Adult unresponsive and not breathing normally:** call emergency services on speakerphone and get an AED.
 
-1. Call for help and an AED (defibrillator) if one exists.
-2. Hands stacked on the **center of the chest** (lower half of the breastbone), arms straight.
-3. Compress **5 to 6 cm** deep, **100 to 120 times per minute** (the rhythm of the song "Stayin' Alive"), letting the chest come back up fully between compressions.
-4. If trained: 30 compressions and 2 rescue breaths. If not: **continuous compressions only**.
-5. Don't stop until the person starts breathing again, help arrives or you are exhausted. Take turns every 2 minutes if there are more people.
+1. On a firm surface, place stacked hands on the lower half of the breastbone. Compress **5–6 cm**, **100–120/min**, allowing full recoil.
+2. If trained and willing, give **30 compressions and 2 breaths**, each over about 1 second, enough to make the chest rise. Otherwise give continuous compressions and follow the dispatcher.
+3. Turn on the AED, attach pads and follow its instructions. Nobody should touch the person during analysis or shock. Resume CPR immediately when prompted.
+4. Continue until normal breathing/signs of life return, responders take over, the scene becomes unsafe or you cannot continue. Another rescuer can take over about every 2 minutes with minimal interruption.
 
-**Child (1 year to puberty):** one or two hands, depth of about 1/3 of the chest (~5 cm). **Infant (<1 year):** two fingers, about 4 cm. In children and drowning victims, rescue breaths are especially important.
+**Child (1 year to puberty):** one or two hands, about **5 cm**, at least **1/3** of chest depth. **Infant (<1 year, excluding a newborn at birth):** compress the lower half of the breastbone with the **heel of one hand** or **two thumbs with both hands encircling the chest**. If you cannot encircle the chest, use the heel of one hand. Depth: about **4 cm**, at least **1/3** of the chest; rate **100–120/min**. A single rescuer uses **30:2**; two rescuers trained in pediatric CPR use **15:2**. Breaths are especially important for children and drowning; if unable to give breaths, compressions are better than no CPR. Use pediatric AED pads/settings if available; otherwise follow the AED instructions.
 
-> Source: American Heart Association — *2020 Guidelines for CPR and Emergency Cardiovascular Care* (and updates). https://cpr.heart.org
+> Sources: [AHA 2025, Part 7: adult CPR / AED](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support/); [AHA/AAP 2025, Part 6: pediatric CPR](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/pediatric-basic-life-support). Pages checked: 2026-11-28.
 
 ## Choking (airway obstruction)
 
-- **Coughing forcefully?** Encourage them to cough; don't hit them.
-- **Can't cough, speak or breathe (adult and child > 1 year):** give **5 firm blows between the shoulder blades** with the person leaning forward, then **5 abdominal thrusts** (Heimlich maneuver: closed fist above the navel, pulling inward and upward). Alternate until the airway clears.
-- **Pregnant women and people with obesity:** chest thrusts instead of abdominal thrusts.
-- **Infant (<1 year):** face down along your forearm, head lower, **5 back blows**; turn over and give **5 chest thrusts** with two fingers. **Do not give abdominal thrusts to infants.**
-- If they become unconscious: start CPR; look in the mouth before rescue breaths and remove the object only if visible.
+- **Effective cough and able to speak/cry:** encourage coughing and watch closely.
+- **Weak/absent cough, unable to speak/cry or breathe:** call emergency services. For an adult or child **1 year or older**, lean them forward and give **5 back blows** between the shoulder blades, then **5 abdominal thrusts** above the navel, below the breastbone, inward and upward. Repeat until the object comes out or they become unresponsive.
+- In late pregnancy, or if you cannot encircle the abdomen, use chest thrusts instead of abdominal thrusts.
+- **Infant (<1 year):** support the jaw/head without pressing the throat; hold face down with the head below the chest. Give **5 back blows**, turn face up while supporting the head, and give **5 chest thrusts with the heel of one hand** on the lower half of the breastbone. Repeat. **Never give infant abdominal thrusts.**
+- If unresponsive, lower onto a firm surface and start CPR with compressions. Before breaths, remove an object only if clearly visible; **never sweep blindly with a finger**. Seek medical assessment after thrusts or if symptoms persist.
 
-> Source: IFRC 2020; European Resuscitation Council Guidelines 2021 — First Aid / Basic Life Support.
+> Sources: [AHA 2025, Part 7: foreign-body airway obstruction](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support/); [AHA/AAP 2025, Part 6: foreign-body airway obstruction](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/pediatric-basic-life-support). Pages checked: 2026-11-28.
 
 ## Severe bleeding
 
-1. **Firm direct pressure** on the wound with a clean cloth, gauze or your own hand (with a glove or plastic) for at least 10 minutes, without letting up to "take a look".
-2. If it soaks through, **don't remove it**: put more cloth on top and keep pressing.
-3. Deep wound (armpit, groin, neck): **pack the wound** with clean gauze/cloth, pushing it in, and keep strong pressure.
-4. **Tourniquet** — for life-threatening bleeding in an arm or leg that does not stop with pressure:
-   - Place it **5–7 cm above the wound** (never over a joint); if you don't know where the wound is, place it "high and tight" at the top of the limb.
-   - Tighten until the bleeding **stops**. It hurts — that is normal.
-   - **Write down the time** (on the forehead or on the tourniquet). Do not loosen it; get the person to medical care.
-   - Improvised: a wide strip (3–5 cm) + a stick to twist (windlass). Thin cord and wire cut the skin and don't work well.
-5. Lay the person down and keep them warm (shock prevention).
+**Blood spurting, pooling or continuing heavily, or signs of shock: call emergency services immediately.** Wear gloves if available.
 
-> Source: American College of Surgeons — *Stop the Bleed*. https://www.stopthebleed.org ; IFRC 2020.
+1. Press firmly directly on the wound with gauze or a clean cloth. Keep pressure without repeatedly lifting to inspect. Do not wait a fixed 10 minutes before escalating life-threatening bleeding.
+2. If blood soaks through, keep pressure on the original dressing; an additional pad may help. Do not keep stacking loose cloth while bleeding continues.
+3. For life-threatening arm/leg bleeding not controlled by pressure, use a **commercial tourniquet**, following its instructions or dispatcher guidance: **5–7 cm above the wound**, toward the torso, never on a joint. Tighten until bleeding stops, secure it, record the time and **do not loosen or remove it**. Continue urgent evacuation.
+4. **Training needed:** wound packing for suitable deep wounds (for example groin) and improvised tourniquets require practical training. This guide does not teach neck, chest or abdominal packing. Keep direct pressure while obtaining trained help; do not push on an embedded object.
+5. Keep the person warm, watch breathing and get urgent medical care even if bleeding stops.
+
+> Sources: [AHA/Red Cross 2024, §9.1: external bleeding control](https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines/); [ACS STOP THE BLEED: practical training](https://www.stopthebleed.org/get-trained/); [DoW STOP THE BLEED: tourniquet placement](https://www.dodstopthebleed.org/faq/). Pages checked: 2026-11-28.
 
 ## Shock
 
 Pale, cold and clammy skin, rapid and weak pulse, rapid breathing, confusion, thirst.
 
 - Control the cause (bleeding, dehydration, allergy).
-- Lay the person down; if there is no leg/spinal injury, you may raise the legs about 30 cm.
+- Lay the person down if tolerated. Do not routinely raise the legs after injury or if this worsens pain or breathing. If vomiting or less alert but breathing normally, protect the airway using the recovery position.
 - Keep them warm with blankets, insulate from the ground.
-- Seek urgent care.
+- Call emergency services. Do not give food or drink to a person in shock.
 
-> Source: IFRC 2020.
+> Sources: [AHA/Red Cross 2024, §5.2: shock positioning](https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines/); [St John Ambulance Cymru: shock](https://www.sjacymru.org.uk/en/page/advice). Pages checked: 2026-11-28.
 
 ## Burns
 
 1. Move away from the heat source. If clothing catches fire: **stop, drop and roll**.
 2. **Cool with cool (not ice-cold) running water for at least 20 minutes** — this still helps up to 3 hours after the burn.
 3. Remove rings, watches and clothing that isn't stuck before swelling sets in.
-4. Cover with **kitchen plastic wrap** (in layers, not wrapped tightly) or a clean, damp cloth.
+4. After cooling, lay **kitchen plastic wrap** loosely over the burn (never around a limb or over the face), or use a clean nonadherent dressing.
 5. **Do not use** ice, butter, toothpaste, coffee grounds, oil. Do not pop blisters.
 6. Prevent hypothermia: cool the burn, but keep the rest of the body warm.
-7. Offer fluids if the person is conscious.
+7. For a serious burn, call emergency services; do not give food or drink while awaiting emergency care.
 
 **Seek medical care** if: larger than the victim's palm, deep (white, brown, painless), on the face, hands, feet, genitals, joints, electrical or chemical burn, smoke inhalation (hoarseness, soot in the nose), or in children and elderly people.
 
-**Chemical:** remove contaminated clothing and rinse with plenty of running water for 20 minutes or more. Dry powder: brush off before rinsing.
+**Chemical:** call emergency services/poison advice, protect yourself with gloves, remove contaminated clothing and brush off dry powder carefully. Irrigate with plenty of cool or lukewarm running water for about **1 hour** while obtaining help. Do not try to neutralize with another chemical. Follow substance-specific emergency instructions. **Electrical:** isolate the power before touching the person; obtain urgent assessment.
 
-> Source: IFRC 2020; British Burns Association — First Aid Clinical Practice Guidelines (2018); Sociedade Brasileira de Queimaduras (Brazilian Burns Society).
+> Sources: [NHS: Burns and scalds](https://www.nhs.uk/conditions/Burns-and-scalds/); [NHS: Acid and chemical burns](https://www.nhs.uk/conditions/acid-and-chemical-burns/). Pages checked: 2026-11-28.
 
 ## Wounds and infection prevention
 
-1. Wash your hands. Control the bleeding.
-2. **Irrigate the wound with plenty of drinking water** (boiled and cooled, or treated): use a syringe or a plastic bag with a hole to make a jet. Washing well is more important than antiseptic.
-3. Remove visible dirt with clean (boiled) tweezers.
-4. Clean, recent (< 6–8 hours) and superficial wounds can be closed with adhesive strips ("steri-strip" type or tape cut into a butterfly shape).
-5. **Do not close** dirty wounds, puncture wounds, animal/human bites or old wounds: clean them, cover with a clean moist dressing and change it daily.
-6. Tetanus: keep your vaccination up to date **before** the crisis (booster every 10 years).
+1. Wash hands, wear gloves if available and stop bleeding. Rinse a small wound with plenty of drinking water; clean surrounding skin with soap and water. Do not pour alcohol or household disinfectant into it.
+2. Do not dig for debris or remove embedded objects. Apply pressure around an embedded object and obtain medical help.
+3. Cover with a sterile dressing or clean nonadherent dressing. Replace when wet/dirty and check daily. Deep, gaping, dirty, puncture or bite wounds need professional assessment; **do not suture, glue or tape them shut yourself**. Time since injury alone does not establish safe closure.
+4. Animal bites need urgent assessment for rabies as well as wound infection. Increasing redness, swelling, pain, pus, fever or red streaks require prompt care; confusion, rapid breathing or rapidly worsening illness is an emergency.
+5. **Tetanus (CDC, US):** after a completed primary series, a booster may be needed at **5 years** for dirty/major wounds or **10 years** for clean minor wounds. Unknown/incomplete vaccination requires assessment after any wound; dirty/major wounds may also need tetanus immune globulin. Follow local vaccination guidance. Antibiotics do not replace tetanus prevention.
 
-**Signs of infection:** spreading redness, warmth, swelling, increasing pain, pus, bad smell, red streaks running up the limb, fever. A spreading infection is a medical emergency — antibiotics only with professional guidance.
-
-> Source: Werner, D. — *Onde Não Há Médico* (*Where There Is No Doctor*) (Hesperian Health Guides), chapter on wounds. https://hesperian.org ; WHO — *Best Practice Guidelines on Emergency Surgical Care in Disaster Situations*.
+> Sources: [NHS: Cuts and grazes](https://www.nhs.uk/conditions/cuts-and-grazes/); [CDC 2026-09-08: tetanus wound management](https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html). Pages checked: 2026-11-28.
 
 ## Fractures, sprains and dislocations
 
 - Suspect a fracture if there is severe pain, deformity, swelling, inability to move or bear weight.
-- **Immobilize** in the position found, including the joint above and below the injury, with an improvised splint (sticks, cardboard, rolled-up magazines) and strips of cloth. Pad it.
+- Do not straighten a deformity or put a dislocation back. Support in the position found; **splint only if trained**, especially if transport is necessary. Immobilize, including the joint above and below the injury, with an improvised splint (sticks, cardboard, rolled-up magazines) and strips of cloth. Pad it.
 - Check circulation below the splint (color, temperature, sensation) and loosen it if it turns purple or numb.
-- **Open fracture:** control the bleeding without pressing on the bone, cover with a clean damp cloth, do not push the bone back in; high risk of infection — seek medical care.
+- **Open fracture:** control the bleeding without pressing on the bone, cover with a clean dressing, do not push the bone back in; high risk of infection — seek medical care.
 - **Suspected spinal injury** (fall from height, diving, accident): don't move the person unless necessary; keep head and neck aligned.
-- Sprain: rest, ice wrapped in cloth (20 min every 2–3 h), light compression and elevation.
+- Sprain: protect and rest the injury; apply a cold pack wrapped in cloth for up to 20 minutes at a time. Light compression must not cause numbness or poor circulation. Seek care if pain is severe or weight bearing is impossible.
 
-> Source: IFRC 2020; Werner, D. — *Onde Não Há Médico* (*Where There Is No Doctor*).
+> Sources: [NHS inform: Fracture first aid](https://www.nhsinform.scot/tests-and-treatments/first-aid/fracture-first-aid/); [AHA/Red Cross 2024: sprains / suspected spinal injury](https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines/). Pages checked: 2026-11-28.
 
 ## Diarrhea and dehydration — oral rehydration solution
 
 Diarrhea kills mainly through dehydration, especially in children. **The main measure is to replace fluids.**
 
-**Homemade solution (when oral rehydration salts – ORS – from a pharmacy/clinic are not available):**
+**Prefer packaged oral rehydration salts (ORS), mixed with exactly the water volume on the packet; do not add sugar or salt. Homemade fallback only when packets are unavailable and accurate measures are available:**
 
 - **1 liter of drinking water** (boiled and cooled, or treated)
 - **6 level teaspoons of sugar** (~25–30 g)
 - **½ level teaspoon of salt** (~2.5 g)
 
-Mix well. It should taste no saltier than tears. Offer small, frequent sips after each bowel movement. Make a fresh batch every 24 hours.
+Use a standard **5 mL measuring teaspoon**, level, not a heaped spoon or tablespoon. Mix well; **taste cannot verify the concentration**. Too much salt can be dangerous. Offer small, frequent sips only if alert and able to swallow. If vomiting, pause briefly and restart slowly. Discard after **24 hours** and make fresh solution.
 
 - Keep feeding (and breastfeeding babies).
-- **Children:** the WHO recommends **zinc** for 10–14 days along with ORS (dose according to age and package insert).
-- Signs of severe dehydration: very drowsy, sunken eyes, skin that is slow to go back when pinched, unable to drink, no urine. **Seek urgent care.**
+- **Children:** ask a clinician/pharmacist about zinc and local protocols. WHO’s **2024** guideline suggests **5 mg daily for up to 14 days** for watery/persistent diarrhea in children up to 10 years; this conditional recommendation replaces older higher-dose advice. It does not replace ORS.
+- Signs of severe dehydration: very drowsy, sunken eyes, skin that is slow to go back when pinched, unable to drink, no urine. **Call emergency services. Do not give food or drink to a person in shock.**
 - Diarrhea with blood, high fever or lasting more than 2 weeks also needs evaluation.
 
-> Sources: WHO/UNICEF — *Oral Rehydration Salts: production of the new ORS* (2006) and *Clinical management of acute diarrhoea* (2004); Werner, D. — *Onde Não Há Médico* (*Where There Is No Doctor*), "rehydration drink". Ministério da Saúde (Brazilian Ministry of Health) — management of acute diarrhea.
+> Sources: [UNICEF Somalia 2020: community health worker manual, homemade ORS](https://www.unicef.org/somalia/media/1971/file/Somalia-harmonised-community-health-workers-training-manual-Oct-2020-ENG_1.pdf); [WHO 2024: pneumonia and diarrhoea up to age 10, Table 2](https://www.ncbi.nlm.nih.gov/books/NBK611549/table/fm-ch2.tab2/?report=objectonly). Pages checked: 2026-11-28.
 
 ## Fever
 
 - Light clothing, a cool environment, plenty of fluids.
-- Fever reducers (paracetamol/acetaminophen, dipyrone/metamizole, ibuprofen) **only according to the package insert** and body weight, especially in children. Do not give aspirin (acetylsalicylic acid) to children and teenagers with fever (Reye's syndrome) or when dengue is suspected.
-- **Warning signs (emergency):** stiff neck, skin spots that don't fade when pressed with a drinking glass, confusion or excessive drowsiness, seizure, difficulty breathing, fever in a baby under 3 months, signs of severe dengue (intense abdominal pain, persistent vomiting, bleeding).
+- For discomfort, use an age-appropriate medicine only as labeled/prescribed; avoid duplicate paracetamol/acetaminophen products. Do not give aspirin to children/teenagers. **Suspected dengue: avoid both aspirin and ibuprofen**; seek care and use paracetamol only as directed. Avoid ibuprofen in dehydrated children. Metamizole/dipyrone availability and restrictions vary by country; ask a pharmacist.
+- **Warning signs (emergency):** stiff neck, skin spots that don't fade when pressed with a drinking glass, confusion or excessive drowsiness, seizure, difficulty breathing, temperature **38°C or higher in a baby under 3 months**, signs of severe dengue (intense abdominal pain, persistent vomiting, bleeding).
 
-> Source: Ministério da Saúde (Brazilian Ministry of Health) — Dengue: diagnóstico e manejo clínico (Dengue: diagnosis and clinical management); WHO — Integrated Management of Childhood Illness (IMCI).
+> Sources: [CDC 2025-05-15: Manage Dengue](https://www.cdc.gov/dengue/treatment/index.html); [NHS: Fever in children](https://www.nhs.uk/symptoms/fever-in-children/). Pages checked: 2026-11-28.
 
 ## Hypothermia (cold)
 
@@ -139,20 +131,20 @@ Shivering, slurred speech, clumsiness, confusion; in severe cases the shivering 
 
 1. Move the person to a sheltered place, **remove wet clothing** and dry them.
 2. Insulate from the ground and wrap in blankets, a sleeping bag and a waterproof layer (plastic, emergency blanket).
-3. Warm the **torso** (armpits, chest, groin) with warm water bottles wrapped in cloth; skin-to-skin contact helps.
-4. If conscious and able to swallow: warm, sweet drinks. **No alcohol.**
+3. Call emergency services. Keep the head covered and stay with the person. Do not use a hot bath, hot-water bottle or heat lamp; do not rub the limbs.
+4. If fully alert and able to swallow: warm, sweet drinks. **No alcohol.**
 5. In severe hypothermia, **move the person very gently** and keep them horizontal (risk of arrhythmia).
 
-> Source: Wilderness Medical Society — *Clinical Practice Guidelines for the Out-of-Hospital Evaluation and Treatment of Accidental Hypothermia: 2019 Update*.
+> Sources: [NHS: Hypothermia](https://www.nhs.uk/conditions/hypothermia/). Pages checked: 2026-11-28.
 
 ## Heatstroke and heat exhaustion
 
-- **Heat exhaustion:** heavy sweating, weakness, dizziness, nausea, cramps. Shade, lie down, loosen clothing, drink water or rehydration solution.
-- **Heatstroke — EMERGENCY:** very high temperature, confusion, strange behavior, seizure, hot skin (dry or sweaty).
-  - **Cool immediately:** the best option is **immersion in cold water** up to the neck; failing that, continuously wet the whole body and fan, and apply cold, wet towels over the whole body.
+- **Heat exhaustion:** heavy sweating, weakness, dizziness, nausea, cramps. Move to shade/cool air, lie down, loosen clothing and cool the skin. Give small sips of water or rehydration solution only if fully alert and able to swallow. Seek urgent help if vomiting, worsening or not improving within 30 minutes.
+- **Heatstroke — EMERGENCY:** confusion, strange behavior, collapse or seizure in the heat; skin can be dry or sweaty. **Call emergency services and cool immediately; do not wait for a temperature reading.**
+  - **Cool immediately:** for adults, use neck-down cool/cold-water immersion **only with continuous help keeping the head and airway above water**. Stop immersion after **15 minutes or when neurological symptoms resolve**, whichever comes first (AHA/Red Cross 2024); continue medical assessment. If safe immersion is unavailable, wet the body, fan and use cold wet towels. For children, cool promptly with water/fanning and follow the dispatcher.
   - Do not give fluids if the person is confused or unconscious.
 
-> Source: Wilderness Medical Society — *Clinical Practice Guidelines for the Prevention and Treatment of Heat Illness: 2019 Update*; IFRC 2020.
+> Sources: [AHA/Red Cross 2024: exertional hyperthermia and heatstroke](https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines/); [NHS: Heat exhaustion and heatstroke](https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/). Pages checked: 2026-11-28.
 
 ## Snakebite (Brazil)
 
@@ -162,38 +154,40 @@ Shivering, slurred speech, clumsiness, confusion; in severe cases the shivering 
 - Remove rings, bracelets and shoes (the limb may swell).
 - Wash the area with soap and water.
 - Take them urgently to a referral hospital: **antivenom is the only effective treatment**.
-- Offer water if conscious.
+- Do not delay transport for food, drink or home remedies.
 
 **DO NOT:** apply a tourniquet or tight band, cut, suck, burn, apply herbs, kerosene, alcohol, coffee grounds or any substance to the bite, or give alcoholic drinks.
 
-**Scorpion:** warm compress and painkiller for pain; **children under 7 and elderly people** can have severe reactions (repeated vomiting, heavy sweating, agitation, shortness of breath) — urgent care.
+**Scorpion (Brazil): seek immediate medical care after any sting**, especially for children. Wash with soap and water if this does not delay transport. Vomiting, sweating or breathing difficulty is an emergency; do not wait for these signs.
 
 **Brown recluse spider (Loxosceles):** the lesion worsens over hours to days; seek evaluation.
 
-> Source: Ministério da Saúde (Brazilian Ministry of Health) — Acidentes por animais peçonhentos: o que fazer e como evitar (Venomous animal accidents: what to do and how to avoid them). https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos
+> Sources: [Ministério da Saúde, Brazil: snakebite FAQ](https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-ofidicos/faq/faq); [Ministério da Saúde, Brazil: scorpion stings](https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-escorpioes/acidentes-por-escorpioes). Pages checked: 2026-11-28.
 
 ## Severe allergic reaction (anaphylaxis)
 
-Swelling of the lips, tongue or throat, shortness of breath, wheezing, widespread hives, dizziness or fainting after an insect sting, food or medicine.
+**Trouble breathing, throat/tongue swelling, or collapse after a possible allergen is an emergency, even without a rash.**
 
-- Use an **epinephrine (adrenaline) auto-injector** (if the person has one) in the outer thigh, even through clothing. It can be repeated in 5–15 min if there is no improvement and a second dose is available.
-- Lay the person down with legs raised (or sitting if shortness of breath is worse).
-- Antihistamine tablets help with itching, but **do not replace** epinephrine.
+- Use the person's **epinephrine (adrenaline) auto-injector immediately** in the outer thigh, following that device's instructions. Call emergency services and say “anaphylaxis”.
+- If symptoms have not improved after **5 minutes**, use a second auto-injector if available. Do not substitute antihistamines or delay epinephrine for them.
+- Lie flat; raise legs if tolerated. If breathing is difficult, raise shoulders or sit up slowly with legs extended. In pregnancy, lie on the left side. **Do not stand or walk, even if feeling better.**
+- If unresponsive and not breathing normally, start CPR. Medical assessment is needed even after improvement. Drawing up or injecting adrenaline from an ampoule requires trained professional care.
 
-> Source: World Allergy Organization — *Anaphylaxis Guidance 2020*; IFRC 2020.
+> Sources: [NHS: Anaphylaxis, second auto-injector after 5 minutes](https://www.nhs.uk/conditions/anaphylaxis/). Pages checked: 2026-11-28.
 
 ## Emergency childbirth
 
-Birth almost always happens on its own; the helper's role is to **keep things clean, keep them warm and not get in the way**.
+**Call emergency services/maternity care immediately**, use speakerphone and follow instructions. Tell them if the baby is coming now, there is heavy bleeding, a visible cord, an unusual presenting part or a baby that is not breathing.
 
-1. Wash your hands well; prepare clean cloths, a blanket, boiled thread/cord and a clean (boiled) blade.
-2. Let the mother take whatever position feels best. **Do not pull** the baby; just support the head and body as they come out.
-3. Dry the baby immediately, place them **skin to skin** on the mother and cover both. If the baby doesn't breathe, rub the back; if still not breathing, give gentle rescue breaths.
-4. Wait **1 to 3 minutes** (or until the cord stops pulsing) before tying the cord in two places (~2 and ~5 cm from the navel) and cutting between them with a clean blade.
-5. The placenta usually comes out within 30 minutes. **Do not pull** on the cord.
-6. Putting the baby to the breast soon helps the uterus contract. Heavy bleeding after the placenta: massage the uterus firmly through the belly (below the navel) and seek urgent help.
+1. Wash hands and prepare clean dry towels and blankets. Help the mother into a comfortable position. Support the baby as it emerges; **do not pull the baby or cord** or try internal maneuvers.
+2. Dry the baby promptly, replace wet towels and keep warm. If breathing normally, place skin to skin with the mother, cover both and keep the baby's face visible and airway clear. Watch breathing continuously.
+3. **Not breathing normally or only gasping:** tell the dispatcher immediately. Dry and gently rub the back; do not shake, slap or hang the baby upside down. Do not keep stimulating while delaying breathing support: follow immediate dispatcher-led newborn resuscitation. A trained birth attendant should use the neonatal protocol; newborn resuscitation at birth is distinct from infant CPR above.
+4. **Leave the cord attached; do not tie or cut it.** Do not pull out the placenta. If it comes out, keep it for the birth team. Do not delay transport waiting for it.
+5. Heavy maternal bleeding or faintness is an emergency **before or after** the placenta. Keep the mother lying down and warm, tell the dispatcher and follow instructions. Cord cutting, internal procedures and treatment of postpartum hemorrhage require trained care.
 
-> Source: WHO — *Pregnancy, Childbirth, Postpartum and Newborn Care: a guide for essential practice* (3rd ed., 2015); Hesperian — *Where Women Have No Doctor*.
+This is immediate support while arranging care, not a planned unattended-birth protocol.
+
+> Sources: [Royal Cornwall Hospitals, Born Before Arrival v3.1, February 2026, §2.5.1](https://doclibrary-rcht.cornwall.nhs.uk/DocumentsLibrary/RoyalCornwallHospitalsTrust/Clinical/MidwiferyAndObstetrics/BornBeforeArrivalBBAClinicalGuideline.pdf); [AHA/AAP 2025, Part 5: neonatal resuscitation](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/neonatal-resuscitation). Pages checked: 2026-11-28.
 
 ## Long-term health kit
 
@@ -203,4 +197,6 @@ Birth almost always happens on its own; the helper's role is to **keep things cl
 - **Prevention:** sunscreen, insect repellent, mosquito nets, toothbrush and dental floss, pads/menstrual cup, condoms.
 - **Recommended printed books:** *Onde Não Há Médico* (*Where There Is No Doctor*), *Onde Não Há Dentista* (*Where There Is No Dentist*) and *Where Women Have No Doctor* (Hesperian — free PDFs at hesperian.org).
 
-Check expiry dates every 6 months. Expired medicines lose effectiveness; expired tetracyclines can be toxic — do not use them.
+Check supplies and expiry dates every 6 months as a household maintenance schedule. Follow storage labels and arrange replacements before expiry. Do not rely on expired medicines; ask a pharmacist about disposal and alternatives. Antiseptics in this kit are not for pouring into wounds; homemade alcohol and boiled equipment are not substitutes for sterile medical supplies.
+
+> Sources: [FDA: expired medicines](https://www.fda.gov/drugs/safe-disposal-medicines/dont-be-tempted-use-expired-medicines). Pages checked: 2026-11-28.

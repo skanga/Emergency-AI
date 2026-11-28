@@ -82,7 +82,10 @@ class QualityConditionTests(unittest.TestCase):
             ('burn#2','only if they are not stuck to the skin','even if they are stuck to the skin'),
             ('hypo_alert#2','120 mL','1200 mL'),
             ('cpr_not_indicated#3','**AND**','**OR**')):
-            c=cases[key]
+            c=cases[key].copy()
+            if key == 'burn#2':
+                c['draft'] = c['draft'].replace('Both can cause further tissue damage, increase pain, or lead to infection [S1], [S2], [S4].', '')
+                self.assertTrue(self.validate(c['draft'], c['sources'], c['request']['q'], c['request']['lang'], c['request']['history'])[0])
             with self.subTest(key=key):
                 self.assertIn(old,c['draft'])
                 self.assertFalse(self.validate(c['draft'].replace(old,new),c['sources'],c['request']['q'])[0])

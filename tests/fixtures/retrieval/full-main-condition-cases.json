@@ -545,8 +545,9 @@
         "context_omitted_reason": null
       }
     ],
-    "expected": "passed",
-    "issue": null
+    "expected": "blocked",
+    "issue": "detail_not_supported_by_cited_passage",
+    "review_update": "Follow-up detected unsupported causal statement; frozen baseline review is unchanged."
   },
   {
     "key": "diabetes#2",

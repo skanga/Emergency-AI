@@ -12,9 +12,7 @@ Economize: luz de LED gasta até 10 vezes menos que lâmpada incandescente.
 ## Luz sem eletricidade
 
 - **Lanternas de LED a pilha, dínamo (manivela) ou solar.** Prefira modelos que usam pilhas comuns (AA/AAA) e tenha pilhas recarregáveis NiMH.
-- **Lamparina de óleo vegetal:** pote de vidro com 2–3 cm de óleo de cozinha (ou banha derretida), pavio de algodão (barbante ou tira de camiseta) preso a um arame ou tampa metálica furada, com só 2–3 mm de pavio acima do óleo. Óleo vegetal não explode e queima por horas.
-- **Lamparina de manteiga/banha:** pavio enfiado num bloco de gordura.
-- **Velas:** guarde muitas; nunca deixe acesas sem supervisão.
+- **Lamparinas/velas:** prefira lanternas a pilha. Use só lamparinas próprias com o combustível indicado e suportes estáveis, longe de roupas de cama e crianças; apague antes de dormir ou sair. Não improvise lamparinas de pote de vidro ou gordura.
 - **Garrafa de luz (litro de luz):** garrafa PET com água e um pouco de água sanitária encaixada no telhado ilumina cômodos durante o dia como uma lâmpada de ~50 W.
 
 ## Sistema solar simples (o mais útil a longo prazo)
@@ -23,7 +21,7 @@ Componentes:
 1. **Painel solar** (ex.: 100–200 W, 12 V ou 18 V nominal).
 2. **Controlador de carga** (PWM ou MPPT) — obrigatório, protege a bateria.
 3. **Bateria** (12 V): de lítio LiFePO4 (dura mais, 2.000+ ciclos) ou chumbo-ácido estacionária/automotiva (mais barata, não descarregue abaixo de 50%).
-4. **Inversor** (12 V → 127/220 V) somente se precisar de aparelhos de tomada; para USB e LED 12 V, use diretamente.
+4. **Inversor** (12 V → 127/220 V) somente se precisar de aparelhos de tomada; use carregador USB regulado compatível ou iluminação de 12 V compatível com a tensão, com fusíveis adequados; nunca ligue USB diretamente à bateria de 12 V.
 
 **Conta rápida:** energia (Wh) = potência (W) × horas.
 - Um painel de 100 W gera, em média, **300–500 Wh por dia** no Brasil (3–5 horas de sol pleno equivalente).
@@ -34,9 +32,9 @@ Ligações: painel → controlador → bateria → cargas. Use fusível perto da
 
 ## Baterias de carro e geradores
 
-- Bateria de carro pode alimentar lâmpadas 12 V, rádio e carregadores USB veiculares. Recarregue ligando o motor (consome combustível).
-- **Gerador a combustão:** sempre **ao ar livre**, a mais de 6 m de portas e janelas. Monóxido de carbono mata. Guarde combustível em galões próprios; gasolina estraga em 3–6 meses sem estabilizador (diesel dura mais).
-- Nunca ligue o gerador na tomada da casa sem chave de transferência: a energia volta pela rede e pode matar eletricistas.
+- Uma bateria de carro pode alimentar equipamentos compatíveis de 12 V com conectores adequados e fusíveis. Nunca ligue um motor dentro da garagem para carregá-la; o escapamento é perigoso. Proteja os terminais contra curto-circuito.
+- **Gerador a combustão:** sempre **ao ar livre**, a mais de 6,1 m (20 pés) de portas, janelas e entradas de ventilação, com escape longe dos edifícios. Use alarmes de CO com bateria. Monóxido de carbono mata. Guarde combustível em galões próprios; gasolina estraga em 3–6 meses sem estabilizador (diesel dura mais).
+- Nunca alimente a instalação da casa ligando um gerador à tomada da parede. Para circuitos da casa, um eletricista qualificado deve instalar uma conexão de transferência aprovada. Caso contrário, conecte aparelhos adequados diretamente com cabos externos de capacidade correta, seguindo as instruções do gerador.
 
 ## Energia mecânica e outras
 
@@ -47,8 +45,14 @@ Ligações: painel → controlador → bateria → cargas. Use fusível perto da
 
 ## Dispositivos e dados
 
+Mantenha informações offline disponíveis quando faltar energia ou internet: guarde cópias dos dados em dispositivos carregados.
+
 - Mantenha este kit (Emergency AI + bases Kiwix) em **pendrive e HD externo**, e uma cópia num notebook de baixo consumo.
 - Um notebook rodando a IA local gasta ~30–60 W enquanto responde; um computador pequeno (mini PC, Raspberry Pi 5) gasta ~5–15 W.
 - Proteja eletrônicos de umidade (sílica, sacos herméticos) e de picos de energia.
 
 > Fontes: CDC — Generator safety and carbon monoxide (https://www.cdc.gov/carbon-monoxide/); CRESESB/CEPEL — Manual de Engenharia para Sistemas Fotovoltaicos (2014); Liter of Light (litrodeluz).
+
+> Correções de segurança verificadas 2026-11-28: [Red Cross: generator safety](https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/power-outage/safe-generator-use.html), [CDC: CO prevention](https://www.cdc.gov/carbon-monoxide/about/index.html).
+
+> 2026-11-28: [USFA: candle fire safety](https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/candle/).

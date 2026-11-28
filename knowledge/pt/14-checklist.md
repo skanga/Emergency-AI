@@ -4,7 +4,7 @@ Use estas listas para se preparar **antes** e para fazer inventário **durante**
 
 ## Mochila de 72 horas (por pessoa)
 
-- [ ] Água: 9 litros (3 L/dia) ou garrafa + filtro + pastilhas de cloro
+- [ ] Água: planeje pelo menos 4 L por pessoa por dia para beber e necessidades básicas, por 3 dias; mais no calor ou doença. Planeje transporte e reabastecimento seguros; filtro/pastilhas não substituem uma fonte confiável.
 - [ ] Comida pronta para 3 dias (barras, castanhas, enlatados com abre-fácil, frutas secas)
 - [ ] Kit de primeiros socorros + remédios de uso contínuo (7 dias)
 - [ ] Lanterna de cabeça + pilhas extras
@@ -26,7 +26,7 @@ Use estas listas para se preparar **antes** e para fazer inventário **durante**
 ### Água
 - [ ] Reservatório de 50–100 L por pessoa + sistema de captação de chuva
 - [ ] Filtro de cerâmica/membrana com velas/elementos de reposição
-- [ ] Água sanitária sem perfume (renovar a cada 6 meses) ou hipoclorito de cálcio granulado (dura mais)
+- [ ] Água sanitária sem perfume apropriada para tratar água, dentro da validade, ou pastilhas para água potável; siga as condições de [Água](01-water.md). Não substitua por produtos de piscina.
 
 ### Comida
 - [ ] 150–180 kg de grãos (arroz, trigo, milho, aveia, farinhas)
@@ -55,7 +55,7 @@ Use estas listas para se preparar **antes** e para fazer inventário **durante**
 
 ### Higiene
 - [ ] Sabão em barra e em pó, detergente
-- [ ] Papel higiênico, sacos de lixo resistentes, cal virgem/hidratada
+- [ ] Papel higiênico, sacos resistentes, luvas; siga a organização local de saneamento de emergência
 - [ ] Baldes com tampa (latrina de emergência)
 - [ ] Repelente, protetor solar, mosquiteiros
 
@@ -74,3 +74,5 @@ Use estas listas para se preparar **antes** e para fazer inventário **durante**
 
 - **A cada 6 meses:** trocar a água estocada, conferir validades de remédios e alimentos, testar lanternas e rádios, recarregar baterias.
 - **A cada ano:** revisar a lista conforme mudanças na família; praticar: acender fogo, purificar água, RCP, montar abrigo, usar o rádio.
+
+> 2026-11-28: [CDC: emergency water storage](https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html).

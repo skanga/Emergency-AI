@@ -3,7 +3,7 @@
 ## Rádio: a internet do apagão
 
 - **Rádio AM/FM/ondas curtas** (a pilha, dínamo ou solar): recebe avisos oficiais da Defesa Civil e notícias de longe. Ondas curtas alcançam outros países à noite.
-- **Rádios de uso livre (sem prova):**
+- Licenças e frequências permitidas dependem do país; GMRS nos EUA exige licença individual. Consulte o regulador nacional antes de transmitir.
   - **PX / Faixa do Cidadão (27 MHz, 40 canais):** no Brasil exige cadastro simples na Anatel; alcance de quilômetros, muito mais com antena externa. O **canal 9** é tradicionalmente reservado para emergência.
   - **Walkie-talkies FRS/PMR:** curto alcance (centenas de metros a poucos km). PMR446 (Europa), FRS/GMRS (EUA). No Brasil verifique a homologação Anatel.
 - **Radioamador (VHF/UHF/HF):** exige licença (no Brasil, prova da Anatel). Redes de radioamadores costumam atuar em desastres — é a melhor rede de comunicação independente. Vale tirar a licença antes da crise.
@@ -17,7 +17,7 @@
 - **SOS** em código Morse: `··· — — — ···` (3 curtos, 3 longos, 3 curtos), com luz ou som.
 - **Espelho de sinalização:** visível a dezenas de quilômetros num dia de sol. Faça um "V" com os dedos estendidos apontando para o alvo e mova o reflexo dentro do V.
 - **Sinais no chão** para aeronaves (grandes, 3 m ou mais, contrastantes): **V** = preciso de ajuda; **X** = preciso de assistência médica; **seta** = seguimos nesta direção.
-- **Fumaça:** de dia, fumaça escura (borracha, óleo) sobre fundo claro; ou branca (folhas verdes) sobre fundo escuro de mata.
+- **Sinais:** prefira apito, espelho, lanterna ou marca contrastante no chão. Não queime borracha, plástico ou óleo para produzir fumaça; gases tóxicos e fogo descontrolado aumentam o perigo.
 - Apito ouve-se muito mais longe que a voz e gasta menos energia.
 
 > Fonte: US Army ATP 3-50.21 *Survival* (2018), cap. sobre sinalização; Convenção de Aviação Civil Internacional (ICAO), Anexo 12 — sinais visuais terra-ar.
@@ -48,3 +48,5 @@ Esfregue uma agulha de costura **sempre no mesmo sentido** em um ímã (ou em se
 ## Informação confiável
 
 Em crises circulam boatos. Confie em fontes oficiais (Defesa Civil, rádios locais) e confirme informações com mais de uma fonte antes de agir.
+
+> Correções de segurança verificadas 2026-11-28: [EPA: waste burning](https://www.epa.gov/agriculture/agriculture-and-air-quality).

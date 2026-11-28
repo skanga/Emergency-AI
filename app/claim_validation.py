@@ -14,6 +14,7 @@ from .safety_patterns import (
     _breathing, _consciousness, _negative_swallow, _source_conditions, _swallowing,
 )
 from .claim_links import repeated_instruction
+from .quality_details import check_details
 from .action_patterns import WATER_INTAKE
 from .snake_claims import BODY, POSITION, CLEANING, positions, cleaning_scope_supported
 from .explanation_validation import check_explanations, relations
@@ -316,10 +317,17 @@ def _negative_scope_supported(name, claim, evidence, facts):
         # swallow. Do not generalize this to other OR branches or actions.
         unsafe_or = (name == 'oral' and _has(r'\b(?:unconscious|unresponsive) or unable to swallow safely\b', claim)
                      and _has(r'\bunconscious(?:ness)?\b', evidence)
-                     and not _has(r'\b(?:awake|responsive|conscious|breathing normally)\b', claim))
+                     and not _has(r'\b(?:awake|responsive|conscious|breathing normally|confused|weak|dizzy)\b', claim))
         if not unsafe_or:
             return False
     return True
+
+
+def _range_within(claimed, supported):
+    """A narrower cited interval is valid; expanding its bounds is not."""
+    lower, *upper = map(float, claimed.split('–'))
+    source_lower, *source_upper = map(float, supported.split('–'))
+    return source_lower <= lower <= (upper[0] if upper else lower) <= (source_upper[0] if source_upper else source_lower)
 
 
 def _injector_repeat_supported(claim, evidence, question):
@@ -332,7 +340,7 @@ def _injector_repeat_supported(claim, evidence, question):
     claimed = {q[2] for q in _quantities(claim) if q[-1] == 'min'}
     persistent = r'\b(?:persist\w*|not improv\w*|no improvement|still wheezing|still.*faint|nao melhorar\w*|no mejor\w*)\b'
     if claimed:
-        return claimed.issubset(durations) and _has(persistent, normalize(claim))
+        return all(any(_range_within(value, allowed) for allowed in durations) for value in claimed) and _has(persistent, normalize(claim))
     # Only explicit user timing can fill an omitted repeat interval. Assistant
     # history is absent from the planner's context_turns used here.
     elapsed = re.search(r'\b(?:used|gave|injected)\b.{0,65}\b(\d+) minutes? ago\b', question)
@@ -501,6 +509,8 @@ def _matches(rule, text, evidence=False):
     matches = list(re.finditer(rule.pattern, text))
     if rule.name == 'injector':
         matches.extend(re.finditer(r'\b(?:(?:use|give|administer) (?:a |the )?(?:second|another) (?:dose|injection)|repeat (?:the )?(?:epinephrine|adrenaline) injection)\b', text))
+    if rule.name == 'injector':
+        matches.extend(re.finditer(r'\b(?:second|another) (?:auto injector|injector|dose)\b.{0,35}\b(?:use|give|administer) it\b', text))
     if rule.name == 'oral':
         matches.extend(WATER_INTAKE.finditer(text))
     return matches
@@ -549,6 +559,22 @@ def check_claims(answer, sources, plan):
                         cited = list(dict.fromkeys(_CITE.findall(following)))
                         if cited:
                             citation_span = [next_start, next_end]
+                # A plain prohibition or repeat-injector heading can point to
+                # its nearby explanation/list citation. Evidence is still checked
+                # against the original action and current user facts below.
+                if not cited and (
+                        (rule.name == 'cpr' and not positive and repeated_instruction(scope, 'cpr'))
+                        or (rule.name == 'oral' and not positive)
+                        or (rule.name == 'injector' and _has(_REPEAT_INJECTOR, text))):
+                    for following, next_start, next_end in units[index + 1:index + 4]:
+                        if re.match(r'\s*#{1,6}\s', following):
+                            break
+                        if rule.name == 'oral' and '\n' in answer[end:next_end]:
+                            break
+                        found = list(dict.fromkeys(_CITE.findall(following)))
+                        if found:
+                            cited, citation_span = found, [next_start, next_end]
+                            break
                 if (rule.name in ('snake_tourniquet', 'snake_transport', 'cpr') and not condition
                         and (not positive or rule.name == 'snake_transport')
                         and not cited and index <= 2 and repeated_instruction(scope, rule.name)):
@@ -571,6 +597,7 @@ def check_claims(answer, sources, plan):
                                    'claim_type':'warning', 'cited_ids':cited, 'evidence':[], 'status':'unverified'})
                     continue
                 supported, quantity_failure, method_failure, restriction_failure = [], False, False, False
+                oral_parts = []
                 for n in cited:
                     source = by_n.get(n)
                     if not source:
@@ -645,7 +672,18 @@ def check_claims(answer, sources, plan):
                             # Restricted passages cannot become universal advice.
                             if _has(r'\b(?:only for|only in|specific|certain|somente|apenas|solo|solamente)\b.{0,40}\b(?:species|especies)\b|\b(?:species|especies) specific\b', context):
                                 continue
-                        if not _quantities(raw).issubset(_quantities(snippet)):
+                        if positive and rule.name == 'oral' and _repeat_supported(raw, snippet):
+                            oral_parts.append((_quantities(snippet), {
+                                'source_n': source['n'], 'span': [source_start, source_end],
+                                'text_sha256': hashlib.sha256(source['text'].encode()).hexdigest()}))
+                        quantities, source_quantities = _quantities(raw), _quantities(snippet)
+                        quantities_supported = quantities.issubset(source_quantities)
+                        if rule.name == 'injector':
+                            quantities_supported = all(any(
+                                q[:2] == candidate_q[:2] and q[3] == candidate_q[3]
+                                and _range_within(q[2], candidate_q[2])
+                                for candidate_q in source_quantities) for q in quantities)
+                        if not quantities_supported:
                             quantity_failure = True
                             continue
                         if positive and rule.name == 'injector' and not _injector_repeat_supported(raw, snippet, question):
@@ -655,6 +693,12 @@ def check_claims(answer, sources, plan):
                         supported.append({'source_n':source['n'], 'span':[source_start, source_end],
                                           'text_sha256':hashlib.sha256(source['text'].encode()).hexdigest()})
                         break
+                # A food portion and the carbohydrate target may be in two
+                # cited, condition-qualified passages. Every quantity must be
+                # covered; unrelated food/actions never enter oral_parts.
+                if not supported and oral_parts and _quantities(raw).issubset(
+                        set().union(*(quantities for quantities, _ in oral_parts))):
+                    supported = [evidence for _, evidence in oral_parts]
                 if supported and rule.name == 'injector' and quantity_failure:
                     # Conflicting cited repeat intervals cannot be excused by a
                     # different citation that happens to match the claim.
@@ -670,6 +714,9 @@ def check_claims(answer, sources, plan):
                 if citation_span is not None:
                     claim.update(citation_binding=('repeated_prohibition' if rule.name in ('snake_tourniquet', 'cpr') else 'repeated_instruction'), citation_answer_span=citation_span)
                 claims.append(claim)
+    detail_issues, detail_claims = check_details(sources, plan, units)
+    issues.extend(detail_issues)
+    claims.extend(detail_claims)
     explanation_issues, explanation_claims = check_explanations(answer, sources, plan, units)
     issues.extend(explanation_issues)
     claims.extend(explanation_claims)

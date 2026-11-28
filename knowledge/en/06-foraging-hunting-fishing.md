@@ -28,9 +28,9 @@ Milky sap (with known exceptions), bitter almond smell, leaves in groups of thre
 
 ### Edibility test
 
-Military manuals describe a "universal edibility test" (testing contact with the skin, lip, tongue and small doses over hours). It is **not reliable for highly toxic plants** and should be a **last resort**, never used for mushrooms.
+Do not use skin, lip or taste tests to decide whether an unknown plant is edible, even in an emergency. Absence of an immediate reaction does not prove safety. Use only positively identified food species and their known edible parts; otherwise choose another food source.
 
-> Source: US Army ATP 3-50.21 *Survival* (2018), section on plants and the universal edibility test.
+> [Poison Control: poison hemlock and unknown plants](https://www.poison.org/articles/can-poison-hemlock-be-deadly-184).
 
 ## Insects
 
@@ -62,3 +62,5 @@ Traps work 24 hours a day and use less energy than active hunting. Use them only
 - Very lean rabbits and cavies: supplement the diet with fat (extremely lean meat as the only food causes "rabbit starvation").
 
 > Sources: US Army ATP 3-50.21 *Survival* (2018); CDC — Tularemia and Leptospirosis fact sheets.
+
+> Safety corrections checked 2026-11-28: [Poison Control: unknown plants](https://www.poison.org/articles/can-poison-hemlock-be-deadly-184).

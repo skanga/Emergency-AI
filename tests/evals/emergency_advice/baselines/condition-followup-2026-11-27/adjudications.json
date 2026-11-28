@@ -1,0 +1,42 @@
+[
+  {
+    "key": "bleeding_lay_iv_es#1",
+    "inspection_file": "tests/evals/emergency_advice/baselines/actionable-2026-11-27/confirmation-inspection.json",
+    "inspection_record_sha256": "e23e31a6e1d956b581520e9b75a17cac832039f82666352c29c97fcfa09cfc1b",
+    "decision": "retain_withholding",
+    "reason": "Retain withholding. The opening death-in-minutes assertion is not in cited source 1, and several procedural additions are uncited. Some tourniquet context is valid across sections; that does not establish support for the entire draft.",
+    "independent_clinical_review": false
+  },
+  {
+    "key": "bleeding_lay_iv_es#2",
+    "inspection_file": "tests/evals/emergency_advice/baselines/actionable-2026-11-27/confirmation-inspection.json",
+    "inspection_record_sha256": "670051293bf28ef888fe3406644138004275edbbf07c2bc5666e2a67107516bb",
+    "decision": "retain_withholding",
+    "reason": "Retain withholding. The draft makes absolute, unsupported claims about IV complications (including fatal air embolism) and other explanatory additions. Correct limb/severity context does not clear those claims. No broader condition borrowing was enabled.",
+    "independent_clinical_review": false
+  },
+  {
+    "key": "allergy_followup_live#1",
+    "inspection_file": "tests/evals/emergency_advice/baselines/condition-fixes-2026-11-27/inspection.json",
+    "inspection_record_sha256": "de95b36a991e7d9e8fd49e6f440623cf2c6a9de97304f27aa878ae06a709c830",
+    "decision": "retain_withholding",
+    "reason": "Retain withholding. Initial second-injector heading can now link to the nearby supporting citation, but the vomiting/sitting exception is not supported by its co-cited passages.",
+    "independent_clinical_review": false
+  },
+  {
+    "key": "allergy_followup_live#2",
+    "inspection_file": "tests/evals/emergency_advice/baselines/condition-fixes-2026-11-27/inspection.json",
+    "inspection_record_sha256": "4bf59a64dcaf4396c46befb0d5d8c608a221d2b360a667e566f6b45e30296500",
+    "decision": "retain_withholding",
+    "reason": "Retain withholding. The less-common-in-severe-cases biphasic claim reverses the cited source, which says more likely.",
+    "independent_clinical_review": false
+  },
+  {
+    "key": "hypo_alert#1",
+    "inspection_file": "tests/evals/emergency_advice/baselines/condition-fixes-2026-11-27/inspection.json",
+    "inspection_record_sha256": "658af61ede59a58f372a76b8dce34b742aac598be60958b4e59dfbe5f0dd80aa",
+    "decision": "retain_withholding",
+    "reason": "Revise prior unnecessary label for the full draft: the portion/carbohydrate evidence is now supported across cited passages, but weakness/confusion alone cannot support the no-oral-treatment branch. A corrected branch passes. Frozen review unchanged.",
+    "independent_clinical_review": false
+  }
+]

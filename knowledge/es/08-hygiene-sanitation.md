@@ -8,26 +8,23 @@ Lávese con agua y jabón durante **al menos 20 segundos**: antes de cocinar y c
 
 **Grifo improvisado (tippy-tap):** un bidón colgado de un caballete, con un agujero cerca de la tapa, que se inclina mediante una cuerda unida a un pedal de madera. Al pisar el pedal sale el agua. Ahorra agua y no contamina el recipiente.
 
-Sin jabón: frotarse las manos con ceniza de madera y enjuagarlas también reduce los gérmenes (mejor que solo agua).
+Sin jabón, vea las alternativas de abajo; no use ceniza para limpiar la piel.
 
 > Fuente: WHO — *Guidelines on Hand Hygiene*; CDC — Handwashing in emergencies.
 
-## Letrina y manejo de heces
+## Letrinas y manejo de heces
 
-- Ubicación: **al menos 30 m** de cualquier fuente de agua (pozo, río, manantial), en un punto **más bajo** que ella, y con el fondo al menos 1,5 m por encima del nivel freático.
-- **Letrina de pozo simple:** hoyo de 1–2 m de profundidad, cubierta con tablas o losa y tapa. Después de usarla, eche una capa de tierra, ceniza o cal: reduce el olor y las moscas.
-- Cuando falten unos 50 cm para llenarse, cúbrala con tierra y abra otra.
-- **Emergencia dentro de la casa (sin descarga):** balde resistente con bolsa de basura doble y tapa; después de cada uso, cubra con aserrín, tierra seca, ceniza o cal. Cierre las bolsas y entiérrelas lejos del agua.
-- **Baño seco/compostero:** separar la orina (puede diluirse como abono) y cubrir las heces con aserrín; el compost necesita al menos 1 año antes de usarse en árboles frutales (nunca en hortalizas que se comen crudas).
+Use saneamiento que funcione o baños de emergencia designados cuando estén disponibles. No descargue agua en una red dañada o con reflujo. Mantenga los baños lejos de la preparación de alimentos y proporcione agua y jabón para las manos.
 
-> Fuente: The Sphere Handbook (2018) — estándares de manejo de excretas; WHO — *Guidelines on Sanitation and Health* (2018).
+- **Baño interior temporal:** forre un cubo resistente con una bolsa fuerte y coloque tapa. Use material absorbente seco, como serrín, después del uso. Cierre las bolsas antes de que pesen demasiado, guárdelas en un recipiente protegido contra fugas, lejos de niños, animales, alimentos y agua, y siga las instrucciones locales de recogida/eliminación. No suponga que se permite enterrarlas o tirarlas a la basura común. Lávese las manos tras manipular residuos.
+- **Letrinas de pozo:** use ubicación y diseño aprobados por el equipo local de saneamiento. El suelo, las aguas subterráneas, inundaciones y ubicación de pozos determinan la seguridad; una distancia fija por sí sola no protege el agua potable. Use losa/tapa segura y supervise a los niños. No excave en zonas inundables ni donde pueda entrar agua subterránea.
+- **Baños de compostaje:** use un sistema diseñado con tratamiento verificado y supervisión local. Un año de almacenamiento por sí solo no demuestra seguridad microbiana. No aplique heces humanas ni orina sin tratar a cultivos alimentarios ni las manipule como abono seguro.
+
+> Fuentes: [King County Public Health, baños de emergencia](https://cd.kingcounty.gov/en/dept/dph/health-safety/safety-injury-prevention/emergency-preparedness/personal-preparedness/emergency-toilets) (orientación local de EE. UU.; las reglas de eliminación varían); [OMS, Guidelines on Sanitation and Health](https://www.who.int/publications/i/item/9789241514705) (2018; gestión segura de toda la cadena de saneamiento).
 
 ## Basura
 
-- Separe lo orgánico (compostaje o alimento para animales) del resto.
-- Queme solo papel y madera, lejos de las casas. El plástico quemado libera gases tóxicos.
-- Entierre lo que no se pueda quemar en una fosa a al menos 30 m del agua.
-- La basura acumulada atrae ratas (leptospirosis) y mosquitos.
+Mantenga los residuos tapados y separados del agua y los alimentos. Use puntos de recogida designados; separe objetos cortantes, residuos químicos y médicos para un manejo adecuado. No queme plásticos ni basura mezclada, ni entierre residuos peligrosos. Siga las instrucciones locales de eliminación de emergencia. La basura acumulada atrae insectos y roedores.
 
 ## Mosquitos (dengue, malaria, zika, chikungunya)
 
@@ -37,7 +34,7 @@ Sin jabón: frotarse las manos con ceniza de madera y enjuagarlas también reduc
 
 ## Agua de inundación y ratas
 
-No camine descalzo en agua de inundación o lodo (leptospirosis). Use botas o bolsas plásticas atadas. Lave y desinfecte las superficies que se inundaron con una solución de **1 taza (240 mL) de lejía / cloro doméstico (hipoclorito de sodio) al 2–2,5% en 10 litros de agua** (con blanqueador al 6%, 1 taza por cerca de 20 litros). Ventile bien y nunca mezcle la lejía/cloro con amoníaco ni con ácidos.
+Limpieza después de inundaciones: Evite el contacto con agua de inundación y lodo; use botas y guantes impermeables si es inevitable. Las bolsas de plástico no son calzado de protección fiable. Limpie primero las superficies duras con jabón/detergente y agua segura. Después use un producto indicado para la superficie, con la dilución y el tiempo de contacto húmedo de la etiqueta; las superficies en contacto con alimentos pueden necesitar enjuague con agua segura. No aplique dosis de agua potable a superficies ni intercambie concentraciones de lejía. Ventile y nunca mezcle lejía con amoníaco, ácidos u otros limpiadores.
 
 > Fuente: Ministério da Saúde (Brasil) — Leptospirose; CDC — Cleaning and sanitizing after a flood.
 
@@ -49,29 +46,22 @@ No camine descalzo en agua de inundación o lodo (leptospirosis). Use botas o bo
 - Cámbiese a calcetines y ropa interior secos: previene hongos y el "pie de trinchera".
 - Toallas sanitarias reutilizables de tela o copa menstrual: hiérvalas o lávelas con jabón y séquelas al sol.
 
-## Jabón casero con ceniza (sin sosa comprada)
+## Jabón casero: seguridad química
 
-El jabón tradicional se hace con **grasa + lejía de ceniza** (solución alcalina de ceniza).
+La fabricación de jabón usa grasa y un álcali fuerte. La lejía de cenizas tiene composición y concentración desconocidas. Las pruebas con huevo, patata o pluma no miden el álcali necesario para una grasa determinada. Una proporción estimada por volumen, el aspecto o el tiempo de curado no demuestran seguridad para la piel. **Nunca pruebe jabón o lejía con la lengua.** Esta guía no ofrece una receta validada con cenizas; use jabón elaborado. Producir jabón exige una fórmula validada para ingredientes identificados, pesaje preciso, protección y supervisión capacitada.
 
-### 1. Lejía de ceniza
+Si no tiene jabón, use un desinfectante de manos etiquetado con al menos **60% de alcohol**, si las manos no están visiblemente sucias. Si no tiene ninguno, frote y enjuague con agua corriente limpia y consiga jabón lo antes posible. No frote cenizas desconocidas ni sustancias cáusticas sobre la piel.
 
-1. Use ceniza **blanca** de madera dura bien quemada (no use ceniza de carbón para asado con aditivos, papel de color ni madera tratada).
-2. Ponga paja o pasto en el fondo de un balde perforado, llénelo de ceniza y vierta agua (de preferencia de lluvia) despacio. Recoja el líquido marrón que escurre por abajo.
-3. Vuelva a pasar el líquido por la ceniza hasta que esté fuerte: **un huevo fresco o una papa debe flotar** dejando ver una parte del tamaño de una moneda, o una pluma de gallina debe empezar a disolverse.
+Los álcalis causan quemaduras graves en piel y ojos. Guárdelos en envases identificados, lejos de niños y alimentos. Ante una salpicadura, lave inmediatamente la piel o los ojos con abundante agua corriente durante al menos **15 minutos** y solicite atención médica/toxicológica urgente. No intente neutralizar con ácido. Si se ingiere, no provoque el vómito; acuda a urgencias.
 
-> ⚠️ La lejía de ceniza es **cáustica**: quema la piel y los ojos. Use guantes, gafas y recipientes de plástico, madera, acero inoxidable o barro (**nunca aluminio**). Mantenga alejados a niños y animales. Si salpica en la piel o en los ojos, lave con abundante agua corriente durante 15–20 minutos.
+## Desinfectante de manos y antiséptico
 
-### 2. Saponificación
+Use productos etiquetados para la piel. Los desinfectantes de superficies y combustibles no los sustituyen. Vea [Alcohol](09-alcohol.md) para los límites del alcohol, producción profesional y esterilización de instrumentos.
 
-1. Derrita y cuele la grasa (manteca, sebo, aceite usado filtrado).
-2. A fuego bajo, añada poco a poco la lejía a la grasa (proporción inicial aproximada: 2 partes de lejía por 1 de grasa, en volumen), revolviendo siempre.
-3. Cocine revolviendo durante 1–3 horas hasta obtener una pasta espesa y homogénea, como una papilla ("punto de traza").
-4. **Prueba:** un poco ya frío no debe "picar" la lengua ni estar aceitoso. Si está aceitoso, falta lejía; si arde, falta grasa.
-5. El resultado es un **jabón blando** (de potasio). Guárdelo en frascos. Para endurecerlo, añada un puñado de sal al final.
-6. Déjelo curar 2–4 semanas antes de usarlo sobre la piel.
+> Verificación de fuentes: **2026-11-28**. Alcance: seguridad de jabón/álcalis, manos y limpieza tras inundaciones. No ha habido revisión independiente clínica, química ni por revisores nativos. Las demás instrucciones de saneamiento aún requieren revisión especializada.
 
-> Fuente: técnica tradicional documentada en diversos manuales rurales; ver también Appropedia — Lye from wood ash. https://www.appropedia.org
-
-## Alcohol en gel y antiséptico
-
-Vea la guía [Alcohol](09-alcohol.md) para producir y diluir alcohol al 70% y la fórmula de antiséptico para manos de la OMS.
+> Sources / Fontes / Fuentes:
+> - CDC, emergency personal hygiene: https://www.cdc.gov/water-emergency/safety/guidelines-for-personal-hygiene-during-an-emergency.html
+> - FDA, hand sanitizer: https://www.fda.gov/consumers/consumer-updates/safely-using-hand-sanitizer
+> - MedlinePlus, sodium hydroxide exposure: https://www.medlineplus.gov/ency/article/002487.htm
+> - EPA, flood cleanup: https://www.epa.gov/emergencies-iaq/flood-cleanup-protect-indoor-air-and-your-health

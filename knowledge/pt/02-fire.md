@@ -77,13 +77,15 @@ Funciona também com fungos secos, miolo de sabugo de milho e cordão de sisal.
 - Faça um estrado de galhos para o fogo não ficar sobre o chão molhado.
 - Raspe "palitos de pena" (feather sticks): lascas finas presas a um graveto, que expõem a madeira seca.
 - Resinas de pinheiro (pinho-de-resina, "fatwood") queimam mesmo úmidas.
-- Algodão com vaselina e borracha de câmara de pneu são ótimos aceleradores improvisados.
+- Use gravetos secos ou acendedor próprio conforme as instruções. Não queime borracha, plástico ou óleo usado.
 
 ## Segurança
 
 - Limpe um círculo de 3 m em volta, sem folhas secas. Mantenha água ou terra por perto.
 - Nunca faça fogo sob galhos baixos, em turfa ou raízes (o fogo pode correr por baixo da terra).
-- **Monóxido de carbono:** nunca use braseiro, fogareiro, gerador ou churrasqueira em ambiente fechado. O gás não tem cheiro e mata dormindo. Sintomas: dor de cabeça, tontura, náusea, sonolência. Ventile e saia ao ar livre.
+- **Monóxido de carbono:** nunca use churrasqueira, fogareiro de camping ou gerador dentro de casa, barraca ou garagem, mesmo com janelas abertas. Se suspeitar de CO, leve todos imediatamente ao ar livre e chame socorro de um local seguro; não fique para ventilar nem volte para desligar equipamentos.
 - Apague totalmente: água, mexa, mais água, até poder tocar as cinzas com as costas da mão.
 
 > Fontes: US Army ATP 3-50.21 *Survival* (2018), cap. sobre fogo; CDC — Carbon Monoxide Poisoning Prevention. https://www.cdc.gov/carbon-monoxide/
+
+> Correções de segurança verificadas 2026-11-28: [CDC: CO prevention](https://www.cdc.gov/carbon-monoxide/about/index.html), [EPA: waste burning](https://www.epa.gov/agriculture/agriculture-and-air-quality).

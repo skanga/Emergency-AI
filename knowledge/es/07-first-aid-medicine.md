@@ -2,136 +2,128 @@
 
 > ⚠️ **AVISO MÉDICO:** estas son orientaciones de primeros auxilios basadas en directrices públicas reconocidas, citadas en cada sección. **No sustituyen** a médicos, enfermeros ni servicios de emergencia. Siempre que sea posible, busque atención (en Brasil: SAMU 192 / Bomberos 193; 112 en muchos países y en la Unión Europea, 911 en gran parte de América). Para los medicamentos, siga el prospecto y la prescripción. Haga un curso presencial de primeros auxilios: la práctica salva vidas.
 
+> **Revisión de fuentes: 2026-11-28.** Revisión editorial de las ediciones/páginas siguientes; **no hubo revisión clínica independiente por un profesional cualificado**. Primeros auxilios generales, con orientación brasileña sobre animales venenosos y criterios de tétanos de EE. UU. identificados. Números de emergencia y reglas de medicamentos varían localmente. Este texto no enseña procedimientos que requieren formación.
+
 ## Evaluación inicial: seguridad y X-ABCDE
 
-1. **¿La escena es segura?** No se convierta en una segunda víctima (fuego, electricidad, tránsito, derrumbe).
-2. **¿Responde?** Tóquele los hombros y llámelo en voz alta.
-3. **X — hemorragia eXanguinante:** ¿sangrado grave? Contrólelo primero (vea abajo).
-4. **A — vía aérea:** ¿abierta? Incline la cabeza y eleve el mentón (si no hay sospecha de trauma de cuello).
-5. **B — respiración:** mire, escuche y sienta hasta por 10 segundos. Respiración ausente o solo "boqueos" (gasping) = paro cardíaco → RCP.
-6. **C — circulación:** palidez, piel fría y húmeda, pulso rápido = shock.
-7. **D — nivel de conciencia.**
-8. **E — exposición:** busque otras lesiones y proteja del frío.
+1. Compruebe fuego, electricidad, tránsito y otros peligros antes de acercarse.
+2. Compruebe respuesta y respiración durante no más de 10 segundos. Si no responde y no respira normalmente (incluidos jadeos agónicos), llame a emergencias con el altavoz, pida un DEA e inicie RCP. Un rescatista sin formación no debe retrasar la RCP para buscar el pulso o completar X-ABCDE.
+3. Ante sangrado con riesgo de vida, aplique presión inmediata; pida a otra persona que controle el sangrado mientras llama y evalúa la respiración.
+4. Si está inconsciente pero respira normalmente, use la posición lateral de seguridad cuando no se sospeche lesión. Vigile la respiración. Ante posible lesión de columna, reduzca el movimiento, pero abrir la vía aérea, hacer RCP y salir del peligro tienen prioridad. Siga al operador.
 
-**Posición lateral de seguridad:** una persona inconsciente que respira normalmente y sin sospecha de trauma de columna debe quedar de lado, para no atragantarse con el vómito.
+X-ABCDE es una evaluación estructurada para personal formado, no un requisito para iniciar primeros auxilios.
 
-> Fuente: International Federation of Red Cross and Red Crescent Societies (IFRC) — *International First Aid, Resuscitation and Education Guidelines 2020*.
+> Fuentes: [AHA 2025, Part 7: recognition / lay-rescuer CPR](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support/); [AHA/Red Cross 2024, §5.1: positioning](https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines/). Páginas consultadas: 2026-11-28.
 
 ## Paro cardíaco: RCP (reanimación cardiopulmonar)
 
-**Adulto que no responde y no respira normalmente:**
+**Adulto sin respuesta y sin respiración normal:** llame a emergencias con el altavoz y pida un DEA.
 
-1. Pida ayuda y un DEA (desfibrilador) si lo hay.
-2. Manos superpuestas en el **centro del pecho** (mitad inferior del esternón), brazos estirados.
-3. Comprima **5 a 6 cm** de profundidad, **100 a 120 veces por minuto** (ritmo de la canción "Stayin' Alive"), dejando que el pecho vuelva por completo entre compresiones.
-4. Si está entrenado: 30 compresiones y 2 ventilaciones. Si no: **solo compresiones continuas**.
-5. No se detenga hasta que la persona vuelva a respirar, llegue ayuda o usted quede exhausto. Túrnense cada 2 minutos si hay más personas.
+1. En una superficie firme, coloque las manos superpuestas en la mitad inferior del esternón. Comprima **5–6 cm**, **100–120/min**, permitiendo que el pecho vuelva por completo.
+2. Si tiene formación y está dispuesto, haga **30 compresiones y 2 ventilaciones**, cada una durante cerca de 1 segundo, solo hasta elevar el pecho. De lo contrario, haga compresiones continuas y siga al operador.
+3. Encienda el DEA, coloque los parches y siga sus instrucciones. Nadie debe tocar a la persona durante el análisis o la descarga. Reanude la RCP inmediatamente cuando se indique.
+4. Continúe hasta que vuelva la respiración normal/señales de vida, el personal tome el relevo, el lugar sea peligroso o no pueda continuar. Otro rescatista puede relevarle cada 2 minutos, con una interrupción mínima.
 
-**Niño (de 1 año hasta la pubertad):** una o dos manos, profundidad de cerca de 1/3 del pecho (~5 cm). **Bebé (<1 año):** dos dedos, cerca de 4 cm. En niños y ahogados, las ventilaciones son especialmente importantes.
+**Niño (1 año hasta la pubertad):** una o dos manos, cerca de **5 cm**, al menos **1/3** de la profundidad del pecho. **Bebé (<1 año, excepto recién nacido durante el parto):** comprima la mitad inferior del esternón con el **talón de una mano** o **dos pulgares con ambas manos rodeando el tórax**. Si no puede rodearlo, use el talón de una mano. Profundidad: cerca de **4 cm**, al menos **1/3** del pecho; frecuencia **100–120/min**. Un rescatista usa **30:2**; dos rescatistas formados en RCP pediátrica usan **15:2**. Las ventilaciones son especialmente importantes en niños y ahogamiento; si no puede ventilar, comprimir es mejor que no hacer RCP. Use parches/configuración pediátrica del DEA si están disponibles; de lo contrario, siga las instrucciones del aparato.
 
-> Fuente: American Heart Association — *2020 Guidelines for CPR and Emergency Cardiovascular Care* (y actualizaciones). https://cpr.heart.org
+> Fuentes: [AHA 2025, Part 7: adult CPR / AED](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support/); [AHA/AAP 2025, Part 6: pediatric CPR](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/pediatric-basic-life-support). Páginas consultadas: 2026-11-28.
 
 ## Atragantamiento (obstrucción de la vía aérea)
 
-- **¿Tose con fuerza?** Anímelo a toser; no le golpee.
-- **No puede toser, hablar ni respirar (adulto y niño > 1 año):** dé **5 golpes firmes entre los omóplatos** con la persona inclinada hacia adelante y luego **5 compresiones abdominales** (maniobra de Heimlich: puño cerrado por encima del ombligo, tirando hacia adentro y hacia arriba). Alterne hasta desobstruir.
-- **Embarazadas y personas con obesidad:** compresiones en el pecho en lugar del abdomen.
-- **Bebé (<1 año):** boca abajo apoyado en su antebrazo, cabeza más baja, **5 golpes en la espalda**; voltéelo y haga **5 compresiones en el pecho** con dos dedos. **No haga compresiones abdominales en bebés.**
-- Si queda inconsciente: inicie RCP; mire la boca antes de las ventilaciones y retire el objeto solo si es visible.
+- **Tos eficaz y puede hablar/llorar:** anime a toser y observe.
+- **Tos débil/ausente, no puede hablar/llorar o respirar:** llame a emergencias. En adulto o niño de **1 año o más**, incline hacia delante y dé **5 golpes en la espalda** entre los omóplatos, luego **5 compresiones abdominales** por encima del ombligo y debajo del esternón, hacia dentro y arriba. Repita hasta expulsar el objeto o perder la respuesta.
+- En embarazo avanzado o si no puede rodear el abdomen, use compresiones torácicas en vez de abdominales.
+- **Bebé (<1 año):** sostenga mandíbula/cabeza sin presionar la garganta; póngalo boca abajo con la cabeza por debajo del pecho. Dé **5 golpes en la espalda**, gírelo boca arriba sosteniendo la cabeza y haga **5 compresiones torácicas con el talón de una mano** sobre la mitad inferior del esternón. Repita. **Nunca haga compresiones abdominales en bebés.**
+- Si no responde, colóquelo en una superficie firme e inicie RCP con compresiones. Antes de ventilar, retire un objeto solo si es claramente visible; **nunca barra a ciegas con el dedo**. Busque evaluación después de las maniobras o si persisten síntomas.
 
-> Fuente: IFRC 2020; European Resuscitation Council Guidelines 2021 — First Aid / Basic Life Support.
+> Fuentes: [AHA 2025, Part 7: foreign-body airway obstruction](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support/); [AHA/AAP 2025, Part 6: foreign-body airway obstruction](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/pediatric-basic-life-support). Páginas consultadas: 2026-11-28.
 
 ## Sangrado grave
 
-1. **Presión directa firme** sobre la herida con un paño limpio, gasa o la propia mano (con guante o plástico) durante al menos 10 minutos, sin aflojar para "mirar".
-2. Si se empapa, **no lo retire**: ponga más tela encima y siga presionando.
-3. Herida profunda (axila, ingle, cuello): **rellene la herida (taponamiento)** con gasa/paño limpio, empujando hacia adentro, y mantenga presión fuerte.
-4. **Torniquete** — para un sangrado con riesgo de vida en brazo o pierna que no se detiene con presión:
-   - Colóquelo **5–7 cm por encima de la herida** (nunca sobre la articulación); si no sabe dónde está, colóquelo "alto y apretado" en la raíz del miembro.
-   - Apriete hasta que el sangrado **se detenga**. Duele — es normal.
-   - **Anote la hora** (en la frente o en el torniquete). No lo afloje; lleve a la persona a recibir atención.
-   - Improvisado: tira ancha (3–5 cm) + un palo para girar (molinete). Una cuerda fina o un alambre cortan la piel y no funcionan bien.
-5. Acueste a la persona y manténgala abrigada (prevención del shock).
+**Sangre a chorros, formando un charco o que continúa abundantemente, o signos de shock: llame inmediatamente a emergencias.** Use guantes si los tiene.
 
-> Fuente: American College of Surgeons — *Stop the Bleed*. https://www.stopthebleed.org ; IFRC 2020.
+1. Presione firmemente la herida con gasa o paño limpio. Mantenga la presión sin levantar repetidamente para mirar. No espere 10 minutos fijos para intensificar el control de un sangrado con riesgo de vida.
+2. Si se empapa, mantenga presión en el apósito original; otro apósito puede ayudar. No siga apilando paños sueltos mientras continúa el sangrado.
+3. Para sangrado con riesgo de vida en brazo/pierna no controlado por presión, use un **torniquete comercial**, siguiendo al fabricante o al operador: **5–7 cm por encima de la herida**, hacia el tronco, nunca sobre una articulación. Apriete hasta detenerlo, asegure, anote la hora y **no afloje ni retire**. Continúe la evacuación urgente.
+4. **Requiere formación:** el taponamiento de heridas profundas adecuadas (por ejemplo ingle) y los torniquetes improvisados requieren práctica supervisada. Esta guía no enseña taponamiento de cuello, tórax o abdomen. Mantenga presión directa mientras busca ayuda formada; no presione objetos incrustados.
+5. Mantenga abrigada a la persona, vigile la respiración y busque atención urgente aunque pare el sangrado.
+
+> Fuentes: [AHA/Red Cross 2024, §9.1: external bleeding control](https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines/); [ACS STOP THE BLEED: practical training](https://www.stopthebleed.org/get-trained/); [DoW STOP THE BLEED: tourniquet placement](https://www.dodstopthebleed.org/faq/). Páginas consultadas: 2026-11-28.
 
 ## Shock
 
 Piel pálida, fría y húmeda, pulso rápido y débil, respiración rápida, confusión, sed.
 
 - Controle la causa (sangrado, deshidratación, alergia).
-- Acueste a la persona; si no hay trauma en piernas/columna, puede elevarle las piernas unos 30 cm.
+- Acueste si lo tolera. No eleve rutinariamente las piernas tras una lesión o si empeora el dolor o la respiración. Si vomita o está menos alerta pero respira normalmente, proteja la vía aérea con la posición lateral de seguridad.
 - Abríguela con cobijas y aíslela del suelo.
-- Busque atención urgente.
+- Llame a emergencias. No dé comida ni bebida a una persona en shock.
 
-> Fuente: IFRC 2020.
+> Fuentes: [AHA/Red Cross 2024, §5.2: shock positioning](https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines/); [St John Ambulance Cymru: shock](https://www.sjacymru.org.uk/en/page/advice). Páginas consultadas: 2026-11-28.
 
 ## Quemaduras
 
 1. Aleje a la persona de la fuente de calor. Si la ropa se prende fuego: **deténgase, tírese al suelo y ruede**.
 2. **Enfríe con agua corriente fría (no helada) durante al menos 20 minutos** — sirve hasta 3 horas después de la quemadura.
 3. Retire anillos, relojes y ropa no adherida antes de que se hinche.
-4. Cubra con **film plástico de cocina** (en capas, sin envolver apretado) o un paño limpio y húmedo.
+4. Tras enfriar, coloque **film plástico de cocina** suelto sobre la quemadura (nunca alrededor de un miembro ni sobre la cara), o use un apósito limpio no adherente.
 5. **No use** hielo, mantequilla, pasta de dientes, borra de café ni aceite. No reviente las ampollas.
 6. Prevenga la hipotermia: enfríe la quemadura, pero mantenga abrigado el resto del cuerpo.
-7. Ofrezca líquidos si la persona está consciente.
+7. Ante quemadura grave, llame a emergencias; no dé comida ni bebida mientras espera atención.
 
 **Busque atención** si: es mayor que la palma de la mano de la víctima, profunda (blanca, marrón, sin dolor), en la cara, manos, pies, genitales, articulaciones, quemadura eléctrica o química, por inhalación de humo (ronquera, hollín en la nariz), o en niños y adultos mayores.
 
-**Química:** retire la ropa contaminada y lave con mucha agua corriente durante 20 minutos o más. Polvo seco: cepíllelo antes de lavar.
+**Química:** llame a emergencias/centro toxicológico, use guantes, retire ropa contaminada y cepille cuidadosamente el polvo seco. Lave con mucha agua corriente fresca o tibia durante cerca de **1 hora** mientras busca ayuda. No intente neutralizar con otro producto. Siga instrucciones específicas de la sustancia. **Eléctrica:** corte la corriente antes de tocar a la persona; busque evaluación urgente.
 
-> Fuente: IFRC 2020; British Burns Association — First Aid Clinical Practice Guidelines (2018); Sociedade Brasileira de Queimaduras.
+> Fuentes: [NHS: Burns and scalds](https://www.nhs.uk/conditions/Burns-and-scalds/); [NHS: Acid and chemical burns](https://www.nhs.uk/conditions/acid-and-chemical-burns/). Páginas consultadas: 2026-11-28.
 
 ## Heridas y prevención de infecciones
 
-1. Lávese las manos. Controle el sangrado.
-2. **Irrigue la herida con abundante agua potable** (hervida y fría, o tratada): use una jeringa o una bolsa plástica perforada para hacer un chorro. Lavar bien es más importante que el antiséptico.
-3. Retire la suciedad visible con pinzas limpias (hervidas).
-4. Las heridas limpias, recientes (< 6–8 horas) y superficiales pueden aproximarse con tiras adhesivas (tipo "steri-strip" o cinta adhesiva cortada en mariposa).
-5. **No cierre** heridas sucias, punzantes, mordeduras de animales/humanos ni heridas antiguas: límpielas, cúbralas con un apósito húmedo limpio y cámbielo a diario.
-6. Tétanos: mantenga la vacuna al día **antes** de la crisis (refuerzo cada 10 años).
+1. Lávese las manos, use guantes si los tiene y controle el sangrado. Lave una herida pequeña con abundante agua potable; limpie la piel alrededor con agua y jabón. No vierta alcohol ni desinfectante doméstico dentro.
+2. No escarbe buscando suciedad ni retire objetos incrustados. Presione alrededor del objeto y busque ayuda médica.
+3. Cubra con apósito estéril o limpio no adherente. Cámbielo si se moja/ensucia y revise diariamente. Heridas profundas, abiertas, sucias, punzantes y mordeduras necesitan evaluación profesional; **no suture, pegue ni cierre con cinta por su cuenta**. El tiempo desde la lesión no determina por sí solo si es seguro cerrarla.
+4. Las mordeduras de animales necesitan evaluación urgente por rabia e infección. Enrojecimiento creciente, hinchazón, dolor, pus, fiebre o líneas rojas requieren atención pronta; confusión, respiración rápida o empeoramiento acelerado son una emergencia.
+5. **Tétanos (CDC, EE. UU.):** tras completar la serie primaria, puede necesitar refuerzo a los **5 años** para heridas sucias/graves o **10 años** para pequeñas heridas limpias. Vacunación desconocida/incompleta exige evaluación tras cualquier herida; las heridas sucias/graves pueden necesitar inmunoglobulina antitetánica. Siga el calendario local. Los antibióticos no sustituyen la prevención del tétanos.
 
-**Señales de infección:** enrojecimiento que aumenta, calor, hinchazón, dolor creciente, pus, mal olor, líneas rojas que suben por el miembro, fiebre. Una infección que se extiende es una urgencia médica — antibióticos solo con orientación profesional.
-
-> Fuente: Werner, D. — *Donde no hay doctor* (Hesperian Health Guides), capítulo sobre heridas. https://hesperian.org ; WHO — *Best Practice Guidelines on Emergency Surgical Care in Disaster Situations*.
+> Fuentes: [NHS: Cuts and grazes](https://www.nhs.uk/conditions/cuts-and-grazes/); [CDC 2026-09-08: tetanus wound management](https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html). Páginas consultadas: 2026-11-28.
 
 ## Fracturas, esguinces y luxaciones
 
 - Sospeche una fractura si hay dolor fuerte, deformidad, hinchazón, incapacidad de mover o apoyar.
-- **Inmovilice** en la posición encontrada, incluyendo la articulación por encima y por debajo de la lesión, con una férula improvisada (ramas, cartón, revistas enrolladas) y vendas. Acolchone.
+- No enderece deformidades ni recoloque luxaciones. Sostenga en la posición encontrada; **use férula solo si tiene formación**, especialmente si necesita transportar. Inmovilice, incluyendo la articulación por encima y por debajo de la lesión, con una férula improvisada (ramas, cartón, revistas enrolladas) y vendas. Acolchone.
 - Verifique la circulación por debajo de la férula (color, temperatura, sensibilidad) y aflójela si se pone morado o adormecido.
-- **Fractura expuesta:** controle el sangrado sin presionar el hueso, cubra con un paño limpio húmedo, no empuje el hueso hacia adentro; alto riesgo de infección — busque atención.
+- **Fractura expuesta:** controle el sangrado sin presionar el hueso, cubra con un apósito limpio, no empuje el hueso hacia adentro; alto riesgo de infección — busque atención.
 - **Sospecha de lesión de columna** (caída de altura, clavado/zambullida, accidente): no mueva a la persona sin necesidad; mantenga la cabeza y el cuello alineados.
-- Esguince: reposo, hielo envuelto en tela (20 min cada 2–3 h), compresión ligera y elevación.
+- Esguince: proteja y repose; use compresa fría envuelta en tela hasta 20 minutos por vez. La compresión ligera no debe causar adormecimiento ni mala circulación. Busque atención si el dolor es fuerte o no puede apoyar.
 
-> Fuente: IFRC 2020; Werner, D. — *Donde no hay doctor*.
+> Fuentes: [NHS inform: Fracture first aid](https://www.nhsinform.scot/tests-and-treatments/first-aid/fracture-first-aid/); [AHA/Red Cross 2024: sprains / suspected spinal injury](https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines/). Páginas consultadas: 2026-11-28.
 
 ## Diarrea y deshidratación — suero de rehidratación oral
 
 La diarrea mata principalmente por deshidratación, sobre todo a los niños. **La medida principal es reponer líquidos.**
 
-**Suero casero (cuando no haya sales de rehidratación oral – SRO – de farmacia/centro de salud):**
+**Prefiera sales de rehidratación oral (SRO) en sobres, mezcladas con el volumen exacto de agua indicado; no añada azúcar ni sal. Preparación casera solo si no hay sobres y dispone de medidas precisas:**
 
 - **1 litro de agua potable** (hervida y fría o tratada)
 - **6 cucharaditas rasas de azúcar** (~25–30 g)
 - **½ cucharadita rasa de sal** (~2,5 g)
 
-Mezcle bien. El sabor no debe ser más salado que las lágrimas. Ofrezca sorbos pequeños y frecuentes después de cada evacuación. Prepare uno nuevo cada 24 horas.
+Use **cucharadita medidora de 5 mL**, rasa, no colmada ni cuchara sopera. Mezcle bien; **el sabor no verifica la concentración**. Demasiada sal puede ser peligrosa. Dé sorbos pequeños y frecuentes solo si está alerta y puede tragar. Si vomita, pause brevemente y reinicie despacio. Deseche tras **24 horas** y prepare solución nueva.
 
 - Siga alimentando (y amamantando a los bebés).
-- **Niños:** la OMS recomienda **zinc** durante 10–14 días junto con las SRO (dosis según la edad y el prospecto).
-- Señales de deshidratación grave: muy somnoliento, ojos hundidos, piel que tarda en volver cuando se pellizca, no puede beber, sin orina. **Busque atención urgente.**
+- **Niños:** consulte a un profesional sobre zinc y protocolos locales. La guía OMS **2024** sugiere **5 mg diarios durante hasta 14 días** para diarrea acuosa/persistente hasta 10 años; esta recomendación condicional sustituye dosis antiguas más altas. No sustituye SRO.
+- Señales de deshidratación grave: muy somnoliento, ojos hundidos, piel que tarda en volver cuando se pellizca, no puede beber, sin orina. **Llame a emergencias. No dé comida ni bebida a una persona en shock.**
 - La diarrea con sangre, fiebre alta o que dura más de 2 semanas también necesita evaluación.
 
-> Fuentes: WHO/UNICEF — *Oral Rehydration Salts: production of the new ORS* (2006) y *Clinical management of acute diarrhoea* (2004); Werner, D. — *Donde no hay doctor*, "bebida de rehidratación". Ministério da Saúde (Brasil) — manejo de la diarrea aguda.
+> Fuentes: [UNICEF Somalia 2020: community health worker manual, homemade ORS](https://www.unicef.org/somalia/media/1971/file/Somalia-harmonised-community-health-workers-training-manual-Oct-2020-ENG_1.pdf); [WHO 2024: pneumonia and diarrhoea up to age 10, Table 2](https://www.ncbi.nlm.nih.gov/books/NBK611549/table/fm-ch2.tab2/?report=objectonly). Páginas consultadas: 2026-11-28.
 
 ## Fiebre
 
 - Ropa ligera, ambiente fresco, muchos líquidos.
-- Antipiréticos (paracetamol, dipirona/metamizol, ibuprofeno) **solo según el prospecto** y el peso, especialmente en niños. No dé ácido acetilsalicílico (AAS, aspirina) a niños y adolescentes con fiebre (síndrome de Reye) ni cuando haya sospecha de dengue.
-- **Señales de alarma (urgencia):** rigidez de nuca, manchas en la piel que no desaparecen al presionarlas con un vaso de vidrio, confusión o somnolencia excesiva, convulsión, dificultad para respirar, fiebre en un bebé de menos de 3 meses, señales de dengue grave (dolor abdominal intenso, vómitos persistentes, sangrados).
+- Para el malestar, use medicamento adecuado a la edad según prospecto/prescripción; evite productos duplicados con paracetamol. No dé aspirina a niños/adolescentes. **Sospecha de dengue: evite aspirina e ibuprofeno**; busque atención y use paracetamol solo según indicaciones. Evite ibuprofeno en niños deshidratados. Disponibilidad y restricciones del metamizol varían por país; consulte al farmacéutico.
+- **Señales de alarma (urgencia):** rigidez de nuca, manchas en la piel que no desaparecen al presionarlas con un vaso de vidrio, confusión o somnolencia excesiva, convulsión, dificultad para respirar, temperatura **38°C o más en un bebé de menos de 3 meses**, señales de dengue grave (dolor abdominal intenso, vómitos persistentes, sangrados).
 
-> Fuente: Ministério da Saúde (Brasil) — Dengue: diagnóstico e manejo clínico; WHO — Integrated Management of Childhood Illness (IMCI).
+> Fuentes: [CDC 2025-05-15: Manage Dengue](https://www.cdc.gov/dengue/treatment/index.html); [NHS: Fever in children](https://www.nhs.uk/symptoms/fever-in-children/). Páginas consultadas: 2026-11-28.
 
 ## Hipotermia (frío)
 
@@ -139,20 +131,20 @@ Temblores, habla arrastrada, torpeza, confusión; en los casos graves los temblo
 
 1. Lleve a la persona a un lugar resguardado, **quítele la ropa mojada** y séquela.
 2. Aíslela del suelo y envuélvala en cobijas, saco de dormir y una capa impermeable (plástico, manta térmica).
-3. Caliente el **tronco** (axilas, pecho, ingle) con bolsas de agua tibia envueltas en tela; el contacto piel con piel ayuda.
-4. Si está consciente y puede tragar: bebidas tibias y dulces. **Sin alcohol.**
+3. Llame a emergencias. Cubra la cabeza y acompañe a la persona. No use baño caliente, bolsa de agua caliente ni lámpara de calor; no frote los miembros.
+4. Si está totalmente alerta y puede tragar: bebidas tibias y dulces. **Sin alcohol.**
 5. En la hipotermia grave, **mueva a la persona con mucho cuidado** y en posición horizontal (riesgo de arritmia).
 
-> Fuente: Wilderness Medical Society — *Clinical Practice Guidelines for the Out-of-Hospital Evaluation and Treatment of Accidental Hypothermia: 2019 Update*.
+> Fuentes: [NHS: Hypothermia](https://www.nhs.uk/conditions/hypothermia/). Páginas consultadas: 2026-11-28.
 
 ## Insolación y agotamiento por calor
 
-- **Agotamiento por calor:** sudor intenso, debilidad, mareo, náuseas, calambres. Sombra, acostarse, aflojar la ropa, beber agua o suero.
-- **Insolación (golpe de calor) — EMERGENCIA:** temperatura muy alta, confusión, comportamiento extraño, convulsión, piel caliente (seca o sudada).
-  - **Enfríe de inmediato:** la mejor opción es la **inmersión en agua fría** hasta el cuello; si no es posible, moje todo el cuerpo continuamente y abanique, con toallas mojadas y heladas en todo el cuerpo.
+- **Agotamiento por calor:** sudor intenso, debilidad, mareo, náuseas, calambres. Vaya a sombra/lugar fresco, acueste, afloje la ropa y enfríe la piel. Dé sorbos de agua o suero solo si está totalmente alerta y puede tragar. Busque ayuda urgente si vomita, empeora o no mejora en 30 minutos.
+- **Golpe de calor — EMERGENCIA:** confusión, comportamiento extraño, colapso o convulsión con calor; la piel puede estar seca o sudada. **Llame a emergencias y enfríe inmediatamente; no espere a medir la temperatura.**
+  - En adultos, sumerja del cuello hacia abajo en agua fresca/fría **solo con ayuda continua manteniendo cabeza y vía aérea fuera del agua**. Pare tras **15 minutos o cuando desaparezcan los síntomas neurológicos**, lo que ocurra primero (AHA/Red Cross 2024); mantenga la evaluación médica. Sin inmersión segura, moje el cuerpo, abanique y use toallas frías mojadas. En niños, enfríe pronto con agua/ventilación y siga al operador.
   - No dé líquidos si la persona está confundida o inconsciente.
 
-> Fuente: Wilderness Medical Society — *Clinical Practice Guidelines for the Prevention and Treatment of Heat Illness: 2019 Update*; IFRC 2020.
+> Fuentes: [AHA/Red Cross 2024: exertional hyperthermia and heatstroke](https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines/); [NHS: Heat exhaustion and heatstroke](https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/). Páginas consultadas: 2026-11-28.
 
 ## Mordedura de serpiente (Brasil)
 
@@ -162,38 +154,40 @@ Temblores, habla arrastrada, torpeza, confusión; en los casos graves los temblo
 - Retire anillos, pulseras y calzado (el miembro puede hincharse).
 - Lave el lugar con agua y jabón.
 - Llévela con urgencia a un hospital de referencia: **el suero antiofídico (antiveneno) es el único tratamiento eficaz**.
-- Ofrezca agua si está consciente.
+- No retrase el transporte por comida, bebida o remedios caseros.
 
 **NO haga:** torniquete o ligadura, cortes, succión, quemar, aplicar hierbas, queroseno, alcohol, café molido ni ninguna sustancia en el lugar, ni dar bebidas alcohólicas.
 
-**Escorpión (alacrán):** compresa tibia y analgésico para el dolor; **los niños menores de 7 años y los adultos mayores** pueden tener cuadros graves (vómitos repetidos, sudor intenso, agitación, falta de aire) — atención urgente.
+**Escorpión (Brasil): busque atención inmediata tras cualquier picadura**, especialmente en niños. Lave con agua y jabón si no retrasa el transporte. Vómitos, sudor o dificultad respiratoria son emergencia; no espere esos signos.
 
 **Araña reclusa / araña de rincón (Loxosceles):** la lesión empeora en horas o días; busque evaluación.
 
-> Fuente: Ministério da Saúde (Brasil) — Acidentes por animais peçonhentos: o que fazer e como evitar. https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos
+> Fuentes: [Ministério da Saúde, Brazil: snakebite FAQ](https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-ofidicos/faq/faq); [Ministério da Saúde, Brazil: scorpion stings](https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-escorpioes/acidentes-por-escorpioes). Páginas consultadas: 2026-11-28.
 
 ## Reacción alérgica grave (anafilaxia)
 
-Hinchazón de labios, lengua o garganta, falta de aire, silbido al respirar, ronchas extendidas por la piel, mareo o desmayo después de una picadura de insecto, un alimento o un medicamento.
+**Dificultad para respirar, hinchazón de garganta/lengua o colapso tras un posible alérgeno es una emergencia, incluso sin erupción.**
 
-- Use **adrenalina autoinyectable** (si la persona la tiene) en la cara externa del muslo, incluso sobre la ropa. Puede repetirse en 5–15 min si no mejora y hay una segunda dosis.
-- Acueste a la persona con las piernas elevadas (o sentada si la falta de aire es mayor).
-- Los antialérgicos en comprimidos ayudan con la comezón, pero **no sustituyen** a la adrenalina.
+- Use **inmediatamente el autoinyector de adrenalina** de la persona en la cara externa del muslo, según el dispositivo. Llame a emergencias y diga “anafilaxia”.
+- Si los síntomas no mejoran después de **5 minutos**, use un segundo autoinyector si está disponible. No sustituya ni retrase la adrenalina para dar antihistamínicos.
+- Acueste; eleve las piernas si lo tolera. Si respirar es difícil, eleve los hombros o siente lentamente con piernas extendidas. En embarazo, acueste sobre el lado izquierdo. **No se ponga de pie ni camine, aunque mejore.**
+- Si no responde y no respira normalmente, inicie RCP. Necesita evaluación médica incluso tras mejorar. Preparar o inyectar adrenalina desde una ampolla requiere personal formado.
 
-> Fuente: World Allergy Organization — *Anaphylaxis Guidance 2020*; IFRC 2020.
+> Fuentes: [NHS: Anaphylaxis, second auto-injector after 5 minutes](https://www.nhs.uk/conditions/anaphylaxis/). Páginas consultadas: 2026-11-28.
 
 ## Parto de emergencia
 
-El parto casi siempre ocurre solo; el papel de quien ayuda es **mantener limpio, abrigar y no estorbar**.
+**Llame inmediatamente a emergencias/maternidad**, use el altavoz y siga las instrucciones. Informe si el bebé está naciendo, hay sangrado abundante, cordón visible, presentación inusual o bebé que no respira.
 
-1. Lávese bien las manos; prepare paños limpios, una manta, hilo/cordón hervido y una hoja de afeitar limpia (hervida).
-2. Deje que la madre adopte la posición en que se sienta mejor. **No tire** del bebé; solo sostenga la cabeza y el cuerpo cuando salgan.
-3. Seque al bebé de inmediato, póngalo **piel con piel** sobre la madre y cubra a ambos. Si no respira, frótele la espalda; si sigue sin respirar, haga ventilaciones suaves.
-4. Espere **1 a 3 minutos** (o hasta que el cordón deje de latir) para atar el cordón en dos puntos (a ~2 y ~5 cm del ombligo) y cortar entre ellos con la hoja limpia.
-5. La placenta suele salir en hasta 30 minutos. **No tire** del cordón.
-6. Poner al bebé a mamar enseguida ayuda a que el útero se contraiga. Sangrado fuerte después de la placenta: masajee el útero con firmeza a través del vientre (debajo del ombligo) y busque ayuda urgente.
+1. Lávese las manos y prepare toallas limpias y secas y mantas. Ayude a la madre a estar cómoda. Sostenga al bebé al salir; **no tire del bebé ni del cordón** ni haga maniobras internas.
+2. Seque pronto al bebé, cambie las toallas mojadas y manténgalo caliente. Si respira normalmente, póngalo piel con piel con la madre, cubra a ambos y deje la cara visible y la vía aérea libre. Vigile continuamente la respiración.
+3. **Sin respiración normal o solo jadeos agónicos:** informe inmediatamente al operador. Seque y frote suavemente la espalda; no sacuda, golpee ni cuelgue boca abajo. No prolongue estímulos retrasando el apoyo respiratorio: siga inmediatamente la reanimación neonatal guiada por el operador. El personal formado debe usar el protocolo neonatal; la reanimación al nacer es distinta de la RCP del bebé descrita arriba.
+4. **Deje el cordón unido; no lo ate ni corte.** No tire de la placenta. Si sale, guárdela para el equipo. No retrase el transporte esperando que salga.
+5. Sangrado materno abundante o sensación de desmayo es emergencia **antes o después** de la placenta. Mantenga a la madre acostada y abrigada, informe al operador y siga instrucciones. Cortar el cordón, procedimientos internos y tratamiento de hemorragia posparto requieren personal formado.
 
-> Fuente: WHO — *Pregnancy, Childbirth, Postpartum and Newborn Care: a guide for essential practice* (3ª ed., 2015); Hesperian — *Where Women Have No Doctor*.
+Esto es apoyo inmediato mientras se consigue atención, no un protocolo de parto planificado sin asistencia.
+
+> Fuentes: [Royal Cornwall Hospitals, Born Before Arrival v3.1, February 2026, §2.5.1](https://doclibrary-rcht.cornwall.nhs.uk/DocumentsLibrary/RoyalCornwallHospitalsTrust/Clinical/MidwiferyAndObstetrics/BornBeforeArrivalBBAClinicalGuideline.pdf); [AHA/AAP 2025, Part 5: neonatal resuscitation](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/neonatal-resuscitation). Páginas consultadas: 2026-11-28.
 
 ## Botiquín de salud para largo plazo
 
@@ -203,4 +197,6 @@ El parto casi siempre ocurre solo; el papel de quien ayuda es **mantener limpio,
 - **Prevención:** protector solar, repelente, mosquiteros, cepillo e hilo dental, toallas sanitarias/copa menstrual, preservativos.
 - **Libros impresos recomendados:** *Donde no hay doctor*, *Donde no hay dentista* y *Where Women Have No Doctor* (Hesperian — PDF gratuitos en hesperian.org).
 
-Revise los vencimientos cada 6 meses. Los medicamentos vencidos pierden eficacia; las tetraciclinas vencidas pueden ser tóxicas — no las use.
+Revise materiales y vencimientos cada 6 meses como rutina doméstica. Siga las condiciones de conservación y reponga antes del vencimiento. No cuente con medicamentos vencidos; consulte al farmacéutico sobre eliminación y alternativas. Los antisépticos del botiquín no son para verter en heridas; alcohol casero y material hervido no sustituyen material médico estéril.
+
+> Fuentes: [FDA: expired medicines](https://www.fda.gov/drugs/safe-disposal-medicines/dont-be-tempted-use-expired-medicines). Páginas consultadas: 2026-11-28.

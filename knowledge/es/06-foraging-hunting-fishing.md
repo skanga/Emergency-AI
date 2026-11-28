@@ -28,9 +28,9 @@ Savia lechosa (con excepciones conocidas), olor a almendra amarga, hojas en grup
 
 ### Prueba de comestibilidad
 
-Los manuales militares describen una "prueba universal de comestibilidad" (probar el contacto con la piel, el labio, la lengua y pequeñas dosis a lo largo de horas). **No es confiable para plantas muy tóxicas** y debe ser el **último recurso**; nunca se usa con hongos.
+No use pruebas en la piel, labios o lengua para decidir si una planta desconocida es comestible, ni siquiera en una emergencia. La ausencia de una reacción inmediata no demuestra seguridad. Use solo especies alimenticias identificadas con certeza y sus partes comestibles conocidas; de lo contrario, busque otro alimento.
 
-> Fuente: US Army ATP 3-50.21 *Survival* (2018), sección sobre plantas y la prueba universal de comestibilidad.
+> [Poison Control: poison hemlock and unknown plants](https://www.poison.org/articles/can-poison-hemlock-be-deadly-184).
 
 ## Insectos
 
@@ -62,3 +62,5 @@ Las trampas trabajan 24 horas al día y gastan menos energía que cazar activame
 - Conejos y cuyes silvestres muy magros: complemente la dieta con grasa (la carne extremadamente magra como único alimento causa la "inanición por conejo").
 
 > Fuentes: US Army ATP 3-50.21 *Survival* (2018); CDC — Tularemia and Leptospirosis fact sheets.
+
+> Correcciones de seguridad verificadas 2026-11-28: [Poison Control: unknown plants](https://www.poison.org/articles/can-poison-hemlock-be-deadly-184).

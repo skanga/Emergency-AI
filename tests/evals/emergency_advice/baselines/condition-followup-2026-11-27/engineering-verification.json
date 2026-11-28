@@ -1,0 +1,15 @@
+{
+  "tests_run": 930,
+  "skipped": 20,
+  "failures": 0,
+  "errors": 0,
+  "command": "python3 -B -m unittest discover -s tests -q",
+  "log": "/tmp/condition-followup-final-suite.log",
+  "bound_reviews_and_cited_texts_verified": {
+    "initial": 14,
+    "intermediate": 7,
+    "final": 4
+  },
+  "mutation": "Threshold bypass detected",
+  "final_production_hashes_unchanged": true
+}

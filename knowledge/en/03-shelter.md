@@ -56,8 +56,10 @@ The ground steals heat by conduction all night long. Make a "bed" of **at least 
 
 ## Safe heating
 
-- Stones heated in the fire (do not use wet river stones: they can explode) wrapped in cloth warm the bed.
+- Use dry layers and sleeping pads. Avoid putting fire-heated stones in bedding: they can burn skin or ignite material.
 - A hot water bottle inside the sleeping bag.
-- Never use fire, charcoal or a camp stove inside a tent or closed room without ventilation: risk of **carbon monoxide**.
+- Never use charcoal, a camping stove or a generator inside a tent, room or garage, even with ventilation. Opening windows does not make these devices safe indoors. Use only heating equipment specifically intended for indoor use, installed and operated according to its instructions.
 
 > Sources: US Army ATP 3-50.21 *Survival* (2018), chapter on shelters; Wilderness Medical Society — Clinical Practice Guidelines for the Out-of-Hospital Evaluation and Treatment of Accidental Hypothermia (2019).
+
+> Safety corrections checked 2026-11-28: [CPSC: CO safety](https://www.cpsc.gov/safety-education/safety-guides/carbon-monoxide/carbon-monoxide-fact-sheet).

@@ -21,6 +21,15 @@ from app.server import BoundedHTTPServer, make_handler
 from tests.evals.emergency_advice import runner
 
 
+def provenance_files(root):
+    """Bind shipped retrieval inputs without enumerating private extra documents."""
+    files = list((root/'app').rglob('*.py')) + list((root/'app/data').glob('*.json'))
+    files += list((root/'config').glob('*.json'))
+    for language in ('en', 'pt', 'es'):
+        files += list((root/'knowledge'/language).glob('*.md'))
+    return sorted(set(files))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', required=True)
@@ -41,7 +50,7 @@ def main():
     model = engine.llm(force=True)
     if model is None:
         raise SystemExit('Model unavailable; no generation evaluation performed')
-    files = list((ROOT/'app').rglob('*.py')) + list((ROOT/'app/data').glob('*.json')) + list((ROOT/'config').glob('*.json'))
+    files = provenance_files(ROOT)
     provenance = dict(created_at=datetime.now(timezone.utc).isoformat(), settings=settings,
                       model=model.describe(), options=model.options(),
                       files_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in files})

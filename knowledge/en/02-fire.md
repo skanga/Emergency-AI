@@ -77,13 +77,15 @@ It also works with dry fungi, corn cob pith and sisal cord.
 - Make a platform of branches so the fire isn't on wet ground.
 - Carve feather sticks: thin curls still attached to a stick, which expose dry wood.
 - Pine resin (resinous pine, "fatwood") burns even when damp.
-- Cotton with petroleum jelly and inner-tube rubber are great improvised accelerants.
+- Use dry kindling or a purpose-made fire starter as directed. Do not burn rubber, plastic or waste oil.
 
 ## Safety
 
 - Clear a 3 m circle around it, free of dry leaves. Keep water or soil nearby.
 - Never make a fire under low branches, on peat or roots (fire can spread underground).
-- **Carbon monoxide:** never use a brazier, camp stove, generator or barbecue indoors. The gas has no smell and kills people in their sleep. Symptoms: headache, dizziness, nausea, drowsiness. Ventilate and get outside.
+- **Carbon monoxide:** never use charcoal grills, camping stoves or generators inside a home, tent or garage, even with open windows. If CO is suspected, get everyone into fresh air immediately and call emergency services from safety; do not stay to ventilate or re-enter to switch equipment off.
 - Put it out completely: water, stir, more water, until you can touch the ashes with the back of your hand.
 
 > Sources: US Army ATP 3-50.21 *Survival* (2018), chapter on fire; CDC — Carbon Monoxide Poisoning Prevention. https://www.cdc.gov/carbon-monoxide/
+
+> Safety corrections checked 2026-11-28: [CDC: CO prevention](https://www.cdc.gov/carbon-monoxide/about/index.html), [EPA: waste burning](https://www.epa.gov/agriculture/agriculture-and-air-quality).

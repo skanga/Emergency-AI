@@ -56,8 +56,10 @@ El suelo roba calor por conducción toda la noche. Haga una "cama" de **al menos
 
 ## Calefacción segura
 
-- Piedras calentadas en la fogata (no use piedras de río mojadas: pueden estallar) envueltas en tela calientan la cama.
+- Use capas secas y esterillas para dormir. Evite piedras calentadas al fuego en la cama: pueden quemar la piel o incendiar el material.
 - Botella de agua caliente dentro del saco de dormir.
-- Nunca use fuego, carbón u hornillo dentro de una carpa o habitación cerrada sin ventilación: riesgo de **monóxido de carbono**.
+- Nunca use carbón, hornillos de camping ni generadores dentro de tiendas, habitaciones o garajes, aunque haya ventilación. Abrir ventanas no hace seguros estos aparatos en interiores. Use solo calefactores destinados al uso interior, instalados y utilizados según sus instrucciones.
 
 > Fuentes: US Army ATP 3-50.21 *Survival* (2018), cap. sobre refugios; Wilderness Medical Society — Clinical Practice Guidelines for the Out-of-Hospital Evaluation and Treatment of Accidental Hypothermia (2019).
+
+> Correcciones de seguridad verificadas 2026-11-28: [CPSC: CO safety](https://www.cpsc.gov/safety-education/safety-guides/carbon-monoxide/carbon-monoxide-fact-sheet).

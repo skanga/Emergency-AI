@@ -22,17 +22,19 @@ Mantenha ferramentas limpas, secas e levemente oleadas contra ferrugem.
 
 ## Nós essenciais
 
+Estes resumos são para tarefas comuns de acampamento, não escalada, proteção contra quedas ou resgate. Esses usos exigem treinamento, equipamento certificado e sistema verificado; cordas improvisadas não sustentam vidas.
+
 | Nó | Para que serve | Como fazer (resumo) |
 |---|---|---|
-| **Lais de guia (bowline)** | Alça fixa que não corre nem aperta (resgate, amarrar na cintura) | Faça uma pequena laçada na parte firme; a ponta sobe pela laçada, contorna a parte firme por trás e desce pela mesma laçada. "O coelho sai da toca, dá a volta na árvore e volta para a toca." |
+| **Lais de guia (bowline)** | Alça fixa que não corre nem aperta (amarrar cargas sem sustentar pessoas) | Faça uma pequena laçada na parte firme; a ponta sobe pela laçada, contorna a parte firme por trás e desce pela mesma laçada. "O coelho sai da toca, dá a volta na árvore e volta para a toca." |
 | **Nó direito (reef knot)** | Unir duas pontas da mesma corda (curativos, embrulhos) | Direita sobre esquerda e passa por baixo; esquerda sobre direita e passa por baixo. Não use para cargas importantes. |
 | **Nó de escota (sheet bend)** | Unir duas cordas de grossuras diferentes | Faça uma alça na corda grossa; a fina sobe pela alça, contorna as duas pernas da alça e passa por baixo de si mesma. |
 | **Volta do fiel (clove hitch)** | Prender corda em poste ou vara (início de amarrações) | Duas voltas cruzadas em volta do poste, com a ponta passando sob a segunda volta. |
 | **Volta da ribeira + meio cotes (round turn & two half hitches)** | Prender corda a árvore ou argola com carga | Duas voltas completas no apoio e dois meios-cotes na parte firme. |
 | **Nó tensor (taut-line hitch)** | Esticar e regular a tensão das cordas de lona/barraca | Duas voltas em volta da parte firme, para dentro da alça, e uma volta por fora; desliza para tensionar e trava com a carga. |
-| **Nó de oito** | Nó de parada e alça segura (escalada) | Forme um "8" com a ponta e passe por dentro da laçada. |
+| **Nó de oito** | Nó de parada para tarefas comuns de acampamento; não é alça de escalada | Forme um "8" com a ponta e passe por dentro da laçada. |
 | **Prusik** | Nó de fricção que sobe por outra corda e trava com carga | Cordelete em anel dando 3 voltas na corda principal e passando por dentro de si mesmo. |
-| **Amarração quadrada (square lashing)** | Unir duas varas em cruz (abrigos, estrados, macas) | Volta do fiel numa vara, 3–4 voltas em "quadrado" pelas duas varas, 2–3 voltas de aperto entre elas e finalize com volta do fiel. |
+| **Amarração quadrada (square lashing)** | Unir duas varas em cruz para estruturas comuns de acampamento; não para sustentar pessoas | Volta do fiel numa vara, 3–4 voltas em "quadrado" pelas duas varas, 2–3 voltas de aperto entre elas e finalize com volta do fiel. |
 
 > Fonte: *The Ashley Book of Knots* (C. W. Ashley, 1944); US Army ATP 3-50.21 *Survival* (2018), apêndice de nós; manuais de escotismo (Escoteiros do Brasil).
 
@@ -51,3 +53,5 @@ Fibras de embira, sisal, bananeira (fibra do pseudocaule seca), palha de coqueir
 ## Aprenda e documente
 
 Escreva em papel tudo que for aprendendo (receitas, mapas, contatos, consertos). Bibliotecas offline como o iFixit (disponível no Kiwix) ensinam a consertar milhares de aparelhos.
+
+> Correções de segurança verificadas 2026-11-28: [NPS: climbing safety](https://home.nps.gov/subjects/climbing/staying-safe.htm).

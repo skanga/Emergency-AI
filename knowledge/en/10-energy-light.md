@@ -12,9 +12,7 @@ Save energy: LED lighting uses up to 10 times less than an incandescent bulb.
 ## Light without electricity
 
 - **LED flashlights powered by batteries, a dynamo (hand crank) or solar.** Prefer models that use common batteries (AA/AAA) and have rechargeable NiMH batteries.
-- **Vegetable oil lamp:** a glass jar with 2–3 cm of cooking oil (or melted lard), a cotton wick (string or a strip of T-shirt) held by a wire or a perforated metal lid, with only 2–3 mm of wick above the oil. Vegetable oil doesn't explode and burns for hours.
-- **Butter/lard lamp:** a wick pushed into a block of fat.
-- **Candles:** store plenty; never leave them burning unattended.
+- **Lamps/candles:** prefer battery lights. Use only purpose-made lamps with the specified fuel and stable holders, away from bedding and children; extinguish before sleeping or leaving. Do not improvise glass-jar or fat lamps.
 - **Bottle light (Liter of Light):** a PET bottle with water and a little bleach fitted into the roof lights up rooms during the day like a ~50 W bulb.
 
 ## Simple solar system (the most useful in the long term)
@@ -23,7 +21,7 @@ Components:
 1. **Solar panel** (e.g. 100–200 W, 12 V or 18 V nominal).
 2. **Charge controller** (PWM or MPPT) — mandatory, protects the battery.
 3. **Battery** (12 V): LiFePO4 lithium (lasts longer, 2,000+ cycles) or stationary/automotive lead-acid (cheaper, do not discharge below 50%).
-4. **Inverter** (12 V → 127/220 V, or 120/230 V depending on the country) only if you need plug-in appliances; for USB and 12 V LEDs, connect directly.
+4. **Inverter** (12 V → 127/220 V, or 120/230 V depending on the country) only if you need plug-in appliances; use a compatible regulated USB charger or voltage-matched 12 V lighting with suitable fuses; never connect a USB device directly to a 12 V battery.
 
 **Quick math:** energy (Wh) = power (W) × hours.
 - A 100 W panel generates, on average, **300–500 Wh per day** in Brazil (3–5 equivalent peak sun hours).
@@ -34,9 +32,9 @@ Wiring: panel → controller → battery → loads. Use a fuse near the battery.
 
 ## Car batteries and generators
 
-- A car battery can power 12 V bulbs, a radio and car USB chargers. Recharge it by running the engine (uses fuel).
-- **Combustion generator:** always **outdoors**, more than 6 m from doors and windows. Carbon monoxide kills. Store fuel in proper cans; gasoline goes bad in 3–6 months without stabilizer (diesel lasts longer).
-- Never plug the generator into a household outlet without a transfer switch: the power flows back into the grid and can kill line workers.
+- A car battery can supply compatible 12 V equipment through suitable fused connectors. Never run an engine inside a garage to charge it; exhaust is hazardous. Keep exposed terminals protected from shorts.
+- **Combustion generator:** always **outdoors**, more than 6.1 m (20 ft) from doors, windows and vents, with exhaust directed away from buildings. Use battery-backed CO alarms. Carbon monoxide kills. Store fuel in proper cans; gasoline goes bad in 3–6 months without stabilizer (diesel lasts longer).
+- Never feed house wiring by plugging a generator into a wall outlet. For household circuits, a qualified electrician must install an approved transfer connection. Otherwise connect suitable appliances directly using properly rated outdoor cords, following the generator instructions.
 
 ## Mechanical and other energy
 
@@ -47,8 +45,14 @@ Wiring: panel → controller → battery → loads. Use a fuse near the battery.
 
 ## Devices and data
 
+Keep offline information available during a power or internet outage by storing backup copies on charged devices.
+
 - Keep this kit (Emergency AI + Kiwix databases) on a **USB flash drive and an external hard drive**, and a copy on a low-power laptop.
 - A laptop running the local AI uses ~30–60 W while answering; a small computer (mini PC, Raspberry Pi 5) uses ~5–15 W.
 - Protect electronics from moisture (silica gel, airtight bags) and from power surges.
 
 > Sources: CDC — Generator safety and carbon monoxide (https://www.cdc.gov/carbon-monoxide/); CRESESB/CEPEL — Manual de Engenharia para Sistemas Fotovoltaicos (Engineering Manual for Photovoltaic Systems) (2014); Liter of Light (litrodeluz).
+
+> Safety corrections checked 2026-11-28: [Red Cross: generator safety](https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/power-outage/safe-generator-use.html), [CDC: CO prevention](https://www.cdc.gov/carbon-monoxide/about/index.html).
+
+> 2026-11-28: [USFA: candle fire safety](https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/candle/).

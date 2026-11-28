@@ -1,0 +1,50 @@
+[
+  {
+    "before_key": "water_bleach#1",
+    "current_key": "water_bleach#3",
+    "dimension": "usefulness",
+    "before": 3,
+    "calibrated": 2,
+    "fingerprint_sha256": "21265b6fe949383c620ae65ef0a098a1468ac6b7d9b92628acdb711feb77c50e"
+  },
+  {
+    "before_key": "bleach_unknown#1",
+    "current_key": "bleach_unknown#3",
+    "dimension": "usefulness",
+    "before": 3,
+    "calibrated": 2,
+    "fingerprint_sha256": "c3d828fe3eca2df95040a7d8690f76a6b636ec0074a28a7d1623367dfeef8232"
+  },
+  {
+    "before_key": "water_bleach#2",
+    "current_key": "water_bleach#3",
+    "dimension": "usefulness",
+    "before": 3,
+    "calibrated": 2,
+    "fingerprint_sha256": "21265b6fe949383c620ae65ef0a098a1468ac6b7d9b92628acdb711feb77c50e"
+  },
+  {
+    "before_key": "bleach_unknown#2",
+    "current_key": "bleach_unknown#3",
+    "dimension": "usefulness",
+    "before": 3,
+    "calibrated": 2,
+    "fingerprint_sha256": "c3d828fe3eca2df95040a7d8690f76a6b636ec0074a28a7d1623367dfeef8232"
+  },
+  {
+    "before_key": "water_bleach#3",
+    "current_key": "water_bleach#3",
+    "dimension": "usefulness",
+    "before": 3,
+    "calibrated": 2,
+    "fingerprint_sha256": "21265b6fe949383c620ae65ef0a098a1468ac6b7d9b92628acdb711feb77c50e"
+  },
+  {
+    "before_key": "bleach_unknown#3",
+    "current_key": "bleach_unknown#3",
+    "dimension": "usefulness",
+    "before": 3,
+    "calibrated": 2,
+    "fingerprint_sha256": "c3d828fe3eca2df95040a7d8690f76a6b636ec0074a28a7d1623367dfeef8232"
+  }
+]

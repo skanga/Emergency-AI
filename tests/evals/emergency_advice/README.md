@@ -27,6 +27,8 @@ The runner keeps the full manifest and rubric hashes, records `selected_case_ids
 
 An optional `--root /path/to/installation` records the installation-manifest hash and declared commit read-only. It does **not** attest that the server runs from that directory. API version/model names also do not prove deployment identity. Record environment changes in your review report. The runner records its Git revision and dirty state. Status metadata includes archive UUIDs/editions but is not a full file-integrity audit.
 
+For checkout investigations, `inspect_local.py` starts a temporary loopback app against existing model/Kiwix services and captures rejected drafts. Its provenance inventory hashes application, configuration, catalog and all 45 shipped EN/PT/ES guide files. It does not enumerate private `knowledge/extra` files; supplied passages can still contain private material, so inspect captures before sharing. Keep these files stable during a run.
+
 A new output directory is required. Completed cases and raw captures are saved incrementally; interruption does not erase them. To repeat an interrupted run, choose a new directory. No automatic retries obscure failures. `run` exits 2 for transport/incomplete/empty/unavailable answers; withholding is a captured outcome, not a harness failure. A successful run does not imply passing answer quality.
 
 Edit the generated review JSON after reading **the entire answer, each cited source passage, and the case rubric**. Do not treat the model's self-validation result as independent evidence. A reviewer can be a person or an explicitly identified agent; record who, method, date and any limits. An agent review is not clinician adjudication. No external judge is called by this tool.

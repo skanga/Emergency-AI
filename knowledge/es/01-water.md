@@ -1,6 +1,6 @@
 # Agua: encontrar, purificar y almacenar
 
-En los desastres, el agua contaminada mata más que la falta de comida. Toda agua de origen desconocido debe considerarse **no potable** hasta ser tratada.
+El agua de origen desconocido no se vuelve automáticamente segura tras tratarla. **La ebullición, el cloro y el sol actúan contra microorganismos; no eliminan combustibles, sustancias químicas tóxicas ni contaminación radiactiva.** Si sospecha contaminación química, use agua embotellada sellada u otra fuente segura y consulte a la autoridad local de agua/salud.
 
 ## Cuánta se necesita
 
@@ -12,14 +12,14 @@ En los desastres, el agua contaminada mata más que la falta de comida. Toda agu
 
 ## Dónde encontrar agua
 
-- **Depósitos de la casa:** tanque de agua, calentador de agua (boiler/termotanque), cañerías (abra la llave más baja de la casa), cisterna del inodoro (el tanque, no la taza).
-- **Lluvia:** la fuente más limpia disponible en la mayoría de los lugares. Use lonas, techo y canaletas; descarte los primeros minutos de lluvia, que lavan la suciedad del techo.
+- **Reservas domésticas:** use solo agua previamente potable y protegida de contaminación. Nunca use agua de calderas/radiadores de calefacción ni de cisternas de inodoro con limpiadores; consulte la orientación local antes de vaciar un calentador.
+- La lluvia puede recoger gérmenes y sustancias químicas de techos y canaletas. Desviar las primeras aguas reduce residuos, pero no demuestra potabilidad.
 - **Ríos, lagos, manantiales:** prefiera agua corriente y recójala río arriba de poblados y animales.
 - **Rocío:** pase un paño limpio por la vegetación de madrugada y escúrralo.
 - **Transpiración de las plantas:** bolsa de plástico transparente atada a una rama con hojas al sol; el agua se condensa en el fondo.
 - **Pozos poco profundos:** cave en puntos bajos y húmedos, en la parte exterior de las curvas de ríos secos.
 
-**Evite:** agua cercana a basurales, industrias, minas, zonas inundadas por aguas residuales o crecidas (la inundación arrastra aguas negras y productos químicos). El agua de mar o la orina **no** deben beberse sin destilar.
+**Evite:** agua de inundación y agua cerca de basurales, industrias, minas o aguas residuales. El aspecto claro no demuestra seguridad. Nunca beba agua de mar ni orina.
 
 ## Paso 1 — clarificar (quitar la suciedad visible)
 
@@ -29,33 +29,33 @@ El agua turbia protege a los microorganismos del cloro y del sol. Antes de desin
 2. Fíltrela con un paño limpio doblado varias veces (camiseta de algodón, filtro de tela para café).
 3. **Filtro improvisado por capas** (botella PET cortada, de arriba hacia abajo): paño → arena fina → carbón vegetal triturado (no use carbón con aditivos de "encendido rápido" para asados) → arena gruesa → grava → paño.
 
-> ⚠️ Un filtro improvisado de arena y carbón **mejora el aspecto y el olor, pero NO hace que el agua sea segura**. Desinfecte siempre después.
+> ⚠️ Un filtro improvisado de arena y carbón **mejora el aspecto y el olor, pero NO hace que el agua sea segura**. La desinfección posterior actúa contra gérmenes, no sustancias químicas.
 
 ## Paso 2 — desinfectar
 
 ### Hervir (método más confiable)
 
 - Lleve el agua a **ebullición fuerte (burbujeando) durante 1 minuto**.
-- A más de 2.000 m de altitud, hierva durante **3 minutos**.
+- Por encima de **6.500 pies (unos 1.981 m)**, hierva durante **3 minutos**.
 - Deje enfriar tapada. Para mejorar el sabor, pásela de un recipiente a otro algunas veces (se oxigena).
 
 > Fuente: CDC — Making Water Safe in an Emergency. https://www.cdc.gov/water-emergency/about/index.html
 
-### Lejía / cloro doméstico (hipoclorito de sodio)
+### Lejía / hipoclorito
 
-Use solo lejía / cloro doméstico **sin perfume, sin blanqueador de color y sin aditivos**, dentro de su fecha de vencimiento (el cloro pierde fuerza con el tiempo y el calor).
+Use un producto vigente, sin perfume y sin otros agentes de limpieza ni aditivos. Compruebe la concentración de hipoclorito de sodio y las instrucciones para agua potable; no la deduzca de la marca. No sustituya por productos de piscina. Clarifique primero el agua turbia.
 
-| Producto | Dosis por litro de agua clara | Tiempo de espera |
+| Orientación regional y producto | Dosis para 1 litro de agua clara | Espera mínima tras mezclar |
 |---|---|---|
-| Hipoclorito de sodio 2,5% (en Brasil, frasco distribuido por el SUS, el sistema público de salud) | 2 gotas | 30 minutos |
-| Lejía / cloro doméstico común 2,0–2,5% | 2 gotas | 30 minutos |
-| Blanqueador 6% (estándar EE. UU.) | 2 gotas (8 gotas por galón) | 30 minutos |
-| Blanqueador 8,25% | 1–2 gotas (6 gotas por galón) | 30 minutos |
+| Brasil: hipoclorito de sodio al 2,5% suministrado para tratar agua de consumo, con su gotero | 2 gotas | 30 minutos |
+| CDC de EE. UU.: lejía simple con hipoclorito de sodio al 5–9% | 2 gotas O 0,1 mL | 30 minutos |
 
-- Agua turbia o muy fría: **duplique la dosis** y espere más.
-- Después de los 30 minutos debe haber un **ligero olor a cloro**. Si no lo hay, repita la dosis y espere 15 minutos más.
+Son instrucciones separadas de cada autoridad, no conversiones de concentración. Siga la etiqueta y la autoridad local. Para el método del CDC al 5–9%, duplique la dosis si el agua está turbia, lodosa, coloreada o muy fría; clarifique primero y espere al menos 30 minutos. No aplique este ajuste al producto brasileño sin sus instrucciones. Si desconoce la concentración, hierva para riesgos microbianos u obtenga un producto adecuado. El cloro es menos fiable contra parásitos como Cryptosporidium; se prefiere hervir. El olor a cloro no demuestra seguridad.
 
-> Fuentes: Ministério da Saúde (Brasil) — orientaciones para el uso de hipoclorito de sodio al 2,5% en el agua para consumo humano; CDC — Emergency Disinfection of Drinking Water. https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water
+El folleto de São Paulo indica consumir el agua tratada con su producto al 2,5% en **24 horas**, guardada en un recipiente limpio y tapado. Los tiempos de ebullición anteriores siguen al CDC; la autoridad local puede indicar otro procedimiento.
+
+> CDC: https://www.cdc.gov/water-emergency/about/index.html
+> Brasil (São Paulo): https://portal.saude.sp.gov.br/resources/cve-centro-de-vigilancia-epidemiologica/areas-de-vigilancia/doencas-transmitidas-por-agua-e-alimentos/folder/folder_hipoclorito_de_sodio.pdf
 
 ### SODIS — desinfección solar
 
@@ -65,35 +65,38 @@ Use solo lejía / cloro doméstico **sin perfume, sin blanqueador de color y sin
 4. **6 horas** de sol fuerte; **2 días seguidos** si el cielo está nublado en más de la mitad.
 5. No funciona bien con lluvia continua.
 
-> Fuente: Eawag/SANDEC — SODIS Manual. https://www.sodis.ch
+> Fuente: Eawag/SANDEC — SODIS Manual. https://www.sodis.ch/methode/anwendung/ausbildungsmaterial/dokumente_material/sodismanual_2016_lr.pdf
 
 ### Filtros comerciales y pastillas
 
-- Los filtros de cerámica o de membrana (0,1–0,2 micras) retienen bacterias y protozoos; la mayoría **no retiene virus**. Combínelos con cloro cuando el agua venga de zonas con aguas residuales.
+- Use un filtro con eliminación verificada de los gérmenes de interés y siga sus instrucciones. La mayoría de filtros portátiles no elimina virus; combine filtración con desinfección adecuada. El tamaño nominal de poro por sí solo no demuestra eficacia.
 - Pastillas de dicloroisocianurato de sodio (NaDCC) o de dióxido de cloro: siga las instrucciones del envase.
 - Los filtros domésticos de barro (con vela cerámica) mejoran el agua, pero no sustituyen la ebullición/cloración en agua de riesgo.
 
-## Destilación (agua salada o contaminada con químicos)
+## Destilación: límites
 
-Destilar elimina la sal, los metales y la mayoría de los contaminantes:
+La destilación puede eliminar sal y muchos metales en un sistema adecuado, pero **algunos compuestos orgánicos volátiles, disolventes y pesticidas pueden pasar al agua recogida**. Una olla con tapa invertida o un destilador solar no demuestra que una fuente desconocida sea segura. No intente potabilizar agua de inundación ni contaminada por combustibles o industrias con un destilador improvisado. No beba agua de mar ni orina; obtenga agua segura o un equipo específico de desalinización adecuado para la fuente. El rendimiento de un destilador solar varía y no debe ser la base del suministro diario.
 
-- **Olla + tapa invertida:** hierva agua en una olla; ponga la tapa al revés y un vaso flotando/apoyado en el centro. El vapor se condensa en la tapa y gotea en el vaso. Rinde poco, pero funciona.
-- **Destilador solar:** cave un hoyo al sol, coloque un recipiente en el centro, cúbralo con plástico transparente sellado en los bordes con tierra y una piedrita en el centro del plástico, encima del recipiente. Se puede poner vegetación o agua sucia en el hoyo. Rinde cerca de 0,5–1 L por día.
+> CDC: https://www.cdc.gov/drinking-water/about/about-home-water-treatment-systems.html
 
 ## Almacenamiento
 
 - Recipientes de grado alimentario, limpios y con tapa; nunca reutilice envases de productos químicos.
-- Guárdelos en un lugar oscuro y fresco. Cambie el agua almacenada cada 6 meses o vuelva a tratarla.
-- Por cada 1.000 litros de cisterna, la dosis de mantenimiento habitual es de cerca de 100 mL de lejía / cloro doméstico al 2,5%, esperando 30 minutos (siga la orientación de la autoridad sanitaria local).
+- Guárdelos en un lugar oscuro y fresco. Cambie el agua almacenada en casa cada 6 meses; para agua embotellada comercial, siga la caducidad de la etiqueta.
+- Para una cisterna o pozo afectado por inundación, siga el procedimiento local de limpieza, desinfección y análisis antes de beber; una dosis fija de mantenimiento no demuestra seguridad.
 - Saque el agua con cucharón o llave, sin meter las manos ni tazas.
+
+> CDC (storage / armazenamento / almacenamiento): https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html
 
 ## Captación de agua de lluvia
 
 - 1 mm de lluvia en 1 m² de techo = 1 litro de agua.
 - Ejemplo: techo de 50 m² con una lluvia de 20 mm → hasta 1.000 L (se pierde cerca del 20%).
 - Use un desviador de las primeras aguas, malla contra mosquitos en la entrada y tapa en la cisterna (dengue).
-- Incluso el agua de lluvia debe desinfectarse antes de beberla.
+- Antes de beber agua de lluvia, evalúe riesgos químicos y microbianos; desinfectar no elimina sustancias químicas.
 
 ## Señales de deshidratación
 
 Sed, orina oscura y escasa, boca seca, mareo, dolor de cabeza, cansancio. En niños: llanto sin lágrimas, fontanela (mollera) hundida, pañales secos por más de 6 horas. Vea la hidratación oral en la guía de [Primeros auxilios](07-first-aid-medicine.md).
+
+> Verificación de fuentes: **2026-11-28**. Alcance: tratamiento microbiano y límites químicos; las instrucciones de productos de EE. UU. y Brasil se identifican por separado. No ha habido revisión independiente por especialistas en agua ni por revisores nativos.

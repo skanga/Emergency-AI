@@ -22,17 +22,19 @@ Keep tools clean, dry and lightly oiled against rust.
 
 ## Essential knots
 
+These summaries are for ordinary camp tasks, not climbing, fall protection or rescue. Those uses require training, rated equipment and a checked system; improvised cordage is not life-support equipment.
+
 | Knot | What it's for | How to tie it (summary) |
 |---|---|---|
-| **Bowline** | A fixed loop that doesn't slip or tighten (rescue, tying around the waist) | Make a small loop in the standing part; the end comes up through the loop, goes around behind the standing part and goes back down through the same loop. "The rabbit comes out of the hole, goes around the tree and goes back down the hole." |
+| **Bowline** | A fixed loop that doesn't slip or tighten (tying non-life-support bundles) | Make a small loop in the standing part; the end comes up through the loop, goes around behind the standing part and goes back down through the same loop. "The rabbit comes out of the hole, goes around the tree and goes back down the hole." |
 | **Reef knot (square knot)** | Joining two ends of the same rope (bandages, bundles) | Right over left and under; left over right and under. Do not use for important loads. |
 | **Sheet bend** | Joining two ropes of different thicknesses | Make a bight in the thick rope; the thin one comes up through the bight, goes around both legs of the bight and passes under itself. |
 | **Clove hitch** | Securing a rope to a post or pole (starting lashings) | Two crossed turns around the post, with the end passing under the second turn. |
 | **Round turn & two half hitches** | Securing a rope to a tree or ring under load | Two full turns around the anchor and two half hitches around the standing part. |
 | **Taut-line hitch** | Tensioning and adjusting tarp/tent guylines | Two turns around the standing part, inside the loop, and one turn outside; it slides to tension and locks under load. |
-| **Figure-eight knot** | Stopper knot and secure loop (climbing) | Form an "8" with the end and pass it through the loop. |
+| **Figure-eight knot** | Stopper knot for ordinary camp tasks; not a climbing loop | Form an "8" with the end and pass it through the loop. |
 | **Prusik** | Friction hitch that slides up another rope and locks under load | A loop of cord making 3 turns around the main rope and passing through itself. |
-| **Square lashing** | Joining two poles in a cross (shelters, platforms, stretchers) | Clove hitch on one pole, 3–4 "square" wraps around both poles, 2–3 frapping turns between them, and finish with a clove hitch. |
+| **Square lashing** | Joining two poles in a cross for ordinary camp structures; not for supporting people | Clove hitch on one pole, 3–4 "square" wraps around both poles, 2–3 frapping turns between them, and finish with a clove hitch. |
 
 > Source: *The Ashley Book of Knots* (C. W. Ashley, 1944); US Army ATP 3-50.21 *Survival* (2018), knots appendix; scouting manuals (Escoteiros do Brasil — Scouts of Brazil).
 
@@ -51,3 +53,5 @@ Fibers from embira (inner bark), sisal, banana plant (dried pseudostem fiber), c
 ## Learn and document
 
 Write down on paper everything you learn (recipes, maps, contacts, repairs). Offline libraries such as iFixit (available on Kiwix) teach how to repair thousands of devices.
+
+> Safety corrections checked 2026-11-28: [NPS: climbing safety](https://home.nps.gov/subjects/climbing/staying-safe.htm).

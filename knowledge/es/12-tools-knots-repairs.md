@@ -22,17 +22,19 @@ Mantenga las herramientas limpias, secas y ligeramente aceitadas contra el óxid
 
 ## Nudos esenciales
 
+Estos resúmenes son para tareas habituales de campamento, no escalada, protección contra caídas ni rescate. Esos usos requieren formación, equipo homologado y un sistema comprobado; las cuerdas improvisadas no son equipo de soporte vital.
+
 | Nudo | Para qué sirve | Cómo hacerlo (resumen) |
 |---|---|---|
-| **As de guía (bowline)** | Gaza fija que no corre ni aprieta (rescate, atarse a la cintura) | Haga una pequeña lazada en la parte firme; la punta sube por la lazada, rodea la parte firme por detrás y baja por la misma lazada. "El conejo sale de la madriguera, da la vuelta al árbol y vuelve a la madriguera." |
+| **As de guía (bowline)** | Gaza fija que no corre ni aprieta (atar cargas sin sostener personas) | Haga una pequeña lazada en la parte firme; la punta sube por la lazada, rodea la parte firme por detrás y baja por la misma lazada. "El conejo sale de la madriguera, da la vuelta al árbol y vuelve a la madriguera." |
 | **Nudo llano o de rizo (reef knot)** | Unir dos puntas de la misma cuerda (vendajes, paquetes) | Derecha sobre izquierda y pasa por debajo; izquierda sobre derecha y pasa por debajo. No lo use para cargas importantes. |
 | **Vuelta de escota (sheet bend)** | Unir dos cuerdas de grosores diferentes | Haga una gaza en la cuerda gruesa; la fina sube por la gaza, rodea las dos ramas de la gaza y pasa por debajo de sí misma. |
 | **Ballestrinque (clove hitch)** | Sujetar una cuerda a un poste o vara (inicio de amarres) | Dos vueltas cruzadas alrededor del poste, con la punta pasando bajo la segunda vuelta. |
 | **Vuelta redonda y dos medios cotes (round turn & two half hitches)** | Sujetar una cuerda a un árbol o argolla con carga | Dos vueltas completas en el apoyo y dos medios cotes en la parte firme. |
 | **Nudo tensor (taut-line hitch)** | Tensar y regular la tensión de los vientos de lona/carpa | Dos vueltas alrededor de la parte firme, hacia dentro de la gaza, y una vuelta por fuera; se desliza para tensar y se traba con la carga. |
-| **Nudo ocho** | Nudo de tope y gaza segura (escalada) | Forme un "8" con la punta y pásela por dentro de la lazada. |
+| **Nudo ocho** | Nudo de tope para tareas habituales de campamento; no es una gaza de escalada | Forme un "8" con la punta y pásela por dentro de la lazada. |
 | **Prusik** | Nudo de fricción que sube por otra cuerda y se traba con carga | Cordino en anillo dando 3 vueltas a la cuerda principal y pasando por dentro de sí mismo. |
-| **Amarre cuadrado (square lashing)** | Unir dos varas en cruz (refugios, plataformas, camillas) | Ballestrinque en una vara, 3–4 vueltas en "cuadrado" por las dos varas, 2–3 vueltas de ajuste entre ellas y finalice con un ballestrinque. |
+| **Amarre cuadrado (square lashing)** | Unir dos varas en cruz para estructuras habituales de campamento; no para sostener personas | Ballestrinque en una vara, 3–4 vueltas en "cuadrado" por las dos varas, 2–3 vueltas de ajuste entre ellas y finalice con un ballestrinque. |
 
 > Fuente: *The Ashley Book of Knots* (C. W. Ashley, 1944); US Army ATP 3-50.21 *Survival* (2018), apéndice de nudos; manuales de escultismo (Escoteiros do Brasil).
 
@@ -51,3 +53,5 @@ Las fibras de embira (corteza fibrosa), sisal, plátano/banano (fibra seca del p
 ## Aprenda y documente
 
 Escriba en papel todo lo que vaya aprendiendo (recetas, mapas, contactos, reparaciones). Bibliotecas offline como iFixit (disponible en Kiwix) enseñan a reparar miles de aparatos.
+
+> Correcciones de seguridad verificadas 2026-11-28: [NPS: climbing safety](https://home.nps.gov/subjects/climbing/staying-safe.htm).

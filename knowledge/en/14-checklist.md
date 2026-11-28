@@ -4,7 +4,7 @@ Use these lists to prepare **before** and to take inventory **during** a crisis.
 
 ## 72-hour backpack (per person)
 
-- [ ] Water: 9 liters (3 L/day) or a bottle + filter + chlorine tablets
+- [ ] Water: plan at least 4 L per person per day for drinking and basic needs, for 3 days; more in heat or illness. Plan safe carrying and resupply; a filter/tablets do not replace a dependable water source.
 - [ ] Ready-to-eat food for 3 days (bars, nuts, easy-open canned food, dried fruit)
 - [ ] First aid kit + continuous-use medicines (7 days)
 - [ ] Headlamp + spare batteries
@@ -26,7 +26,7 @@ Use these lists to prepare **before** and to take inventory **during** a crisis.
 ### Water
 - [ ] Storage of 50–100 L per person + rainwater harvesting system
 - [ ] Ceramic/membrane filter with replacement candles/elements
-- [ ] Unscented household bleach (replace every 6 months) or granular calcium hypochlorite (lasts longer)
+- [ ] Unscented household bleach suitable for water treatment, within its shelf life, or drinking-water treatment tablets; follow the [Water](01-water.md) conditions. Do not substitute pool chemicals.
 
 ### Food
 - [ ] 150–180 kg of grains (rice, wheat, corn, oats, flours)
@@ -55,7 +55,7 @@ Use these lists to prepare **before** and to take inventory **during** a crisis.
 
 ### Hygiene
 - [ ] Bar soap and laundry powder, dish detergent
-- [ ] Toilet paper, heavy-duty garbage bags, quicklime/hydrated lime
+- [ ] Toilet paper, heavy-duty garbage bags, gloves; follow local emergency sanitation arrangements
 - [ ] Buckets with lids (emergency latrine)
 - [ ] Insect repellent, sunscreen, mosquito nets
 
@@ -74,3 +74,5 @@ Use these lists to prepare **before** and to take inventory **during** a crisis.
 
 - **Every 6 months:** replace stored water, check expiry dates of medicines and food, test flashlights and radios, recharge batteries.
 - **Every year:** review the list as your family changes; practice: lighting fire, purifying water, CPR, building a shelter, using the radio.
+
+> 2026-11-28: [CDC: emergency water storage](https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html).

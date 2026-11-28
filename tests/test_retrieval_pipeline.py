@@ -391,7 +391,7 @@ class LocalGuideRegressionTests(unittest.TestCase):
             ('We are running a generator in the garage. Is that safe?',
              'Car batteries and generators'),
             ('The refrigerator has lost power. What food should we eat first?',
-             'Order of consumption in a crisis'),
+             'Cold storage and power outages'),
             ('How do I clean up floodwater safely?', 'Floodwater and rats'),
         ]
         for question, section in cases:

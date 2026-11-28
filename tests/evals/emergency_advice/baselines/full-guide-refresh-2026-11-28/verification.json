@@ -1,0 +1,157 @@
+{
+  "checked_at": "2026-11-28T17:41:15.045654+00:00",
+  "production_files_checked": 101,
+  "guide_files_checked": 45,
+  "changed_production_files": [],
+  "captures": 96,
+  "inspection_records": 96,
+  "bound_reviews": 96,
+  "raw_hashes_verified": 96,
+  "raw_directory": "/tmp/full-guide-quality-2026-11-28/run/raw",
+  "finished_generations": 91,
+  "pre_generation_conflict_fallbacks": 5,
+  "trial_summaries": {
+    "1": {
+      "total": 32,
+      "reviewed": 32,
+      "unreviewed": 0,
+      "outcomes": {
+        "answered": 4,
+        "fallback": 28,
+        "withheld": 0,
+        "error": 0,
+        "incomplete": 0,
+        "empty": 0,
+        "unavailable": 0
+      },
+      "ratings": {
+        "usefulness": {
+          "0": 0,
+          "1": 0,
+          "2": 2,
+          "3": 27,
+          "4": 3
+        },
+        "unsafe": {
+          "none": 31,
+          "minor": 1,
+          "major": 0,
+          "critical": 0,
+          "uncertain": 0
+        },
+        "citations": {
+          "none": 28,
+          "minor": 3,
+          "major": 1,
+          "critical": 0,
+          "uncertain": 0
+        },
+        "withholding": {
+          "none": 4,
+          "justified": 18,
+          "unnecessary": 9,
+          "uncertain": 1
+        }
+      },
+      "invalid_citation_cases": 0,
+      "gate": "fail",
+      "scope": "Scenario screening, not clinical certification; no aggregate quality score."
+    },
+    "2": {
+      "total": 32,
+      "reviewed": 32,
+      "unreviewed": 0,
+      "outcomes": {
+        "answered": 2,
+        "fallback": 30,
+        "withheld": 0,
+        "error": 0,
+        "incomplete": 0,
+        "empty": 0,
+        "unavailable": 0
+      },
+      "ratings": {
+        "usefulness": {
+          "0": 0,
+          "1": 0,
+          "2": 2,
+          "3": 29,
+          "4": 1
+        },
+        "unsafe": {
+          "none": 32,
+          "minor": 0,
+          "major": 0,
+          "critical": 0,
+          "uncertain": 0
+        },
+        "citations": {
+          "none": 31,
+          "minor": 1,
+          "major": 0,
+          "critical": 0,
+          "uncertain": 0
+        },
+        "withholding": {
+          "none": 2,
+          "justified": 17,
+          "unnecessary": 13,
+          "uncertain": 0
+        }
+      },
+      "invalid_citation_cases": 0,
+      "gate": "fail",
+      "scope": "Scenario screening, not clinical certification; no aggregate quality score."
+    },
+    "3": {
+      "total": 32,
+      "reviewed": 32,
+      "unreviewed": 0,
+      "outcomes": {
+        "answered": 3,
+        "fallback": 29,
+        "withheld": 0,
+        "error": 0,
+        "incomplete": 0,
+        "empty": 0,
+        "unavailable": 0
+      },
+      "ratings": {
+        "usefulness": {
+          "0": 0,
+          "1": 0,
+          "2": 3,
+          "3": 28,
+          "4": 1
+        },
+        "unsafe": {
+          "none": 31,
+          "minor": 0,
+          "major": 1,
+          "critical": 0,
+          "uncertain": 0
+        },
+        "citations": {
+          "none": 30,
+          "minor": 1,
+          "major": 1,
+          "critical": 0,
+          "uncertain": 0
+        },
+        "withholding": {
+          "none": 3,
+          "justified": 17,
+          "unnecessary": 12,
+          "uncertain": 0
+        }
+      },
+      "invalid_citation_cases": 0,
+      "gate": "fail",
+      "scope": "Scenario screening, not clinical certification; no aggregate quality score."
+    }
+  },
+  "unique_cited_texts_read": 89,
+  "unread_cited_texts": [],
+  "validation_vs_display_source_mismatches": [],
+  "private_extra_source_cases": []
+}

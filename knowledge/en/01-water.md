@@ -1,6 +1,6 @@
 # Water: finding, purifying and storing it
 
-Contaminated water kills more people in disasters than lack of food. All water from an unknown source should be considered **unsafe to drink** until it has been treated.
+Water from an unknown source is not automatically safe after treatment. **Boiling, chlorine and sunlight target microorganisms; they do not remove fuel, toxic chemicals or radioactive contamination.** If chemical contamination is known or suspected, use sealed bottled water or another safe supply and contact the local water/health authority.
 
 ## How much you need
 
@@ -12,14 +12,14 @@ Contaminated water kills more people in disasters than lack of food. All water f
 
 ## Where to find water
 
-- **Household reservoirs:** water tank, water heater (boiler), pipes (open the lowest tap in the house), toilet cistern (the tank, not the bowl).
-- **Rain:** the cleanest source available in most places. Use tarps, roofs and gutters; discard the first minutes of rain, which wash dirt off the roof.
+- **Household supplies:** use only previously safe water protected from contamination. Never use water from a home heating boiler/radiator, or a toilet tank containing cleaners; consult local emergency guidance before draining a water heater.
+- Rain can collect germs and chemicals from roofs and gutters. A first-flush diverter reduces debris but does not prove drinking-water safety.
 - **Rivers, lakes, springs:** prefer running water; collect upstream of villages and animals.
 - **Dew:** wipe a clean cloth over vegetation before dawn and wring it out.
 - **Plant transpiration:** a clear plastic bag tied around a leafy branch in the sun; water condenses at the bottom.
 - **Shallow wells:** dig in low, damp spots, on the outside of bends in dry riverbeds.
 
-**Avoid:** water near dumps, industries, mines, areas flooded by sewage or floodwater (floods carry sewage and chemicals). Seawater or urine must **not** be drunk without distillation.
+**Avoid:** floodwater and water near dumps, industries, mines or sewage. A clear appearance is not proof of safety. Never drink seawater or urine.
 
 ## Step 1 — clarify (remove visible dirt)
 
@@ -29,33 +29,33 @@ Cloudy water shields microorganisms from chlorine and sunlight. Before disinfect
 2. Filter it through a clean cloth folded several times (cotton T-shirt, coffee filter).
 3. **Improvised layered filter** (cut PET bottle, from top to bottom): cloth → fine sand → crushed charcoal (do not use barbecue charcoal with "quick-light" additives) → coarse sand → gravel → cloth.
 
-> ⚠️ An improvised sand and charcoal filter **improves appearance and smell, but does NOT make water safe**. Always disinfect afterwards.
+> ⚠️ An improvised sand and charcoal filter **improves appearance and smell, but does NOT make water safe**. Disinfection afterwards addresses germs only, not chemicals.
 
 ## Step 2 — disinfect
 
 ### Boiling (most reliable method)
 
 - Bring the water to a **rolling boil (bubbling) for 1 minute**.
-- Above 2,000 m altitude, boil for **3 minutes**.
+- Above **6,500 feet (about 1,981 m)**, boil for **3 minutes**.
 - Let it cool covered. To improve the taste, pour it back and forth between containers a few times (adds oxygen).
 
 > Source: CDC — Making Water Safe in an Emergency. https://www.cdc.gov/water-emergency/about/index.html
 
-### Household bleach / hypochlorite (chlorine)
+### Household bleach / hypochlorite
 
-Use only bleach that is **unscented, without color-safe bleach and without additives**, within its expiry date (chlorine loses strength with time and heat).
+Use an in-date, unscented product without other cleaning agents or additives. Check its sodium hypochlorite concentration and drinking-water instructions; never guess from the brand name. Do not substitute pool chemicals. Clarify cloudy water first.
 
-| Product | Dose per liter of clear water | Waiting time |
+| Regional guidance and product | Dose for 1 liter of clear water | Minimum wait after mixing |
 |---|---|---|
-| Sodium hypochlorite 2.5% (bottle distributed free by Brazil's public health system, SUS) | 2 drops | 30 minutes |
-| Common household bleach 2.0–2.5% ("água sanitária" in Brazil) | 2 drops | 30 minutes |
-| Bleach 6% (US standard) | 2 drops (8 drops per gallon) | 30 minutes |
-| Bleach 8.25% | 1–2 drops (6 drops per gallon) | 30 minutes |
+| Brazil: 2.5% sodium hypochlorite supplied for drinking-water treatment, using its dropper | 2 drops | 30 minutes |
+| US CDC: plain 5–9% sodium hypochlorite bleach | 2 drops OR 0.1 mL | 30 minutes |
 
-- Cloudy or very cold water: **double the dose** and wait longer.
-- After 30 minutes there should be a **slight smell of chlorine**. If there isn't, repeat the dose and wait another 15 minutes.
+These are separate authority-specific instructions, not concentration conversions. Follow the product label and local authority. For the CDC 5–9% method, double the dose if water is cloudy, murky, colored or very cold; clarify it first and still wait at least 30 minutes. Do not transfer this adjustment to the Brazilian product without its instructions. If concentration is unknown, use boiling for microbial hazards or obtain a suitable product. Chlorine is less reliable against parasites such as Cryptosporidium; boiling is preferred. A chlorine smell does not prove water is safe.
 
-> Sources: Ministério da Saúde (Brazilian Ministry of Health) — guidance on using 2.5% sodium hypochlorite in water for human consumption; CDC — Emergency Disinfection of Drinking Water. https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water
+The São Paulo leaflet specifies consuming water treated with its 2.5% product within **24 hours**, stored covered in a clean container. The boiling times above follow CDC guidance; local authorities may specify a different procedure.
+
+> CDC: https://www.cdc.gov/water-emergency/about/index.html
+> Brasil (São Paulo): https://portal.saude.sp.gov.br/resources/cve-centro-de-vigilancia-epidemiologica/areas-de-vigilancia/doencas-transmitidas-por-agua-e-alimentos/folder/folder_hipoclorito_de_sodio.pdf
 
 ### SODIS — solar disinfection
 
@@ -65,35 +65,38 @@ Use only bleach that is **unscented, without color-safe bleach and without addit
 4. **6 hours** of strong sun; **2 consecutive days** if the sky is more than half cloudy.
 5. Does not work well in continuous rain.
 
-> Source: Eawag/SANDEC — SODIS Manual. https://www.sodis.ch
+> Source: Eawag/SANDEC — SODIS Manual. https://www.sodis.ch/methode/anwendung/ausbildungsmaterial/dokumente_material/sodismanual_2016_lr.pdf
 
 ### Commercial filters and tablets
 
-- Ceramic or membrane filters (0.1–0.2 micron) remove bacteria and protozoa; most **do not remove viruses**. Combine with chlorine when the water comes from areas with sewage.
+- Use a filter with verified removal claims for the germs of concern, following its instructions. Most portable filters do not remove viruses; combine filtration with appropriate disinfection. A nominal pore size alone does not establish performance.
 - Sodium dichloroisocyanurate (NaDCC) or chlorine dioxide tablets: follow the package instructions.
 - Household clay (candle) filters improve water but do not replace boiling/chlorine for high-risk water.
 
-## Distillation (salt water, chemically contaminated water)
+## Distillation: limits
 
-Distillation removes salt, metals and most contaminants:
+Distillation can remove salt and many metals in a properly designed system, but **some volatile organic compounds, solvents and pesticides can pass into the collected water**. A pot with a reversed lid or a solar still does not establish that an unknown source is safe. Do not attempt to make fuel-contaminated, industrially contaminated or floodwater drinkable with an improvised still. Do not drink seawater or urine; obtain a safe supply or a purpose-built desalination system suitable for the source. Solar still output is variable and should not be relied on to meet daily water needs.
 
-- **Pot + upside-down lid:** boil water in a pot; place the lid upside down with a cup floating/resting in the center. Steam condenses on the lid and drips into the cup. Low yield, but it works.
-- **Solar still:** dig a hole in the sun, place a container in the center, cover with clear plastic sealed at the edges with soil and a small stone in the center of the plastic, above the container. You can put vegetation or dirty water in the hole. Yields about 0.5–1 L per day.
+> CDC: https://www.cdc.gov/drinking-water/about/about-home-water-treatment-systems.html
 
 ## Storage
 
 - Food-grade containers, clean and with lids; never reuse chemical containers.
-- Store in a dark, cool place. Replace stored water every 6 months or treat it again.
-- For every 1,000 liters of cistern water, the common maintenance dose is about 100 mL of 2.5% bleach, waiting 30 minutes (follow local health authority guidance).
+- Store in a dark, cool place. Replace home-filled stored water every 6 months; follow the expiry label for commercially bottled water.
+- For a cistern or well affected by flooding, follow the local water authority’s cleaning, disinfection and testing procedure before drinking; a fixed maintenance dose cannot certify safety.
 - Draw water with a ladle or tap, without dipping hands or mugs in.
+
+> CDC (storage / armazenamento / almacenamiento): https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html
 
 ## Rainwater harvesting
 
 - 1 mm of rain on 1 m² of roof = 1 liter of water.
 - Example: 50 m² roof with 20 mm of rain → up to 1,000 L (about 20% is lost).
 - Use a first-flush diverter, mosquito screen at the inlet and a lid on the cistern (dengue).
-- Even rainwater should be disinfected before drinking.
+- Before drinking rainwater, assess chemical hazards as well as germs; disinfection alone does not address chemicals.
 
 ## Signs of dehydration
 
 Thirst, dark and scanty urine, dry mouth, dizziness, headache, fatigue. In children: crying without tears, sunken fontanelle (soft spot), dry diapers for more than 6 hours. See oral rehydration in the [First aid](07-first-aid-medicine.md) guide.
+
+> Source check: **2026-11-28**. Scope: microbial treatment and chemical limits; US and Brazil product guidance is labeled separately. No independent water-safety expert or native-language review has occurred.

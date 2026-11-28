@@ -117,6 +117,6 @@ class GroundingRefinementTests(unittest.TestCase):
                 self.assertTrue(s.get('retained_spans'))
         # Mixed requests retain the other condition, not silently truncate it.
         mixed=engine.retrieve('A snakebite and a scorpion sting. What should we do?', 'en',use_kiwix=False)
-        self.assertTrue(any('**Scorpion:**' in s['text'] for s in mixed))
+        self.assertTrue(any('**Scorpion (Brazil):' in s['text'] for s in mixed))
         negated=engine.retrieve('A snakebite, not a scorpion sting.', 'en',use_kiwix=False)
-        self.assertFalse(any('**Scorpion:**' in s['text'] for s in negated))
+        self.assertFalse(any('**Scorpion (Brazil):' in s['text'] for s in negated))

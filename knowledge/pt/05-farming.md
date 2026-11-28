@@ -6,7 +6,7 @@ Estoques acabam. Para períodos longos é preciso produzir comida. Comece pequen
 
 - **Sol:** a maioria das hortaliças precisa de 4–6 horas de sol direto por dia.
 - **Água:** perto da fonte, para regar sem desperdício (regue cedo ou no fim da tarde; use cobertura morta para reter umidade).
-- **Solo:** fofo e rico em matéria orgânica. Composto e esterco curtido resolvem quase tudo.
+- **Solo:** fofo e rico em matéria orgânica. Use composto maduro adequado; apenas envelhecer esterco não comprova segurança dos alimentos.
 - **Diversidade:** plante várias culturas e em datas escalonadas (a cada 2–3 semanas) para ter colheita contínua e reduzir o risco de pragas.
 
 ## Culturas recomendadas (clima tropical/subtropical)
@@ -24,6 +24,9 @@ Estoques acabam. Para períodos longos é preciso produzir comida. Comece pequen
 | Banana | ~12 meses | Perene, produz o ano todo |
 | Ora-pro-nóbis, taioba, moringa | contínuo | Folhas ricas em proteína e minerais (taioba sempre cozida) |
 
+Veja [Alimentos](04-food.md) sobre a segurança da mandioca; use variedade comestível conhecida e preparo validado, nunca raízes cruas ou não identificadas.
+
+
 Em clima frio ou temperado prefira: batata, repolho, cenoura, beterraba, ervilha, trigo, aveia, cebola.
 
 > Fonte: Embrapa Hortaliças — calendários de plantio e "Hortas: o produtor pergunta, a Embrapa responde". https://www.embrapa.br/hortalicas
@@ -38,15 +41,15 @@ Em clima frio ou temperado prefira: batata, repolho, cenoura, beterraba, ervilha
 ## Adubação com o que se tem
 
 - **Compostagem:** camadas de material verde (restos de comida vegetal, grama) e marrom (folhas secas, palha, papelão) na proporção de cerca de 1:2–3; mantenha úmido como esponja torcida e revire a cada 1–2 semanas. Pronto em 2–4 meses.
-- **Esterco** de galinha, coelho, cavalo e vaca: deixe curtir antes de usar.
+- **Esterco:** só envelhecer não comprova controle de patógenos. Mantenha resíduos animais não tratados longe de alimentos e da água. Use compostagem validada e orientações locais de segurança dos alimentos, não um prazo estimado.
 - **Cinza de madeira:** fonte de potássio e corrige acidez — use pouco.
-- **Urina diluída** (1 parte para 8–10 de água) é fertilizante rico em nitrogênio; aplique no solo, não nas folhas de verduras que serão comidas cruas.
+- Não improvise receitas de adubo com urina ou esgoto para culturas alimentícias. Evite contato de resíduos humanos com água de irrigação e alimentos colhidos.
 - **Leguminosas** (feijão, feijão-guandu, crotalária) enriquecem o solo.
 
 ## Controle de pragas sem veneno
 
 - Retire lagartas e caramujos à mão.
-- Calda de fumo, alho ou pimenta diluída espanta muitos insetos.
+- Prefira remoção manual, barreiras e rotação de culturas. Não prepare extratos de fumo/nicotina como pesticida. Use apenas produtos registrados localmente para a cultura, seguindo o rótulo e o intervalo até a colheita.
 - Plantas companheiras: manjericão, cravo-de-defunto (tagetes) e coentro atraem inimigos naturais.
 - Rotação de culturas: não plante a mesma família no mesmo lugar seguidamente.
 
@@ -64,3 +67,5 @@ Carne de criação deve ser bem cozida. Abata longe da fonte de água e enterre 
 - Irrigação por gotejamento improvisada: garrafa PET com furo pequeno enterrada ao lado da planta.
 - Cobertura morta (palha, folhas) reduz a evaporação pela metade.
 - Reaproveite água de lavar louça (sem muito sabão e sem gordura) nas plantas não comestíveis cruas.
+
+> Correções de segurança verificadas 2026-11-28: [Health Canada: homemade pesticides](https://www.canada.ca/en/health-canada/services/about-pesticides/homemade-pesticides.html), [FDA: produce safety](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/guidance-industry-guide-minimize-microbial-food-safety-hazards-fresh-fruits-and-vegetables).

@@ -28,9 +28,9 @@ Seiva leitosa (com exceções conhecidas), cheiro de amêndoa amarga, folhas em 
 
 ### Teste de comestibilidade
 
-Manuais militares descrevem um "teste universal de comestibilidade" (testar contato com a pele, lábio, língua e pequenas doses ao longo de horas). Ele **não é confiável para plantas muito tóxicas** e deve ser **último recurso**, nunca usado para cogumelos.
+Não use testes na pele, lábio ou língua para decidir se uma planta desconhecida é comestível, mesmo numa emergência. A ausência de reação imediata não prova segurança. Use apenas espécies alimentícias identificadas com certeza e suas partes comestíveis conhecidas; caso contrário, procure outro alimento.
 
-> Fonte: US Army ATP 3-50.21 *Survival* (2018), seção sobre plantas e o teste universal de comestibilidade.
+> [Poison Control: poison hemlock and unknown plants](https://www.poison.org/articles/can-poison-hemlock-be-deadly-184).
 
 ## Insetos
 
@@ -62,3 +62,5 @@ Armadilhas trabalham 24 horas por dia e gastam menos energia que caçar ativamen
 - Coelhos e preás muito magros: complete a dieta com gordura (carne extremamente magra como único alimento causa "fome de coelho").
 
 > Fontes: US Army ATP 3-50.21 *Survival* (2018); CDC — Tularemia and Leptospirosis fact sheets.
+
+> Correções de segurança verificadas 2026-11-28: [Poison Control: unknown plants](https://www.poison.org/articles/can-poison-hemlock-be-deadly-184).

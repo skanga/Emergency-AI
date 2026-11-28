@@ -1,100 +1,39 @@
-# Alcohol: fermentation, distillation and uses (antiseptic and fuel)
+# Alcohol: uses, production limits and safety
 
-Ethyl alcohol (ethanol) serves as an **antiseptic**, **fuel** for lamps and stoves, a **solvent** for extracts and a **preservative**. It can be produced from any sugar or starch.
+Ethanol can be used in beverages, antiseptics, solvents and fuel, but **these products are not interchangeable**. Their ingredients, purity, concentration and intended use matter. Never drink fuel, industrial alcohol, denatured alcohol, rubbing alcohol or hand sanitizer. Never use unidentified alcohol on skin.
 
-> ⚠️ **Legality:** in many countries home distillation is prohibited or requires a license/registration (in Brazil, commercial production of distilled spirits requires registration with the Ministry of Agriculture; in the US, distilling without a federal license is illegal). Check local law. In a real emergency, follow the safety rules below.
->
-> ⚠️ **Safety:** alcohol vapor is **highly flammable**. Poorly done distillation can cause fire and explosion. Never distill indoors, never use an open flame near the distillate outlet, and never drink alcohol of unknown origin or purity.
+## Fermentation and distillation: what they do not prove
 
-## 1. Fermentation (making the "mash" or "wash")
+Fermentation converts sugars into ethanol and carbon dioxide. It does not produce a verified hand antiseptic or establish that a drink is safe. Use a validated food-production process for the specific ingredients; an improvised mash recipe, bubbling time or clear appearance is not a safety test. Fermentation releases gas: it must not take place in a sealed container without suitable pressure relief.
 
-Yeast turns sugar into alcohol and carbon dioxide.
+Distillation concentrates volatile substances. It requires trained operators, suitable equipment, ventilation, fire controls, quality testing and compliance with local law. This guide is not an operating procedure for constructing or running a still.
 
-### Ingredients (example for ~20 L)
+**Discarding a fixed volume of “heads,” collecting within a temperature range, a clean smell, taste or a flame test does not establish purity or exclude methanol.** Do not use these shortcuts to release a batch for drinking or skin use. Methanol poisoning can cause blindness and death. Symptoms can be delayed; if poisoning is suspected, seek emergency medical care immediately and describe the product consumed. Do not wait for vision problems or try a home antidote.
 
-- 4 kg of sugar (or sugarcane juice, rapadura/unrefined cane sugar, diluted honey, mashed ripe fruit)
-- Drinking water to make up 20 L
-- 1 packet (~10 g) of dry baker's yeast, or cachaça/wine yeast; or wild yeast/mashed ripe fruit (slower and unpredictable)
-- Optional: juice of 1 lemon (acidity helps the yeast) and a handful of beans or bran (nutrients)
+An alcoholmeter estimates alcohol concentration under its specified calibration conditions; it does not identify methanol or other contaminants. Dilution changes concentration, not purity. Adding water cannot make contaminated alcohol suitable for drinking or antisepsis.
 
-**Rule of thumb:** about **17 g of sugar per liter yields 1% alcohol**. 200 g/L → ~11–12% alcohol. More than 250 g/L usually stalls fermentation with baker's yeast.
+> Source: NaTHNaC, [Methanol poisoning](https://travelhealthpro.org.uk/diseases/methanol-poisoning), UK travel-health guidance. The source supports detection limits and urgent care, not a validated distillation recipe.
 
-### Steps
+## Choose the product for the task
 
-1. Dissolve the sugar in part of the water, warm; top up with cold water. The temperature should be between **25 and 30 °C** before adding the yeast (heat above 35 °C kills the yeast).
-2. Put it in a food-grade bucket or drum, **filled to 3/4**.
-3. Close it with an **airlock**: a hose coming out of the lid with its end submerged in a glass of water. Gas gets out and air doesn't get in (prevents it from turning into vinegar).
-4. Leave in a dark place, between 20 and 30 °C, for **7 to 14 days**, until it stops bubbling and the liquid clears.
-5. Let it settle and transfer only the clear liquid (without the sediment at the bottom).
-
-### From starch (corn, cassava, potato, rice)
-
-The starch must first be turned into sugar:
-- **Malt:** germinated and dried grains (corn, barley) contain enzymes. Cook the starch in water, let it cool to 63–68 °C, add the ground malt (about 20–30% of the weight) and hold at that temperature for 1–2 hours. The porridge becomes sweet and thin. Then cool and ferment.
-- The Indigenous Brazilian tradition of cauim uses saliva (enzymes) for this — not recommended for hygiene reasons.
-
-> Source: fermentation principles described in FAO — *Fermented fruits and vegetables: a global perspective* (1998); Appropedia — Ethanol fuel production.
-
-## 2. Distillation
-
-Alcohol boils at **78 °C**, water at 100 °C. By heating the mash slowly, the vapor that comes off first is rich in alcohol; when it condenses, it becomes distillate.
-
-### Minimum equipment
-
-- **Pot or boiler** of stainless steel or copper with a sealed lid (use a flour-and-water paste as a seal).
-- **Outlet tube** of copper or stainless steel (never plastic, lead, lead solder or zinc/galvanized — they contaminate).
-- **Coil/condenser:** the tube passes through a bucket of cold water (change the water when it gets warm).
-- **Thermometer** (ideal) and numbered glass containers for collecting.
-- A controllable **heat source**, preferably **electric**, or with the flame well away from and shielded from the distillate outlet.
-
-### Separating the fractions (very important)
-
-1. **Heads (discard):** the first ~**50 mL for every 20 L of mash** (or the first 1–2% of the volume). Contains methanol, acetone and acetaldehyde. Smells of solvent/nail polish. **Discard or use only as lamp fuel outdoors.**
-2. **Hearts:** the good distillate, with a clean smell. Collect while the vapor temperature is between ~78 and 92 °C.
-3. **Tails:** when the smell turns to "wet dog"/oily and the strength drops (vapor above ~95 °C). Set aside and add to the next batch to redistill.
-
-- **Methanol** is toxic (blindness, death). **Sugar and grain** mashes produce little; **fruit mashes with skins and pulp** (pectin) produce more. Even so, always discard the heads.
-- **One distillation** in a simple pot still gives about 30–50% alcohol; **a second distillation** of the distillate (diluted to ~30%) reaches 70–85%. Packed columns (stainless steel scrubbers, copper rings) reach ~90–95%.
-- Turn off the heat if the flow turns to vapor coming out of the tip (cooling water is hot): alcohol vapor can ignite.
-
-## 3. Measuring and diluting
-
-- An **alcoholmeter** (hydrometer for alcohol, Gay-Lussac scale) is the correct way to measure strength.
-- **Improvised fire test:** alcohol above ~50% burns on its own with a blue flame; below that, soaked into a cloth, it does not sustain a flame. This is only a rough indication.
-- **Diluting:** use the formula **C1 × V1 = C2 × V2**.
-  - Example: to make 1 L of 70% alcohol from 92% alcohol: V1 = 70 × 1000 ÷ 92 ≈ **760 mL of 92% alcohol + boiled water to make up 1 L**.
-
-## 4. Uses
-
-### Antiseptic (skin and surfaces)
-
-- **60–80% alcohol is more effective than 95% alcohol** as a disinfectant (water helps denature the proteins of microorganisms). The standard is **70%**.
-- It doesn't work well on dirty surfaces: clean first with soap and water.
-- It does not sterilize (does not kill spores). For instruments, prefer boiling for 20 minutes.
-
-### WHO hand-rub formula (for 10 L)
-
-| Ingredient | Quantity |
+| Task | Safer action and boundary |
 |---|---|
-| Ethanol 96% | 8,333 mL |
-| Hydrogen peroxide 3% | 417 mL |
-| Glycerin (glycerol) 98% | 145 mL |
-| Distilled water, or boiled and cooled | to make up 10,000 mL |
+| Drinking | Use only a regulated beverage from a trustworthy source. An unknown homemade distillate is not made safe by dilution or a sensory test. |
+| Hand hygiene | Prefer soap and clean water for at least 20 seconds. If unavailable, use a labeled hand sanitizer containing at least 60% alcohol; cover all hand surfaces and rub until dry. Wash visibly dirty or greasy hands. |
+| Skin antisepsis | Use a product labeled for that skin application. Do not pour alcohol into open wounds; see [First aid](07-first-aid-medicine.md). |
+| Hard surfaces | Clean first, then follow a disinfectant's label for the surface, concentration and wet contact time. Hand sanitizer is not a universal surface disinfectant. |
+| Medical instruments | Alcohol does not kill bacterial spores and does not sterilize. Boiling is not a substitute for validated sterilization. Instruments entering sterile tissue or blood vessels require sterile single-use equipment or professional reprocessing by a validated method. Do not undertake an invasive procedure with improvised instruments. |
 
-Final concentration: ethanol 80%, glycerol 1.45%, peroxide 0.125%. Let it stand for 72 hours before use (eliminates any spores present). For smaller quantities, divide everything by 10 (1 L).
+> Sources: [FDA, Safely Using Hand Sanitizer](https://www.fda.gov/consumers/consumer-updates/safely-using-hand-sanitizer); CDC, *Guideline for Disinfection and Sterilization in Healthcare Facilities* (2008), [Chemical disinfectants—Alcohol](https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/chemical-disinfectants.html) and [recommendations, sections 2–3](https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/summary-recommendations.html). FDA product regulation is US-specific; use locally authorized products elsewhere.
 
-> Source: WHO — *Guide to Local Production: WHO-recommended Handrub Formulations* (2010). https://www.who.int/publications/i/item/WHO-IER-PSP-2010.5
+## WHO hand-rub production: professional scope
 
-### Fuel
+The WHO *Guide to Local Production: WHO-recommended Handrub Formulations* (2010) describes controlled local production for healthcare settings. It is not a method for turning homemade distillate into a safe product. It requires ingredients of documented quality, accurate measuring equipment, concentration checks, suitable premises, fire precautions and labeling. Trained producers should follow the **complete guide**, including quality control and the 72-hour holding step, rather than a shortened recipe. That hold addresses spores in the preparation/containers; it does not make the hand rub an instrument sterilant. For household use, obtain a labeled product or use soap and water.
 
-- **Lamp:** a glass jar with a perforated metal lid and a cotton wick. Alcohol above ~80% burns cleanly.
-- **Can stove (alcohol stove):** two aluminum can bottoms fitted together with holes around the rim; burns alcohol above ~85–90% efficiently. One tablespoon boils a little water.
-- An alcohol flame is **almost invisible in daylight**. Never refuel while the stove is lit or hot.
+> Source: [WHO, WHO/IER/PSP/2010.5](https://www.who.int/publications/i/item/WHO-IER-PSP-2010.5).
 
-### Other
+## Fire, storage and fuel
 
-- **Tinctures:** medicinal herbs left in alcohol (40–60%) for 2–4 weeks extract the active compounds (use only known herbs).
-- **Preservative** for fruit and extracts (vanilla).
-- **Degreaser** and glass cleaner.
+Alcohol and its vapor are flammable. Keep products in their original labeled containers, away from heat, flames, children and food. Let sanitizer dry completely before approaching ignition sources. For fuel, use only the fuel specified by the appliance manufacturer; do not build a lamp from a drink jar or use an unknown distillation fraction as fuel. Never refill a lit or hot stove. Follow the appliance's ventilation and outdoor-use requirements.
 
-> ⚠️ Never drink alcohol produced for fuel or antiseptic: it may contain methanol, additives or contaminants from the equipment.
+> Source check: **2026-11-28**. Scope: product-use boundaries and removal of unsupported production/purity shortcuts. No independent clinical, distillation-specialist or native-language review has occurred. No household distillation procedure is validated here.

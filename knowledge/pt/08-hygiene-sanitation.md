@@ -8,26 +8,23 @@ Lave com água e sabão por **pelo menos 20 segundos**: antes de cozinhar e come
 
 **Torneira improvisada (tippy-tap):** galão pendurado num cavalete, com um furo perto da tampa, inclinado por uma corda ligada a um pedal de madeira. Pisar no pedal faz a água sair. Economiza água e não contamina o recipiente.
 
-Sem sabão: cinza de madeira esfregada nas mãos e enxaguada também reduz germes (melhor que só água).
+Sem sabão, veja as alternativas abaixo; não use cinzas para limpar a pele.
 
 > Fonte: WHO — *Guidelines on Hand Hygiene*; CDC — Handwashing in emergencies.
 
-## Latrina e manejo de fezes
+## Latrinas e manejo de fezes
 
-- Localização: **pelo menos 30 m** de qualquer fonte de água (poço, rio, nascente), em ponto **mais baixo** que ela, e com o fundo pelo menos 1,5 m acima do lençol freático.
-- **Latrina de fossa simples:** buraco de 1–2 m de profundidade, cobertura com tábuas ou laje e tampa. Depois de usar, jogue uma camada de terra, cinza ou cal: reduz cheiro e moscas.
-- Quando faltarem uns 50 cm para encher, cubra com terra e abra outra.
-- **Emergência dentro de casa (sem descarga):** balde forte com saco de lixo duplo, tampa; após cada uso, cubra com serragem, terra seca, cinza ou cal. Feche os sacos e enterre longe da água.
-- **Banheiro seco/compostável:** separar urina (pode ser diluída como adubo) e cobrir fezes com serragem; o composto precisa de pelo menos 1 ano antes de usar em árvores frutíferas (nunca em hortaliças cruas).
+Use saneamento funcionando ou banheiros emergenciais designados quando disponíveis. Não dê descarga em rede danificada ou com refluxo. Mantenha sanitários longe do preparo de alimentos e forneça água e sabão para as mãos.
 
-> Fonte: The Sphere Handbook (2018) — padrões de excreta; WHO — *Guidelines on Sanitation and Health* (2018).
+- **Sanitário interno temporário:** forre balde resistente com saco forte e coloque tampa. Use material absorvente seco, como serragem, após o uso. Feche os sacos antes de ficarem pesados, guarde em recipiente protegido contra vazamento, longe de crianças, animais, alimentos e água, e siga instruções locais de coleta/descarte. Não presuma que enterrar ou colocar no lixo comum seja permitido. Lave as mãos após manusear resíduos.
+- **Latrinas de fossa:** use local e projeto aprovados pela equipe local de saneamento. Solo, lençol freático, enchentes e localização dos poços determinam a segurança; uma distância fixa isolada não protege a água potável. Use laje/tampa segura e supervisione crianças. Não cave em área inundável ou onde água subterrânea possa entrar.
+- **Banheiros compostáveis:** use sistema projetado com tratamento verificado e supervisão local. Um ano de armazenamento isolado não comprova segurança microbiológica. Não aplique fezes humanas ou urina sem tratamento em culturas alimentares nem as manuseie como adubo seguro.
+
+> Fontes: [King County Public Health, sanitários emergenciais](https://cd.kingcounty.gov/en/dept/dph/health-safety/safety-injury-prevention/emergency-preparedness/personal-preparedness/emergency-toilets) (orientação local dos EUA; regras de descarte variam); [OMS, Guidelines on Sanitation and Health](https://www.who.int/publications/i/item/9789241514705) (2018; gestão segura de toda a cadeia de saneamento).
 
 ## Lixo
 
-- Separe orgânico (compostagem ou alimentação de animais) do restante.
-- Queime apenas papel e madeira, longe de casas. Plástico queimado libera gases tóxicos.
-- Enterre o que não pode ser queimado em fosso a pelo menos 30 m da água.
-- Lixo acumulado atrai ratos (leptospirose) e mosquitos.
+Mantenha resíduos cobertos e separados de água e alimentos. Use pontos de coleta designados; separe perfurocortantes, resíduos químicos e médicos para manejo adequado. Não queime plástico ou lixo misturado nem enterre resíduos perigosos. Siga orientações locais de descarte emergencial. Lixo acumulado atrai insetos e roedores.
 
 ## Mosquitos (dengue, malária, zika, chikungunya)
 
@@ -37,7 +34,7 @@ Sem sabão: cinza de madeira esfregada nas mãos e enxaguada também reduz germe
 
 ## Água de enchente e ratos
 
-Não ande descalço em água de enchente ou lama (leptospirose). Use botas ou sacos plásticos amarrados. Lave e desinfete superfícies que foram alagadas com uma solução de **1 xícara (240 mL) de água sanitária 2–2,5% em 10 litros de água** (com alvejante 6%, 1 xícara para cerca de 20 litros). Ventile bem e nunca misture água sanitária com amônia ou ácidos.
+Limpeza após enchentes: Evite contato com água de enchente e lama; use botas e luvas impermeáveis quando inevitável. Sacos plásticos não são calçados de proteção confiáveis. Limpe superfícies duras primeiro com sabão/detergente e água segura. Depois use produto indicado para a superfície, na diluição e pelo tempo de contato úmido do rótulo; superfícies de contato com alimentos podem exigir enxágue com água segura. Não aplique dose de água potável a superfícies nem troque concentrações de água sanitária. Ventile e nunca misture cloro com amônia, ácidos ou outros produtos.
 
 > Fonte: Ministério da Saúde (Brasil) — Leptospirose; CDC — Cleaning and sanitizing after a flood.
 
@@ -49,29 +46,22 @@ Não ande descalço em água de enchente ou lama (leptospirose). Use botas ou sa
 - Troque meias e roupa íntima secas: previne micoses e "pé de trincheira".
 - Absorventes reutilizáveis de pano ou coletor menstrual: ferva ou lave com sabão e seque ao sol.
 
-## Sabão caseiro com cinza (sem soda comprada)
+## Sabão caseiro: segurança química
 
-O sabão tradicional é feito com **gordura + lixívia** (solução alcalina de cinza).
+A fabricação de sabão usa gordura e um álcali forte. A lixívia de cinzas tem composição e concentração desconhecidas. Testes com ovo, batata ou pena não medem a quantidade de álcali necessária para determinada gordura. Proporção estimada por volume, aparência ou tempo de cura não comprova segurança para a pele. **Nunca prove sabão ou lixívia nem teste com a língua.** Este guia não fornece receita validada com cinzas; use sabão pronto. A produção exige fórmula validada para ingredientes identificados, pesagem precisa, proteção e supervisão capacitada.
 
-### 1. Lixívia de cinza
+Sem sabão, use antisséptico para mãos rotulado com pelo menos **60% de álcool**, se as mãos não estiverem visivelmente sujas. Se nenhum estiver disponível, esfregue e enxágue com água corrente limpa e obtenha sabão assim que possível. Não esfregue cinzas desconhecidas ou produtos cáusticos na pele.
 
-1. Use cinza **branca** de madeira de lei bem queimada (não use cinza de carvão de churrasco com aditivo, papel colorido ou madeira tratada).
-2. Coloque palha ou capim no fundo de um balde furado, encha de cinza e despeje água (de preferência de chuva) devagar. Recolha o líquido marrom que escorre por baixo.
-3. Repasse o líquido pela cinza até ficar forte: **um ovo fresco ou batata deve flutuar** mostrando uma parte do tamanho de uma moeda, ou uma pena de galinha deve começar a se dissolver.
-
-> ⚠️ A lixívia é **cáustica**: queima pele e olhos. Use luvas, óculos, recipientes de plástico, madeira, aço inox ou barro (**nunca alumínio**). Mantenha crianças e animais longe. Se espirrar na pele ou nos olhos, lave com muita água corrente por 15–20 minutos.
-
-### 2. Saponificação
-
-1. Derreta e coe gordura (banha, sebo, óleo usado filtrado).
-2. Em fogo baixo, junte aos poucos a lixívia à gordura (proporção inicial aproximada: 2 partes de lixívia para 1 de gordura, em volume), mexendo sempre.
-3. Cozinhe mexendo por 1–3 horas até virar uma pasta grossa e homogênea, como mingau ("ponto de traço").
-4. **Teste:** um pouco frio não deve "picar" a língua nem estar oleoso. Se estiver oleoso, falta lixívia; se arder, falta gordura.
-5. O resultado é um **sabão mole** (de potássio). Guarde em potes. Para endurecer, adicione um punhado de sal no final.
-6. Deixe curar 2–4 semanas antes de usar na pele.
-
-> Fonte: técnica tradicional documentada em diversos manuais rurais; ver também Appropedia — Lye from wood ash. https://www.appropedia.org
+Álcalis causam queimaduras graves na pele e nos olhos. Guarde em recipientes identificados, longe de crianças e alimentos. Em caso de respingo, lave imediatamente pele ou olhos com muita água corrente por pelo menos **15 minutos** e procure orientação médica/toxicológica urgente. Não tente neutralizar com ácido. Se ingerido, não provoque vômito; procure emergência.
 
 ## Álcool em gel e antisséptico
 
-Veja o guia [Álcool](09-alcohol.md) para produzir e diluir álcool a 70% e a fórmula de antisséptico para mãos da OMS.
+Use produtos rotulados para pele. Desinfetantes de superfícies e combustíveis não os substituem. Veja [Álcool](09-alcohol.md) sobre limites do álcool, produção profissional e esterilização de instrumentos.
+
+> Verificação de fontes: **2026-11-28**. Escopo: segurança de sabão/álcalis, mãos e limpeza após enchentes. Não houve revisão independente clínica, química ou por revisor nativo. Outras orientações sanitárias ainda exigem revisão especializada.
+
+> Sources / Fontes / Fuentes:
+> - CDC, emergency personal hygiene: https://www.cdc.gov/water-emergency/safety/guidelines-for-personal-hygiene-during-an-emergency.html
+> - FDA, hand sanitizer: https://www.fda.gov/consumers/consumer-updates/safely-using-hand-sanitizer
+> - MedlinePlus, sodium hydroxide exposure: https://www.medlineplus.gov/ency/article/002487.htm
+> - EPA, flood cleanup: https://www.epa.gov/emergencies-iaq/flood-cleanup-protect-indoor-air-and-your-health

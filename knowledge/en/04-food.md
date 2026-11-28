@@ -14,7 +14,7 @@
 | Legumes (beans, lentils, chickpeas, dried peas) | 30–40 kg |
 | Oils and fats (vegetable oil, lard, olive oil) | 10–12 L |
 | Sugar, honey, rapadura (unrefined cane sugar) | 25–30 kg |
-| Salt (iodized) | 3–5 kg (more if you will preserve meat) |
+| Salt (iodized) | 3–5 kg |
 | Powdered milk | 7–15 kg |
 | Yeast, baking soda, vinegar | as needed |
 | Vitamins / multivitamin | 365 doses |
@@ -23,30 +23,20 @@ Golden rules: **store what you eat and eat what you store** (rotation: first in,
 
 > Source: estimates based on long-term storage guides such as Utah State University Extension — Food Storage. https://extension.usu.edu/preparedness/
 
-### Approximate shelf life (under ideal conditions, sealed packaging, oxygen-free)
+### Storage and shelf life
 
-- White rice, whole wheat grain, sugar, salt, honey: **many years** (honey and salt practically never spoil).
-- Dried beans: years, but they harden over time (soak longer, use baking soda).
-- Flours and brown rice: 6–12 months (the fat goes rancid). Whole grains last longer than flour: have a hand mill.
-- Oils: 1–2 years unopened.
-- Canned goods: 2–5 years. **Discard cans that are bulging, leaking, deeply rusted or that spurt when opened** (risk of botulism).
+Use the product's storage instructions and rotate supplies. A sealed package or vacuum does not make moist food shelf-stable. Do not assign one shelf life to all canned foods, grains or oils: packaging, processing, heat and moisture matter. Discard leaking, bulging or badly damaged cans; do not taste suspect food. US “best if used by” dates usually describe quality, not a safety guarantee. Follow local labeling requirements, and always respect infant formula's use-by date. See [FDA: safe food storage](https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely).
 
-## Order of consumption in a crisis
+## Cold storage and power outages
 
-1. Food from the fridge (after 2–4 hours without power it starts warming up; keep the door closed).
-2. Freezer (full and closed it holds for about 48 hours; half full, about 24 hours).
-3. Fresh fruit and vegetables.
-4. Dry stock and canned goods.
-
-> Source: USDA — Food Safety During Power Outage. https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage
+Keep the refrigerator at **4 °C or below** and the freezer at **−18 °C or below**, checked with appliance thermometers. Keep doors closed during an outage. A closed fridge lasts about **4 hours**; a full freezer about **48 hours**, half full about **24 hours**. These are estimates, not extensions of safe storage once food warms. Discard refrigerated perishables after 4 hours without power unless a thermometer confirms safe cold storage. For thawed food, use the [item-specific outage chart](https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage); ice crystals or a temperature of 4 °C or below generally allow refreezing, but exceptions include ice cream. Discard perishable meat, milk and cooked leftovers held above 4 °C for more than 2 hours; use the one-hour limit above 32 °C. Never taste-test food. Prefer dry stock and shelf-stable cans when cold storage fails.
 
 ## Cooking while saving fuel
 
 - **Soak grains and beans** (beans 8–12 h) — cuts cooking time in half.
 - **Pressure cooker:** saves up to 70% of fuel.
-- **Insulated box / "hay box cooker":** bring the food to a boil for a few minutes and place the covered pot inside a box insulated with blankets, styrofoam or hay. It finishes cooking on its own in 2–4 hours.
+- **Insulated boxes / solar ovens:** do not rely on a brief boil followed by hours of passive warmth. Use a method that reaches the [safe internal cooking temperature](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures), verified with a food thermometer, and follow the leftover storage limits below.
 - **Rocket stove:** made from cans or bricks in an "L" shape; burns thin branches with high efficiency and little smoke.
-- **Solar oven:** a box with a black interior, glass lid and aluminum-foil reflectors reaches 120–150 °C on a sunny day.
 
 ## Basic recipes without a bakery
 
@@ -57,56 +47,54 @@ Golden rules: **store what you eat and eat what you store** (rotation: first in,
 
 ### Sourdough starter (levain)
 
-1. Mix equal parts whole-wheat flour and lukewarm chlorine-free water (e.g. 50 g + 50 g) in a jar.
-2. Cover with a cloth. Every 24 h discard half and feed with another 50 g + 50 g.
-3. In 5–10 days it should double in size within 4–8 h of feeding and have a pleasant sour smell. It is ready.
-4. Keep feeding it; always save a portion — it lasts indefinitely.
+Use a [complete starter method and care instructions from CSU Extension](https://extension.colostate.edu/resource/sourdough-starter-best-practices/). Keep equipment clean, cover loosely and feed regularly. Do not taste raw starter; flour needs cooking. Discard moldy or contaminated starter completely. Feeding is not a guarantee of indefinite safety.
 
-### Sprouts (fresh vitamins without a garden)
+### Sprouts
 
-Mung beans, lentils, alfalfa, wheat: soak for 8–12 h, drain and rinse 2 times a day in a jar with a mesh lid. Ready in 2–5 days. A great source of vitamin C when there are no greens. Use seeds intended for eating and treated water.
+Home-grown sprouts can carry pathogens even with clean water. Do not eat them raw or lightly cooked: cook until steaming hot. Children under 5, pregnant people, older adults and people with weakened immunity need particular care. See [CDC: safer food choices](https://www.cdc.gov/food-safety/foods/safer-food-choices.html).
 
-## Preserving food without a refrigerator
+## Food preservation: prerequisites and limits
+
+These are safety boundaries, not complete preservation recipes. Obtain the full linked recipe before starting, including preparation, quantities, equipment, temperatures, processing and storage. Save it for offline use. If you lack safe water, refrigeration where required, reliable heat, a food thermometer or the specified equipment, use commercially shelf-stable food instead. Do not improvise preservation to rescue food that has warmed unsafely.
 
 ### Drying / dehydration
 
-- Fruit, vegetables, herbs and meat in thin slices, in the sun (covered with mesh against flies) or near the fire, until dry and brittle (vegetables) or pliable with no moisture (fruit).
-- Store in closed jars.
+- Do not dry meat or vegetables in the sun or beside a fire. Use controlled equipment and food-specific preparation; fruit drying also needs suitable weather, protection and subsequent storage controls. See [NCHFP: sun drying](https://nchfp.uga.edu/how/dry/drying-general/sun-drying/) and [fruit and vegetable drying instructions](https://nchfp.uga.edu/how/dry/drying-fruits-and-vegetables).
+- For jerky, keep raw meat refrigerated, including during thawing and marinating. **Heat meat to 71.1 °C (160 °F), poultry to 73.9 °C (165 °F), before drying**, measured inside several pieces. A dehydrator alone may not cook raw meat safely. See [USDA: making jerky](https://ask.fsis.usda.gov/article/How-do-I-dry-jerky).
+- Use the complete [NCHFP jerky recipe](https://nchfp.uga.edu/how/dry/recipes/jerky/), choosing its preheating method and verifying the internal temperature above. It specifies strips no thicker than 6 mm (¼ inch), drying equipment maintained at 60 °C (140 °F), and packaging after cooling. Its two-week room-temperature limit applies only to correctly processed, fully dried jerky; refrigerate or freeze for longer storage. This summary does not cover wild game or ground-meat jerky.
 
-### Salting (carne de sol, charque — Brazilian salted dried beef)
+### Salting (carne de sol, charque — Brazilian salted beef)
 
-- Lean meat in thin sheets, covered with coarse salt, stacked for 12–24 h, then exposed to sun and wind for several days.
-- Before eating, soak it, changing the water to remove the salt, and cook it well.
+A coating of coarse salt and days in the sun are not a validated preservation process. Do not assume homemade salted meat is safe at room temperature. Curing requires a tested recipe for the specific cut, exact curing ingredients and controlled temperatures; curing salts are not interchangeable with table salt. For an equipment-dependent example, see [Oregon State Extension: making cured bacon at home (PNW 784)](https://extension.oregonstate.edu/catalog/pnw-784-making-cured-bacon-home). That recipe is not a recipe for charque. Without the required controls, cook fresh meat promptly and follow the refrigerated-leftover limits below.
 
 ### Smoking
 
-- Cold smoke (below 30 °C) for days, or hot smoke (60–80 °C) for hours, always after salting. Use non-resinous woods (avoid pine and eucalyptus).
+Smoke is not proof that meat is cooked or shelf-stable. Do not improvise cold smoking. For hot smoking, use separate thermometers for the smoker and food; keep the smoker at **108–148 °C (within 225–300 °F)** and cook the food to its safe internal temperature: whole beef/pork/lamb/veal cuts 63 °C (145 °F) plus 3 minutes of rest, ground meat 71.1 °C (160 °F), poultry 73.9 °C (165 °F). Refrigerate leftovers as below. See [CDC: grilling and smoking safety](https://www.cdc.gov/foodsafety/pdfs/Grill-safety-infographic-508c.pdf); [FoodSafety.gov](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures). These cooking temperatures do not make smoked food suitable for unrefrigerated storage.
 
 ### Lactic fermentation (sauerkraut, pickles)
 
-- Sliced cabbage + **2% salt by weight** (20 g of salt per kg). Massage until liquid is released, press into a jar so it stays submerged, cover loosely.
-- Ferment 1–4 weeks at room temperature. The flavor becomes sour. Mold on the surface: remove it; if it smells rotten or has an odd color inside, discard it.
+- Use a complete tested recipe for the specific vegetable: [NCHFP sauerkraut](https://nchfp.uga.edu/how/ferment/recipes/sauerkraut/) or [USDA Guide 6: fermented foods and pickles](https://nchfp.uga.edu/papers/guide/GUIDE06_HomeCan_rev0715.pdf). Follow its salt, brine, container, weighting and temperature instructions exactly; do not reduce salt or substitute ingredients.
+- Sauerkraut's recommended fermentation range is **21–24 °C (70–75 °F)** for about **3–4 weeks**. Keep it submerged as directed. Finished fermentation requires refrigeration or the recipe's complete canning process; sour taste alone does not establish safety.
+- For this emergency guide, discard the entire batch if mold appears, or if it becomes slimy or smells rotten; do not taste it. Do not assume an unfamiliar surface growth is harmless scum. This deliberately conservative rule avoids asking beginners to identify growth. See [NC State: pickle and sauerkraut problems](https://content.ces.ncsu.edu/pickle-and-pickle-product-problems).
 
-### Preserving in fat and sugar
+### Meat under fat; jams and sweets
 
-- Cooked meat stored covered in lard (confit) lasts weeks in a cool place.
-- Sweets and jams with plenty of sugar and cooked fruit last months.
+- A layer of lard does not establish that cooked meat is safe without refrigeration. Treat homemade confit as cooked leftovers: refrigerate in shallow containers at **4 °C or below within 2 hours**, or within **1 hour when ambient temperature exceeds 32 °C**. Use within **3–4 days** or freeze. If cold storage is unavailable, prepare only what can be eaten promptly. See [USDA: handling leftovers](https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely/).
+- Sugar and hot filling alone do not establish a safe shelf life. Use a tested jam recipe, including its specified ingredients, jar preparation and altitude-adjusted water-bath process; for example, [NCHFP strawberry jam with pectin](https://nchfp.uga.edu/how/make-jam-jelly/jams/strawberry-jam-pectin/). Follow recipe storage instructions and refrigerate after opening. Discard moldy jam completely; do not skim it. See [NCHFP jam safety FAQ](https://nchfp.uga.edu/faqs/general-jams-and-jellies/category/faq-jams-and-jellies).
 
 ### Home canning in glass jars — beware of botulism
 
-- Fruit and acidic pickles (with vinegar) can be preserved in a boiling-water bath.
-- **Low-acid foods (meat, beans, corn, heart of palm, vegetables) require sterilization in a pressure canner** made for canning. A water bath does not kill *Clostridium botulinum* spores.
+- Use a tested recipe for the exact food, jar size and packing method, with altitude adjustments. Adding vinegar or sealing a hot jar does not by itself make food safe. Use a boiling-water process only when the tested recipe specifies it.
+- **Low-acid foods (meat, beans, corn, heart of palm, vegetables) require pressure canning** in a pressure canner made for canning. An ordinary pressure cooker or electric multicooker is not a substitute. A water bath does not kill *Clostridium botulinum* spores.
 - If the safety of a home-canned food is uncertain, **discard it without tasting it**. Do not rely on boiling to make suspect food safe to eat.
 
-> Sources: USDA Complete Guide to Home Canning (2015); National Center for Home Food Preservation. https://nchfp.uga.edu
+> Sources: [CDC: home-canned foods](https://www.cdc.gov/botulism/prevention/home-canned-foods.html); [USDA Complete Guide, Guide 1 (2015)](https://nchfp.uga.edu/papers/guide/GUIDE01_HomeCan_rev0715.pdf). Source check: 2026-11-28. US household guidance; translated units are rounded conservatively. Independent food-safety expert review and native-speaker review have not been performed. See the [source and scope record](../../docs/references/food-guide-refresh.md).
 
-## Cassava (manioc): a key food, with care
+## Cassava (manioc): cyanide risk
 
-- **Sweet cassava (aipim, macaxeira in Brazil):** peel and cook well.
-- **Bitter cassava:** contains compounds that release **cyanide**. Never eat it raw. Traditional processing: peel, grate, press (discarding the liquid, called manipueira), toast (into flour) or ferment and cook. Tucupi (the yellow cassava broth) must be boiled for hours.
-- If you don't know which one it is, treat it as bitter.
+Never eat cassava raw. For commercially sold sweet cassava, peel and follow the supplier's complete cooking instructions. **Do not eat unidentified or bitter cassava using an improvised home process.** Ordinary cooking is not a reliable detoxification method for high-cyanide roots. Use properly processed commercial cassava products instead. This guide gives no safe process for cassava leaves, manipueira or tucupi; boiling for an arbitrary number of hours does not establish safety.
 
-> Source: Embrapa Mandioca e Fruticultura (Brazilian Agricultural Research Corporation, cassava and fruit unit); FAO — Roots, tubers, plantains and bananas in human nutrition.
+> Sources: [FSANZ: cassava and bamboo shoots](https://www.foodstandards.gov.au/consumer/prevention-of-foodborne-illness/cassava); [Codex CXC 73-2013: reducing cyanide in cassava](https://www.fao.org/input/download/standards/13605/CXP_073e.pdf). Checked 2026-11-28. Australian/New Zealand consumer guidance and international processing guidance; no validated household process for unknown local varieties is inferred.
 
 ## Water for cooking
 

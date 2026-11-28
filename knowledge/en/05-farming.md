@@ -6,7 +6,7 @@ Stockpiles run out. For long periods you need to produce food. Start small, with
 
 - **Sun:** most vegetables need 4–6 hours of direct sun per day.
 - **Water:** close to the source, so you can water without waste (water early or late in the afternoon; use mulch to retain moisture).
-- **Soil:** loose and rich in organic matter. Compost and aged manure solve almost everything.
+- **Soil:** loose and rich in organic matter. Use suitable mature compost; aging manure alone does not establish food safety.
 - **Diversity:** plant several crops at staggered dates (every 2–3 weeks) for a continuous harvest and lower pest risk.
 
 ## Recommended crops (tropical/subtropical climate)
@@ -24,6 +24,9 @@ Stockpiles run out. For long periods you need to produce food. Start small, with
 | Banana | ~12 months | Perennial, produces all year |
 | Ora-pro-nóbis (*Pereskia aculeata*), taioba (*Xanthosoma* spp.), moringa (*Moringa oleifera*) | continuous | Leaves rich in protein and minerals (taioba always cooked) |
 
+See [Food](04-food.md) for cassava safety; use a known edible cultivar and validated preparation, never raw or unidentified roots.
+
+
 In cold or temperate climates prefer: potato, cabbage, carrot, beet, pea, wheat, oats, onion.
 
 > Source: Embrapa Hortaliças (Brazilian Agricultural Research Corporation, vegetable crops unit) — planting calendars and "Hortas: o produtor pergunta, a Embrapa responde" (Vegetable gardens: the grower asks, Embrapa answers). https://www.embrapa.br/hortalicas
@@ -38,15 +41,15 @@ In cold or temperate climates prefer: potato, cabbage, carrot, beet, pea, wheat,
 ## Fertilizing with what you have
 
 - **Composting:** layers of green material (vegetable food scraps, grass) and brown material (dry leaves, straw, cardboard) in a ratio of about 1:2–3; keep it as damp as a wrung-out sponge and turn it every 1–2 weeks. Ready in 2–4 months.
-- **Manure** from chickens, rabbits, horses and cows: let it age before use.
+- **Manure:** age alone does not demonstrate pathogen control. Keep untreated animal waste away from edible crops and water. Use a validated composting process and local produce-safety guidance rather than a guessed waiting period.
 - **Wood ash:** a source of potassium and corrects acidity — use sparingly.
-- **Diluted urine** (1 part to 8–10 parts water) is a nitrogen-rich fertilizer; apply it to the soil, not to the leaves of greens that will be eaten raw.
+- Do not improvise urine or sewage fertilizer recipes for food crops. Prevent contact between human waste, irrigation water and harvested food.
 - **Legumes** (beans, pigeon pea *Cajanus cajan*, sunn hemp *Crotalaria*) enrich the soil.
 
 ## Pest control without poison
 
 - Remove caterpillars and snails by hand.
-- Diluted tobacco, garlic or chili pepper spray repels many insects.
+- Prefer hand removal, barriers and crop rotation. Do not prepare tobacco/nicotine pesticide extracts. Use only locally registered products appropriate for the crop, following the label and harvest interval.
 - Companion plants: basil, marigold (*Tagetes*) and cilantro attract natural enemies.
 - Crop rotation: don't plant the same family in the same spot repeatedly.
 
@@ -64,3 +67,5 @@ Meat from livestock must be cooked well. Slaughter away from the water source an
 - Improvised drip irrigation: a PET bottle with a small hole buried next to the plant.
 - Mulch (straw, leaves) cuts evaporation in half.
 - Reuse dishwater (without much soap and without grease) on plants that won't be eaten raw.
+
+> Safety corrections checked 2026-11-28: [Health Canada: homemade pesticides](https://www.canada.ca/en/health-canada/services/about-pesticides/homemade-pesticides.html), [FDA: produce safety](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/guidance-industry-guide-minimize-microbial-food-safety-hazards-fresh-fruits-and-vegetables).

@@ -4,7 +4,7 @@ Use estas listas para prepararse **antes** y para hacer inventario **durante** u
 
 ## Mochila de 72 horas (por persona)
 
-- [ ] Agua: 9 litros (3 L/día) o botella + filtro + pastillas de cloro
+- [ ] Agua: planifique al menos 4 L por persona al día para beber y necesidades básicas, durante 3 días; más con calor o enfermedad. Planifique transporte y reposición seguros; filtro/pastillas no sustituyen una fuente fiable.
 - [ ] Comida lista para 3 días (barras, frutos secos, enlatados con abre fácil, frutas deshidratadas)
 - [ ] Botiquín de primeros auxilios + medicamentos de uso continuo (7 días)
 - [ ] Linterna frontal + pilas extra
@@ -26,7 +26,7 @@ Use estas listas para prepararse **antes** y para hacer inventario **durante** u
 ### Agua
 - [ ] Depósito de 50–100 L por persona + sistema de captación de lluvia
 - [ ] Filtro de cerámica/membrana con velas/elementos de repuesto
-- [ ] Lejía / cloro doméstico (hipoclorito de sodio) sin perfume (renovar cada 6 meses) o hipoclorito de calcio granulado (dura más)
+- [ ] Lejía sin perfume apta para tratar agua, dentro de su vida útil, o pastillas para agua potable; siga las condiciones de [Agua](01-water.md). No sustituya por productos de piscina.
 
 ### Comida
 - [ ] 150–180 kg de granos (arroz, trigo, maíz, avena, harinas)
@@ -55,7 +55,7 @@ Use estas listas para prepararse **antes** y para hacer inventario **durante** u
 
 ### Higiene
 - [ ] Jabón en barra y en polvo, detergente
-- [ ] Papel higiénico, bolsas de basura resistentes, cal viva/hidratada
+- [ ] Papel higiénico, bolsas resistentes, guantes; siga las medidas locales de saneamiento de emergencia
 - [ ] Baldes con tapa (letrina de emergencia)
 - [ ] Repelente, protector solar, mosquiteros
 
@@ -74,3 +74,5 @@ Use estas listas para prepararse **antes** y para hacer inventario **durante** u
 
 - **Cada 6 meses:** cambiar el agua almacenada, revisar los vencimientos de medicamentos y alimentos, probar linternas y radios, recargar baterías.
 - **Cada año:** revisar la lista según los cambios en la familia; practicar: encender fuego, purificar agua, RCP, armar un refugio, usar la radio.
+
+> 2026-11-28: [CDC: emergency water storage](https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html).

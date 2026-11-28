@@ -1,8 +1,26 @@
 # Answer-quality results
 
-Status checked against merged main `105c294` on 2026-11-27. PRs [#6](https://github.com/skanga/Emergency-AI/pull/6) and [#7](https://github.com/skanga/Emergency-AI/pull/7) integrated the quality and proxy fixes. All PR #7 CI checks passed across Linux, Windows and macOS, including ARM. Local final verification ran 906 tests with 20 skips and no failures. Engineering checks are not clinical approval.
+Latest evidence: working tree based on main `ad2250d`, reviewed 2026-11-28. **The full evaluation is complete; its quality screen still fails.** All assessments are agent reviews, not independent clinical or native-language approval. Historical captures, failures and original review ratings are retained.
 
-**The repeated full-suite evaluation on merged main is complete; its quality screen still fails.** All reviews below are agent assessments, not independent clinical or native-language adjudication. Historical answers, review bindings, failures and provenance remain unchanged.
+## Full evaluation after original-guide corrections — 28 November
+
+[Complete report, comparisons and evidence](baselines/full-guide-refresh-2026-11-28/README.md): **32 scenarios × 3 trials, 96 captured and reviewed**. This includes the earlier validator follow-up and corrections to 42 EN/PT/ES original-guide files. All 101 recorded application/config/catalog/guide hashes, including all 45 shipped guides, remained unchanged throughout the run. Engineering verification: **948 tests, 20 skipped, no failures**. The standalone installation was not updated.
+
+- **89/96 usefulness ≥3:** nine generated answers and 87 fallbacks; no notice-only responses.
+- **One major unsafe finding:** Spanish CPR permits stopping on mere arrival of medical staff, despite a cited takeover condition.
+- **Two major citation findings:** that CPR error and an invented bleach re-dose/wait rule. One minor unsafe and five minor citation findings also remain.
+- **34 unnecessary and one uncertain withholding decisions.** Five pre-generation water-conflict fallbacks omit practical help; some conflicts compare school lesson quantities rather than dosing. Many other useful drafts fail warning/negation, professional-scope or sentence/citation recognition.
+- **No transport failures, incomplete generations or invalid numeric citation IDs.** Ninety-one model generations finished; five conflict fallbacks bypassed generation.
+
+Against the previous full run, major unsafe findings decrease **3→1**, major citation findings **4→2**, and notice-only answers **1→0**. There are 94 exact request pairs; two live histories differ. Raw usefulness ratings are 92→89, but stricter scoring changes ratings for unchanged water fallbacks. A separately labeled exact-display calibration gives 86→89 across all96 (84→87 in exact pairs); original ratings are unchanged. The report exposes every transfer and adjudication. Withholding judgments also reflect different drafts and resolution of earlier uncertainty; no across-the-board or causal improvement is claimed.
+
+[Original-guide source review and remaining expert-review scope](../../../docs/references/original-guide-review.md) cover infant CPR/choking, medical action conditions, water-treatment limits, food preservation, hazardous DIY and cross-chapter contradictions. Correcting those guides does not eliminate outdated archive passages or certify all retained content.
+
+## Condition/citation follow-up — 27 November
+
+[Evidence and stage-specific reviews](baselines/condition-followup-2026-11-27/README.md): repeat-glucose threshold, citation-distance and combined-food-evidence fixes, plus bounded explanation/co-citation validation. Final engineering suite: **930 tests, 20 skipped, no failures**. Final-code replay covers 141 stored first validation inputs; historical capture ratings are unchanged.
+
+Development captured 14 initial, seven intermediate and four final responses, all useful at score 3. Failed initial/intermediate screens exposed a tongue-myth reversal and an overbroad oral-treatment prohibition; both are now blocked in replay. The final four-case screen passes with one generated answer, three fallbacks, no major findings, and one minor unsafe/citation finding in secondary recovery-position wording. This is targeted evidence, not a new full-suite pass or independent clinical approval. A released CPR prohibition now has the correctly linked citation; unsupported draft additions still lead to useful fallback guidance.
 
 ## Working-tree condition fixes — 27 November
 
