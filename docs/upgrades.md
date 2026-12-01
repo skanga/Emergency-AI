@@ -42,7 +42,7 @@ When updates are available, startup shows numbered groups instead of every uncha
 
 ```text
 Updates available:
-  1. Emergency AI application — 1 download size unknown
+  1. Emergency AI application — download size isn’t available yet
   2. AI engine — 292.6 MB
      CPU version, NVIDIA version, Vulkan version
 13 items are up to date.
@@ -55,7 +55,7 @@ D      Show full update details
 Choice [Enter]:
 ```
 
-Use **A**, then **Y** at confirmation, to apply all automatically available updates. Enter starts immediately. Numbers such as `1,2` or `1 2` select groups; exact component names such as `app,llama` still work. A llama group includes every installed backend with an available update; a Kiwix-data group includes every eligible archive. Current or manual peers are left unchanged. **D** shows the full report and returns to the same menu without another online check. Invalid input prompts again. Enter, **Q**, or end-of-input skips updates.
+Use **A**, then **Enter** at confirmation, to apply all automatically available updates. At the initial selection menu, Enter starts immediately. Numbers such as `1,2` or `1 2` select groups; exact component names such as `app,llama` still work. A llama group includes every installed backend with an available update; a Kiwix-data group includes every eligible archive. Current or manual peers are left unchanged. **D** shows the full report and returns to the same menu without another online check. Invalid input prompts again. At the initial selection menu, Enter, **Q**, or end-of-input skips updates.
 
 Standalone `./run.sh --upgrade` uses the same selection menu, with different exit labels:
 
@@ -69,7 +69,9 @@ Choice [Enter]:
 
 When nothing is available, the command prints a compact status summary and exits. Use `--check-updates` for full reasons. Unknown, unavailable, blocked and manual records are not treated as current.
 
-The default preview uses friendly names, lists selected engine versions or libraries, and shows download totals and backup information before confirmation. **D** also works at the confirmation prompt, including with `--all` or explicit `--component` flags; it shows the already fetched details without another online check. Totals use decimal MB/GB and include CUDA companion packages; unknown sizes are stated separately. They are not estimates of all required disk space. Stop the app and its local engines before applying changes. The updater does not terminate processes.
+The confirmation prompt is `Update now? [Y/n/d for details]`: Enter or **Y** approves, **N** cancels, and **D** shows details before asking again. Invalid replies ask again; end-of-input or Ctrl+C cancels. Enter at the initial selection menu still starts the app or exits without updates. Automated use still requires explicit `--yes`.
+
+The default preview uses friendly names, lists selected engine versions or libraries, and shows download totals and backup information before confirmation. **D** also works at the confirmation prompt, including with `--all` or explicit `--component` flags; it shows the already fetched details without another online check. Totals use decimal MB/GB and include CUDA companion packages; missing sizes are explained once below the selection (for example, “Download size isn’t available yet”). Mixed selections show a minimum total and identify the missing application size when applicable. The preview explains that current versions are saved so the update can be undone; disk-space warnings are reserved for an actual failed space check. Download totals are not estimates of total disk space required. Stop the app and its local engines before applying changes. The updater does not terminate processes.
 
 `--upgrade --all` selects only available updates and still asks for confirmation. Automated use requires explicit selection and approval: `--upgrade --all --yes` or repeated `--component` flags with `--yes`. `--all` cannot be combined with `--component` or legacy `--baseline`. Manual updates, adoption and legacy migration remain separate procedures. Updates are never applied simply because the startup check found them.
 

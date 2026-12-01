@@ -90,11 +90,14 @@ def _perform(root, report, components, yes=False, baseline=None):
             raise ValueError('Noninteractive upgrades require explicit --component or --all, and --yes')
         try:
             while True:
-                answer = input('Update now? [y/N/D for details] ').strip().lower()
+                answer = input('Update now? [Y/n/d for details] ').strip().lower()
                 if answer in ('d', 'details'):
                     show(report)
                     continue
-                approved = answer in ('y', 'yes')
+                if answer not in ('', 'y', 'yes', 'n', 'no'):
+                    print('Press Enter or type y to update, n to cancel, or d for details.')
+                    continue
+                approved = answer in ('', 'y', 'yes')
                 break
         except EOFError:
             approved = False

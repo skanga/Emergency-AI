@@ -58,11 +58,9 @@ def _size(rows):
     known, unknown = download_size(rows)
     unit, scale = ('GB', 1_000_000_000) if known >= 1_000_000_000 else ('MB', 1_000_000)
     result = ('%.1f %s' % (known / scale, unit)) if known else ''
-    if unknown:
-        if known:
-            result = 'at least ' + result
-        result += (' + ' if result else '') + '%s download size%s unknown' % (unknown, 's' if unknown != 1 else '')
-    return result or '0 MB'
+    if unknown and known:
+        result = 'at least ' + result
+    return result if unknown else result or '0 MB'
 
 
 def _identity(installed):
@@ -130,7 +128,7 @@ def choose_components(report, startup=False):
     while True:
         print('Updates available:')
         for number, (name, rows) in enumerate(choices, 1):
-            print('  %s. %s — %s' % (number, NAMES[name], _size(rows)))
+            print('  %s. %s — %s' % (number, NAMES[name], _size(rows) or 'download size isn’t available yet'))
             if name == 'llama':
                 print('     ' + ', '.join(friendly_label(row).split(' — ', 1)[-1] for row in rows))
         show_summary(report)
@@ -158,13 +156,26 @@ def choose_components(report, startup=False):
 def show_preview(rows, skipped):
     print('Updates ready:')
     for row in rows:
-        print('  • %s — %s' % (friendly_label(row), _size([row])))
+        size = _size([row])
+        print('  • ' + friendly_label(row) + (' — ' + size if size else ''))
     if any(row['component'] == 'llama' for row in rows):
         print('These are alternative versions of the software that runs the AI.')
         print('Graphics-card versions can make responses faster.')
     show_unchanged(skipped)
-    print('Download: ' + _size(rows))
-    print('Your current versions will be backed up. Extra space is needed for the backup.')
+    known, unknown = download_size(rows)
+    if unknown and not known:
+        print('Download size isn’t available yet.')
+    else:
+        summary = 'Download: ' + _size(rows)
+        if unknown:
+            unknown_rows = [row for row in rows if download_size([row])[1]]
+            explanation = ('The application’s download size isn’t available yet.'
+                           if all(row['component'] == 'app' for row in unknown_rows)
+                           else 'Some download sizes aren’t available yet.')
+            summary += '. ' + explanation
+        print(summary)
+    versions = 'version' if len(rows) == 1 else 'versions'
+    print('Your current %s will be saved so you can undo the update.' % versions)
 
 
 def show_unchanged(rows):
