@@ -133,14 +133,50 @@ class AssetTests(unittest.TestCase):
                 archive.addfile(info,io.BytesIO(b'new'))
         self.payload=payload.getvalue()
         record={'component':'llama','status':'available','installed':{'path':relative,'tag':'b1'},'candidate':{'path':relative,'tag':'b2','asset':'new.tar.gz','platform':platform_key(),'url':'https://example.com/new.tar.gz','size':len(self.payload),'sha256':hashlib.sha256(self.payload).hexdigest()}}
-        with patch('app.downloads.download',side_effect=self.download), patch('app.upgrade_assets.subprocess.run'):
+        with patch('app.downloads.download',side_effect=self.download), \
+                patch('app.upgrade_assets.subprocess.run'), \
+                patch.object(upgrade_assets, 'verify_model') as model_check:
             transaction=upgrade_assets.upgrade(self.root,record)
+        self.assertEqual(model_check.call_count, 1)
+        self.assertEqual(model_check.call_args.kwargs['phase'], 'installed')
         self.assertEqual((folder/exe('llama-server')).read_bytes(),b'new')
         self.assertEqual((folder/'LICENSE').read_bytes(),b'new')
         self.assertEqual(json.loads((folder/'release.json').read_text())['tag'],'b2')
         from upgrade_recovery import rollback
         rollback(self.root,transaction)
         self.assertEqual((folder/exe('llama-server')).read_bytes(),b'old engine')
+
+    def test_failed_installed_engine_model_check_rolls_back(self):
+        import io
+        import tarfile
+        from app.config import platform_key
+        relative = 'runtime/llama.cpp/' + platform_key()
+        folder = self.root/relative
+        folder.mkdir(parents=True)
+        (folder/exe('llama-server')).write_bytes(b'old engine')
+        payload = io.BytesIO()
+        with tarfile.open(fileobj=payload, mode='w:gz') as archive:
+            for name in (exe('llama-server'), exe('llama-cli')):
+                info = tarfile.TarInfo('package/' + name)
+                info.size = 3
+                archive.addfile(info, io.BytesIO(b'new'))
+        self.payload = payload.getvalue()
+        record = {'component': 'llama', 'status': 'available',
+                  'installed': {'path': relative, 'tag': 'b1'},
+                  'candidate': {'tag': 'b2', 'asset': 'new.tar.gz', 'platform': platform_key(),
+                                'url': 'https://example.com/new.tar.gz', 'size': len(self.payload),
+                                'sha256': hashlib.sha256(self.payload).hexdigest()}}
+        with patch('app.downloads.download', side_effect=self.download), \
+                patch('app.upgrade_assets.subprocess.run'), \
+                patch.object(upgrade_assets, 'verify_model', side_effect=RuntimeError('load failed')) as model_check:
+            with self.assertRaisesRegex(RuntimeError, 'load failed'):
+                upgrade_assets.upgrade(self.root, record)
+        self.assertEqual(model_check.call_count, 1)
+        self.assertEqual(model_check.call_args.kwargs['phase'], 'installed')
+        self.assertEqual((folder/exe('llama-server')).read_bytes(), b'old engine')
+        journals = list((self.root/'runtime/upgrades').glob('*/journal.json'))
+        self.assertEqual(len(journals), 1)
+        self.assertEqual(json.loads(journals[0].read_text())['state'], 'rolled_back')
 
     def test_guide_only_runtime_has_no_active_model(self):
         (self.root/'models/old.gguf').unlink()

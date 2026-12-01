@@ -50,18 +50,20 @@ Updates available:
 
 Enter  Start now
 A      Update all available, then start
+R      Update recommended versions (skip unused AI engines), then start
 1,2    Update selected items, then start
 D      Show full update details
 Choice [Enter]:
 ```
 
-Use **A**, then **Enter** at confirmation, to apply all automatically available updates. At the initial selection menu, Enter starts immediately. Numbers such as `1,2` or `1 2` select groups; exact component names such as `app,llama` still work. A llama group includes every installed backend with an available update; a Kiwix-data group includes every eligible archive. Current or manual peers are left unchanged. **D** shows the full report and returns to the same menu without another online check. Invalid input prompts again. At the initial selection menu, Enter, **Q**, or end-of-input skips updates.
+Use **A**, then **Enter** at confirmation, to apply all automatically available updates. **R** includes available updates but selects only the AI engine this computer can use and the CPU fallback; it skips other AI engine versions. The confirmation preview lists the exact versions and download size before anything changes. At the initial selection menu, Enter starts immediately. Numbers such as `1,2` or `1 2` select groups; exact component names such as `app,llama` still work. A llama group includes every installed backend with an available update; a Kiwix-data group includes every eligible archive. Current or manual peers are left unchanged. **D** shows the full report and returns to the same menu without another online check. Invalid input prompts again. At the initial selection menu, Enter, **Q**, or end-of-input skips updates.
 
 Standalone `./run.sh --upgrade` uses the same selection menu, with different exit labels:
 
 ```text
 Enter  Exit without updates
 A      Update all available, then exit
+R      Update recommended versions (skip unused AI engines), then exit
 1,2    Update selected items, then exit
 D      Show full update details
 Choice [Enter]:
@@ -82,7 +84,7 @@ If a later update fails, the output identifies completed, failed and not-attempt
 
 The engine labels describe software: **CPU version**, **NVIDIA version**, **Vulkan version**, or **Apple version**. These are alternatives for running the same AI model; graphics-card versions can make responses faster. The updater does not download processors or replace hardware drivers.
 
-During an update, short messages show the real stage: downloading, checking the download, unpacking, testing, and installing. No progress percentage or completion time is invented. NVIDIA companion packages are labeled as required NVIDIA support files. Tests distinguish the downloaded version from the installed version, keeping both verification stages. AI engine tests use one predefined turn, closed terminal input and a two-minute timeout. The limit is explained once per run; tests report measured elapsed seconds every 15 seconds and when they finish or stop. They never require a chat reply. A stalled or failed test stops the update; it does not count as success.
+During an update, short messages show the real stage: downloading, checking the download, unpacking, testing, and installing. No progress percentage or completion time is invented. NVIDIA companion packages are labeled as required NVIDIA support files. The downloaded AI engine is checked for integrity and whether its program starts. After installation, the engine is checked once with the installed model. If that check fails, the transaction restores the previous version. The model test uses one predefined turn, closed terminal input and a two-minute timeout. The limit is explained once per run; tests report measured elapsed seconds every 15 seconds and when they finish or stop. They never require a chat reply. A stalled or failed test stops the update; it does not count as success.
 
 Each pre-start online check and `--upgrade` run writes a unique diagnostic file in `runtime/upgrade-logs/`, including cancelled selections and failures. The final line gives its path. Versions, archive names, checksums from the report, provenance, command arguments, download/probe output, errors and exact retained recovery commands are saved there. `--upgrade --verbose` also displays technical diagnostics; captured probe output appears when the probe exits. `--check-updates` remains the detailed read-only report and `--check-updates --json` keeps its machine-readable format. Logs are retained until you remove them; they may contain local paths and component metadata, so review them before sharing. They do not contain chat history or private document contents.
 

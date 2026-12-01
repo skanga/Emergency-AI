@@ -218,6 +218,20 @@ class UpgradeSelectionTests(unittest.TestCase):
                 self.assertEqual(prompt.call_count, 2)
                 check.assert_called_once_with(Path(root), timeout=5)
 
+    def test_startup_recommended_selection_skips_unused_engine(self):
+        api = self.api()
+        from app import upgrade_assets
+        with tempfile.TemporaryDirectory() as root, patch('sys.stdin.isatty', return_value=True), \
+                patch('builtins.input', side_effect=['R', 'y']), \
+                patch.object(upgrade_assets, '_model_runtime', return_value=(None, 'cuda')), \
+                patch.object(api, 'check', return_value=self.mixed_report()), \
+                patch.object(api, 'apply_record', return_value='id') as apply, \
+                patch.object(api, 'ensure_stopped'), contextlib.redirect_stdout(io.StringIO()):
+            self.assertTrue(api.startup(Path(root), {}))
+        self.assertEqual([(call.args[1]['component'], call.args[1]['installed'].get('backend'))
+                          for call in apply.call_args_list],
+                         [('llama', 'cpu'), ('llama', 'cuda'), ('app', None)])
+
     def test_decline_and_eof_never_apply(self):
         api = self.api()
         for inputs in ([''], [EOFError()], ['A', 'n'], ['A', EOFError()]):

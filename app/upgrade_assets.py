@@ -217,8 +217,8 @@ def _runtime_changes(root, installed, candidate, stage, component):
         raise ValueError('Document tool activation requires a reviewed extractor/index migration')
     if component=='llama':
         model=_active_model(root)
-        if model is not None:
-            verify_model(root,model,runtime=content,backend=candidate.get('backend'))
+        # The installed-path model test is the transaction's final gate. A
+        # failure there restores the previous runtime automatically.
         (content/'release.json').write_text(json.dumps({'tag':candidate['tag'],'asset':candidate['asset'],'model_check':'passed' if model is not None else 'not_run: no local model'}),encoding='utf-8')
     changes = _runtime_files(root, relative, preserve_file_links=component in ('llama','python'))
     for path in content.rglob('*'):

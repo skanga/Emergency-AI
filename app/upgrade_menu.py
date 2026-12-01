@@ -25,6 +25,8 @@ def parse_choice(value, names):
         return 'details', []
     if value in ('a', 'all'):
         return 'select', list(names)
+    if value in ('r', 'recommended'):
+        return 'recommended', []
     if any(not part.strip() for part in value.split(',')):
         raise ValueError('Invalid selection')
     selected = set()
@@ -118,7 +120,26 @@ def show_summary(report):
         print('Use D for details, or --check-updates.' if sys.stdin.isatty() else 'Use --check-updates for details.')
 
 
-def choose_components(report, startup=False):
+def recommended_components(choices, root):
+    """Keep available components while skipping AI engines this host cannot use."""
+    selected = []
+    for name, rows in choices:
+        if name != 'llama':
+            selected.append(name)
+            continue
+        if root is None:
+            raise ValueError('The installation path is needed to select AI engines')
+        from .upgrade_assets import _model_runtime
+        print('Checking which AI engine this computer can use…')
+        _, active_backend = _model_runtime(Path(root))
+        for row in rows:
+            backend = (row.get('installed') or {}).get('backend')
+            if backend in ('cpu', active_backend):
+                selected.append('llama:' + backend)
+    return list(dict.fromkeys(selected))
+
+
+def choose_components(report, startup=False, root=None):
     choices = groups(report)
     if not choices:
         print('No available updates found.')
@@ -134,6 +155,7 @@ def choose_components(report, startup=False):
         show_summary(report)
         print('\nEnter  ' + ('Start now' if startup else 'Exit without updates'))
         print('A      Update all available, then ' + ('start' if startup else 'exit'))
+        print('R      Update recommended versions (skip unused AI engines), then ' + ('start' if startup else 'exit'))
         print('1,2    Update selected items, then ' + ('start' if startup else 'exit'))
         print('D      Show full update details')
         try:
@@ -149,6 +171,12 @@ def choose_components(report, startup=False):
             continue
         if action == 'details':
             show(report)
+        elif action == 'recommended':
+            selected = recommended_components(choices, root)
+            if not selected:
+                print('No recommended updates for this computer. Choose A to include every AI engine version.')
+                continue
+            return selected
         else:
             return selected
 
