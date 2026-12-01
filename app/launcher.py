@@ -353,6 +353,8 @@ class Launcher:
         _ensure_exec(binary)
         logpath = os.path.join(LOG_DIR, "kiwix.log")
         address_error = "ERROR: IP address is not available on this system: 127.0.0.1"
+        noun = "library" if len(zims) == 1 else "libraries"
+        self.say(f"  • Opening {len(zims)} offline {noun}…")
         for address in ("127.0.0.1", "ipv4"):
             if generation != self._stop_generation:
                 return False
@@ -365,7 +367,6 @@ class Launcher:
                 return False
             self.procs.append(process)
             try:
-                self.say(f"  • Starting Kiwix with {len(zims)} library/libraries.")
                 if generation != self._stop_generation:
                     ready, reason = False, "startup cancelled"
                 else:
@@ -377,7 +378,7 @@ class Launcher:
             if process not in self.procs:
                 return False  # A concurrent stop cancels both the wait and any retry.
             if ready and generation == self._stop_generation:
-                self.say("  • Kiwix ready.")
+                self.say("  • Offline libraries ready.")
                 return True
             exited = process.poll() is not None
             try:
@@ -398,8 +399,12 @@ class Launcher:
                 pass
             if (address == "127.0.0.1" and _is_wsl() and exited
                     and address_error in (line.strip() for line in output.splitlines())):
-                self.say("  • Kiwix rejected the WSL loopback address; retrying on all IPv4 interfaces. "
-                         "Kiwix may be reachable from your network.")
+                try:
+                    with open(logpath, "a", encoding="utf-8") as log:
+                        log.write("Kiwix rejected the WSL loopback address; retrying on all IPv4 interfaces.\n")
+                except OSError:
+                    pass
+                self.say("  • Offline libraries may also be accessible from your local network.")
                 continue
             self.say(f"  • Kiwix failed: {reason} (see logs/kiwix.log)")
             return False

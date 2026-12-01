@@ -48,11 +48,11 @@ On WSL, the launcher automatically prefers the Windows-provided NVIDIA driver li
 
 Restart Emergency AI after downloading libraries. Check that the files are present in `zim/` and that setup installed the Kiwix server for this computer. Run the status command above for details. If you manage Kiwix separately, it must load the downloaded files too.
 
-Wait for `Kiwix ready` in the terminal. The launcher checks the catalog before reporting success and stops a server that fails to become ready within 30 seconds. Check `logs/kiwix.log` if startup fails. A port occupied by a different service is reported as a conflict.
+Wait for `Offline libraries ready` in the terminal. The launcher checks the catalog before reporting success and stops a server that fails to become ready within 30 seconds. Check `logs/kiwix.log` if startup fails. A port occupied by a different service is reported as a conflict.
 
 Some WSL systems have multiple IPv4 addresses on the loopback interface. Kiwix can then reject `127.0.0.1` as unavailable even though it exists. For that exact startup error, the launcher retries once with `--address ipv4` and prints a notice. This fallback listens on all IPv4 interfaces, so the Kiwix libraries may be reachable directly from your network. Other startup failures do not trigger this fallback. A separate Kiwix terminal is no longer needed for this case.
 
-If libraries appear but are excluded from questions, check the **Libraries** dropdown and the **use Kiwix libraries** checkbox. Sidebar search searches the included guides, not the Kiwix libraries.
+If libraries appear but are excluded from questions, check the **Libraries** dropdown and the **Search locally downloaded (Kiwix) libraries** checkbox. Sidebar search searches the included guides, not the Kiwix libraries.
 
 ## My phone cannot connect
 
@@ -84,13 +84,13 @@ Report the operating system, the command or launcher you used, the exact error, 
 
 ## Libraries are enabled but no library passage was used
 
-Open **Source search and coverage** beneath the answer. A successful search can still lead to a fetch failure, irrelevant passages or passages that cannot fit. **Not used in this answer** lists omitted references and reasons. A library being reachable does not mean its search or PDF index is working.
+Open **Search details** beneath the answer. A successful search can still lead to a fetch failure, irrelevant passages or passages that cannot fit. **Not used in this answer** lists omitted references and reasons. A library being reachable does not mean its search or PDF index is working.
 
 - **Archive unavailable / catalog unavailable:** verify the local Kiwix server and selected archive. Saved logical names survive archive version updates; a removed library is reported explicitly.
 - **No matches:** native search succeeded without results. **No relevant passage** means matches were found but rejected as evidence.
 - **Article fetch failures:** search worked, but article content could not be read within the body/time limits.
-- **PDF index needed:** prepare the selected document collection explicitly. Merely installing a ZIM does not index its PDFs.
-- **Partially indexed / browse only:** inspect the preparation report for excluded pages or failed documents. Scans and suspect layouts are not supplied as reliable text; no automatic OCR runs during an answer.
+- **PDF index needed:** the library menu shows **How to enable search** with setup commands. Merely installing a ZIM does not index its PDFs.
+- **Partially indexed / browse only:** use **Open library** to read pages missing from search, then inspect the preparation report for excluded pages or failed documents. Scans and suspect layouts are not supplied as reliable text; no automatic OCR runs during an answer.
 - **Unresolved disagreement:** the application withholds the contested recommendation. A reviewed, version-specific policy can resolve a known conflict without changing the original guide.
 
 ```sh
@@ -99,3 +99,11 @@ python3 emergency.py index-libraries --libraries zimgit-medicine_en --prepare-to
 ```
 
 The second command may download the pinned extraction tool; ordinary questions never do. If an index refresh fails or is cancelled, the previous valid index for that archive version remains active. A new archive UUID requires preparation of the new version. To explicitly remove indexes for unselected or superseded archives, add `--cleanup` to `index-libraries`; this does not remove source documents or ZIMs.
+
+### Browser messages during startup
+
+Startup keeps the AI backend, GPU name, memory figures and platform visible. The final summary distinguishes a ready AI from one that is still loading, unavailable or turned off. Built-in guides remain available when the AI or offline libraries cannot start.
+
+The launcher prints a `Startup details:` path under `logs/startup-*.log`. Browser diagnostics go there instead of cluttering the terminal. On WSL it first tries a Windows browser through `wslview` or `rundll32.exe`, then falls back to the normal Linux browser opener. Windows and macOS use their native default browser through Python's browser support. If automatic opening fails, copy the displayed address into a browser. You can also start with `--no-browser`.
+
+Keep the launcher window open while using the app. The QR code is for another device on the same network; network or firewall settings can still prevent that device from connecting. Detailed engine and library messages remain in `logs/llm.log` and `logs/kiwix.log`. If the log directory cannot be written, the app can still start.

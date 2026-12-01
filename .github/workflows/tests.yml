@@ -42,6 +42,10 @@ jobs:
           PYTHONDONTWRITEBYTECODE: '1'
       - run: node --check web/app.js
       - run: node tests/test_stream_completion.js
+      - run: node tests/test_answer_retry.js
+      - run: node tests/test_waiting_accessibility.js
+      - run: node tests/test_library_limitations.js
+      - run: node tests/test_guide_search_loading.js
       - run: node tests/test_guidance_ui.js
       # Run both Python versions on one scarce macOS ARM runner rather than
       # requiring a second allocation that can expire without starting.

@@ -9,7 +9,7 @@
 </head>
 <body>
 <header class="top">
-  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-controls="side" aria-expanded="false">
     <svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
   </button>
   <a class="brand" href="#" id="homeLink">
@@ -52,6 +52,7 @@
       <span data-i18n="ask">Ask the AI</span>
     </button>
     <div class="filter">
+      <label class="field-label" for="filter" data-i18n="filterLabel">Search the guides</label>
       <input type="search" id="filter" data-i18n-ph="filter" placeholder="Search the guides…" autocomplete="off">
     </div>
     <div id="searchResults" class="search-results"></div>
@@ -76,11 +77,12 @@
         </div>
       </div>
       <form class="composer" id="composer">
+        <label class="field-label question-label" for="q" data-i18n="questionLabel">Your question</label>
         <textarea id="q" rows="1" data-i18n-ph="placeholder" placeholder="E.g. how do I purify rainwater?" required></textarea>
         <button type="submit" id="send" class="send" aria-label="Send">
           <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 12l16-8-6 16-2-6z" fill="currentColor"/></svg>
         </button>
-        <label class="opt"><input type="checkbox" id="useKiwix" checked> <span data-i18n="useKiwix">use Kiwix libraries</span></label>
+        <label class="opt"><input type="checkbox" id="useKiwix" checked> <span data-i18n="useKiwix">Search locally downloaded (Kiwix) libraries</span></label>
       </form>
     </section>
 
@@ -94,6 +96,7 @@
     </section>
   </main>
 </div>
+<div id="answerAnnouncement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 <script src="app.js"></script>
 </body>
 </html>
