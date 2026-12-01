@@ -4,7 +4,7 @@
 
   const I18N = {
     pt: {
-      title: "Emergency AI", subtitle: "Conhecimento e assistência offline quando os serviços ficam indisponíveis.", ask: "Perguntar à IA", filter: "Buscar nos guias…",
+      title: "Emergency AI", subtitle: "Conhecimento e assistência offline quando os serviços ficam indisponíveis.", ask: "Perguntar à IA", filter: "Buscar nos guias…", filterLabel: "Buscar nos guias", questionLabel: "Sua pergunta",
       index: "Índice", foot: "Imprima os guias críticos: papel não precisa de energia.", emerg: "Emergência?",
       emergTxt: "Se houver telefone: SAMU 192 · Bombeiros 193 · Europa 112 · EUA 911",
       hello: "Como posso ajudar?",
@@ -12,6 +12,11 @@
       modelNote: "Aplica-se a todos os navegadores conectados a este servidor. Apenas um modelo fica carregado por vez.",
       libraryLabel: "Bibliotecas Kiwix", libraryAll: "Todas as bibliotecas", librariesAll: "Bibliotecas: todas",
       librariesSelected: "Bibliotecas: {n} selecionadas", libraryEmpty: "Nenhuma biblioteca disponível. Inicie o Kiwix com as bibliotecas instaladas.",
+      libraryLanguages: {en:"Inglês",eng:"Inglês",pt:"Português",por:"Português",es:"Espanhol",spa:"Espanhol"},
+      libraryLimits: {partially_indexed:"Algumas páginas PDF não podem ser pesquisadas.",index_needed:"A busca nestes PDFs ainda não foi configurada.",unsupported_index:"Esta instalação não pode pesquisar PDFs."},
+      libraryOpen: "Abrir biblioteca", libraryHowEnable: "Como ativar a busca", libraryHowRepair: "Como reparar a busca", libraryDetails: "Detalhes",
+      librarySetupIntro: "No computador que executa o Emergency AI:", libraryRepairAdvice: "Peça a quem instalou o Emergency AI para usar Python com suporte a SQLite FTS5.", libraryAskInstaller: "Peça a quem instalou o Emergency AI para configurar a busca nesta biblioteca.",
+      libraryLinuxMac: "Linux/macOS", libraryWindows: "Windows", libraryArchive: "Arquivo", librarySearchState: "Estado da busca", libraryPagesExamined: "Páginas examinadas", libraryPagesExcluded: "Páginas excluídas", libraryFilesFailed: "Arquivos com falha", libraryReason: "Motivo",
       libraryNone: "Nenhuma biblioteca selecionada. A busca usa apenas os guias incluídos.",
       libraryDisabled: "Ative a opção de usar Kiwix abaixo da pergunta para pesquisar nestas bibliotecas.",
       libraryNote: "Filtra as fontes das bibliotecas apenas neste navegador. Os guias incluídos são sempre pesquisados.",
@@ -21,24 +26,25 @@
       modelLoading: "Carregando {model}… {seconds}s", modelReady: "Selecionado: {model}",
       modelFailed: "Falha na troca. Tente novamente ou escolha outro modelo. ", modelOffline: "Não foi possível consultar os modelos. Reconectando…",
       helloTxt: "Conhecimento e assistência offline quando os serviços ficam indisponíveis. As respostas citam os guias do kit e as bibliotecas offline.",
-      placeholder: "Ex.: como purificar água da chuva?", useKiwix: "usar bibliotecas Kiwix", back: "Voltar para a IA",
-      print: "Imprimir", sources: "Referências recuperadas", kit: "guia", kiwix: "Kiwix", thinking: "Procurando nas fontes…",
+      placeholder: "Ex.: como purificar água da chuva?", useKiwix: "Buscar nas bibliotecas Kiwix baixadas localmente", back: "Voltar para a IA",
+      print: "Imprimir", sources: "Referências encontradas", kit: "guia", kiwix: "Kiwix", thinking: "Procurando nas fontes…",
+      searchingSources: "Buscando referências offline…", writingAnswer: "Escrevendo sua resposta…", takingLonger: "Está demorando mais que o normal.", answerComplete: "Resposta concluída.",
       llmOn: "IA: ", llmOff: "IA: só busca", kiwixOn: "Kiwix: {n} bases", kiwixOff: "Kiwix: desligado",
-      modeLlm: "resposta da IA · trechos locais fornecidos", modeUngrounded: "resposta da IA — sem fontes locais", modeDisabled: "modo busca (IA desativada)", modeFailed: "modo busca (resposta da IA indisponível)", modeSearch: "modo busca (sem modelo de IA disponível)", error: "Erro: ",
-      noResults: "Nada encontrado.", llmTip: "Sem modelo de IA ativo: execute 'python emergency.py prepare' para baixar um.",
+      modeLlm: "resposta da IA · trechos locais fornecidos", modeUngrounded: "resposta da IA — sem fontes locais", modeDisabled: "modo busca (IA desativada)", modeFailed: "modo busca (resposta da IA indisponível)", modeSearch: "modo busca (sem modelo de IA disponível)", error: "Erro: ", answerFailed: "Não foi possível obter uma resposta agora.", answerIncomplete: "O texto acima pode estar incompleto.", answerDisconnected: "A conexão com o Emergency AI foi perdida.", answerDisconnectedHint: "Verifique se o iniciador está em execução e se o dispositivo está conectado a ele.", retryAnswer: "Tentar novamente", retryingAnswer: "Tentando novamente…", errorDetails: "Detalhes",
+      noResults: "Nenhum guia correspondente. Tente outra busca.", searchingGuides: "Buscando nos guias…", searchFailed: "Não foi possível buscar nos guias. Tente novamente.", retrySearch: "Tentar novamente", llmTip: "Sem modelo de IA ativo: execute 'python emergency.py prepare' para baixar um.",
       quick: [
         ["Água", "Como purificar água para beber?"],
         ["Sangramento", "Como parar um sangramento grave?"],
         ["RCP", "Como fazer massagem cardíaca (RCP)?"],
         ["Diarreia", "Como fazer soro caseiro?"],
-        ["Fogo", "Como fazer fogo sem fósforo nem isqueiro?"],
+        ["Acender fogo", "Como fazer fogo sem fósforo nem isqueiro?"],
         ["Queimadura", "O que fazer em caso de queimadura?"],
         ["Comida", "Como conservar carne sem geladeira?"],
         ["Álcool", "Como fazer álcool 70% para desinfetar?"],
       ],
     },
     en: {
-      title: "Emergency AI", subtitle: "Offline knowledge and assistance when services go down.", ask: "Ask the AI", filter: "Search the guides…",
+      title: "Emergency AI", subtitle: "Offline knowledge and assistance when services go down.", ask: "Ask the AI", filter: "Search the guides…", filterLabel: "Search the guides", questionLabel: "Your question",
       index: "Contents", foot: "Print the critical guides: paper needs no power.", emerg: "Emergency?",
       emergTxt: "If phones work: US/Canada 911 · Europe 112 · UK 999 · Brazil 192/193",
       hello: "How can I help?",
@@ -46,6 +52,11 @@
       modelNote: "Applies to all browsers connected to this server. One model stays loaded at a time.",
       libraryLabel: "Kiwix libraries", libraryAll: "All libraries", librariesAll: "Libraries: All",
       librariesSelected: "Libraries: {n} selected", libraryEmpty: "No libraries available. Start Kiwix with your installed libraries.",
+      libraryLanguages: {en:"English",eng:"English",pt:"Portuguese",por:"Portuguese",es:"Spanish",spa:"Spanish"},
+      libraryLimits: {partially_indexed:"Some PDF pages aren’t searchable.",index_needed:"Search isn’t set up for these PDFs yet.",unsupported_index:"This installation can’t search PDFs."},
+      libraryOpen: "Open library", libraryHowEnable: "How to enable search", libraryHowRepair: "How to repair search", libraryDetails: "Details",
+      librarySetupIntro: "On the computer running Emergency AI:", libraryRepairAdvice: "Ask whoever installed Emergency AI to use Python with SQLite FTS5 support.", libraryAskInstaller: "Ask whoever installed Emergency AI to set up search for this library.",
+      libraryLinuxMac: "Linux/macOS", libraryWindows: "Windows", libraryArchive: "Archive", librarySearchState: "Search status", libraryPagesExamined: "Pages examined", libraryPagesExcluded: "Pages excluded", libraryFilesFailed: "Files that failed", libraryReason: "Reason",
       libraryNone: "No libraries selected. Searches use only the included guides.",
       libraryDisabled: "Enable the Kiwix option below your question to search these libraries.",
       libraryNote: "Filters library sources for this browser only. Included guides are always searched.",
@@ -55,24 +66,25 @@
       modelLoading: "Loading {model}… {seconds}s", modelReady: "Selected: {model}",
       modelFailed: "Switch failed. Retry or choose another model. ", modelOffline: "Cannot check models. Reconnecting…",
       helloTxt: "Offline knowledge and assistance when services go down. Answers cite the kit guides and offline libraries.",
-      placeholder: "E.g. how do I purify rainwater?", useKiwix: "use Kiwix libraries", back: "Back to the AI",
-      print: "Print", sources: "Retrieved references", kit: "guide", kiwix: "Kiwix", thinking: "Searching the sources…",
+      placeholder: "E.g. how do I purify rainwater?", useKiwix: "Search locally downloaded (Kiwix) libraries", back: "Back to the AI",
+      print: "Print", sources: "References found", kit: "guide", kiwix: "Kiwix", thinking: "Searching the sources…",
+      searchingSources: "Searching offline references…", writingAnswer: "Writing your answer…", takingLonger: "This is taking longer than usual.", answerComplete: "Answer complete.",
       llmOn: "AI: ", llmOff: "AI: search only", kiwixOn: "Kiwix: {n} libraries", kiwixOff: "Kiwix: off",
-      modeLlm: "AI answer · local passages supplied", modeUngrounded: "AI answer — not backed by local sources", modeDisabled: "search mode (AI disabled)", modeFailed: "search mode (AI answer unavailable)", modeSearch: "search mode (no AI model available)", error: "Error: ",
-      noResults: "Nothing found.", llmTip: "No AI model running: run 'python emergency.py prepare' to download one.",
+      modeLlm: "AI answer · local passages supplied", modeUngrounded: "AI answer — not backed by local sources", modeDisabled: "search mode (AI disabled)", modeFailed: "search mode (AI answer unavailable)", modeSearch: "search mode (no AI model available)", error: "Error: ", answerFailed: "Could not get an answer right now.", answerIncomplete: "The text above may be incomplete.", answerDisconnected: "Connection to Emergency AI was lost.", answerDisconnectedHint: "Check that the launcher is running and your device is connected to it.", retryAnswer: "Try again", retryingAnswer: "Trying again…", errorDetails: "Details",
+      noResults: "No matching guides. Try a different search.", searchingGuides: "Searching the guides…", searchFailed: "Could not search. Try again.", retrySearch: "Retry search", llmTip: "No AI model running: run 'python emergency.py prepare' to download one.",
       quick: [
         ["Water", "How do I purify water for drinking?"],
         ["Bleeding", "How do I stop severe bleeding?"],
         ["CPR", "How do I do CPR?"],
         ["Diarrhea", "How do I make oral rehydration solution?"],
-        ["Fire", "How do I make fire without matches or a lighter?"],
+        ["Starting a fire", "How do I make fire without matches or a lighter?"],
         ["Burns", "What should I do for a burn?"],
         ["Food", "How can I preserve meat without a fridge?"],
         ["Alcohol", "How do I make 70% alcohol for disinfection?"],
       ],
     },
     es: {
-      title: "Emergency AI", subtitle: "Conocimiento y asistencia sin internet cuando los servicios dejan de funcionar.", ask: "Preguntar a la IA", filter: "Buscar en las guías…",
+      title: "Emergency AI", subtitle: "Conocimiento y asistencia sin internet cuando los servicios dejan de funcionar.", ask: "Preguntar a la IA", filter: "Buscar en las guías…", filterLabel: "Buscar en las guías", questionLabel: "Tu pregunta",
       index: "Índice", foot: "Imprime las guías críticas: el papel no necesita energía.", emerg: "¿Emergencia?",
       emergTxt: "Si hay teléfono: 112 Europa · 911 gran parte de América · Brasil 192/193",
       hello: "¿Cómo puedo ayudar?",
@@ -80,6 +92,11 @@
       modelNote: "Se aplica a todos los navegadores conectados a este servidor. Solo se carga un modelo a la vez.",
       libraryLabel: "Bibliotecas Kiwix", libraryAll: "Todas las bibliotecas", librariesAll: "Bibliotecas: todas",
       librariesSelected: "Bibliotecas: {n} seleccionadas", libraryEmpty: "No hay bibliotecas disponibles. Inicia Kiwix con las bibliotecas instaladas.",
+      libraryLanguages: {en:"Inglés",eng:"Inglés",pt:"Portugués",por:"Portugués",es:"Español",spa:"Español"},
+      libraryLimits: {partially_indexed:"Algunas páginas PDF no se pueden buscar.",index_needed:"La búsqueda de estos PDF aún no está configurada.",unsupported_index:"Esta instalación no puede buscar PDF."},
+      libraryOpen: "Abrir biblioteca", libraryHowEnable: "Cómo activar la búsqueda", libraryHowRepair: "Cómo reparar la búsqueda", libraryDetails: "Detalles",
+      librarySetupIntro: "En el equipo donde se ejecuta Emergency AI:", libraryRepairAdvice: "Pide a quien instaló Emergency AI que use Python con soporte para SQLite FTS5.", libraryAskInstaller: "Pide a quien instaló Emergency AI que configure la búsqueda de esta biblioteca.",
+      libraryLinuxMac: "Linux/macOS", libraryWindows: "Windows", libraryArchive: "Archivo", librarySearchState: "Estado de búsqueda", libraryPagesExamined: "Páginas examinadas", libraryPagesExcluded: "Páginas excluidas", libraryFilesFailed: "Archivos con errores", libraryReason: "Motivo",
       libraryNone: "Ninguna biblioteca seleccionada. La búsqueda usa solo las guías incluidas.",
       libraryDisabled: "Activa la opción de usar Kiwix debajo de la pregunta para buscar en estas bibliotecas.",
       libraryNote: "Filtra las fuentes de las bibliotecas solo en este navegador. Las guías incluidas siempre se consultan.",
@@ -89,17 +106,18 @@
       modelLoading: "Cargando {model}… {seconds}s", modelReady: "Seleccionado: {model}",
       modelFailed: "El cambio falló. Reintenta o elige otro modelo. ", modelOffline: "No se pueden consultar los modelos. Reconectando…",
       helloTxt: "Conocimiento y asistencia sin internet cuando los servicios dejan de funcionar. Las respuestas citan las guías del kit y las bibliotecas offline.",
-      placeholder: "P. ej.: ¿cómo purifico agua de lluvia?", useKiwix: "usar bibliotecas Kiwix", back: "Volver a la IA",
-      print: "Imprimir", sources: "Referencias recuperadas", kit: "guía", kiwix: "Kiwix", thinking: "Buscando en las fuentes…",
+      placeholder: "P. ej.: ¿cómo purifico agua de lluvia?", useKiwix: "Buscar en bibliotecas Kiwix descargadas localmente", back: "Volver a la IA",
+      print: "Imprimir", sources: "Referencias encontradas", kit: "guía", kiwix: "Kiwix", thinking: "Buscando en las fuentes…",
+      searchingSources: "Buscando referencias sin conexión…", writingAnswer: "Redactando tu respuesta…", takingLonger: "Está tardando más de lo habitual.", answerComplete: "Respuesta completa.",
       llmOn: "IA: ", llmOff: "IA: solo búsqueda", kiwixOn: "Kiwix: {n} bases", kiwixOff: "Kiwix: apagado",
-      modeLlm: "respuesta de IA · fragmentos locales proporcionados", modeUngrounded: "respuesta de IA — sin fuentes locales", modeDisabled: "modo búsqueda (IA desactivada)", modeFailed: "modo búsqueda (respuesta de IA no disponible)", modeSearch: "modo búsqueda (sin modelo de IA disponible)", error: "Error: ",
-      noResults: "No se encontró nada.", llmTip: "Sin modelo de IA activo: ejecuta 'python emergency.py prepare' para descargar uno.",
+      modeLlm: "respuesta de IA · fragmentos locales proporcionados", modeUngrounded: "respuesta de IA — sin fuentes locales", modeDisabled: "modo búsqueda (IA desactivada)", modeFailed: "modo búsqueda (respuesta de IA no disponible)", modeSearch: "modo búsqueda (sin modelo de IA disponible)", error: "Error: ", answerFailed: "No se pudo obtener una respuesta ahora.", answerIncomplete: "El texto anterior puede estar incompleto.", answerDisconnected: "Se perdió la conexión con Emergency AI.", answerDisconnectedHint: "Comprueba que el iniciador esté funcionando y que tu dispositivo esté conectado a él.", retryAnswer: "Intentar de nuevo", retryingAnswer: "Intentando de nuevo…", errorDetails: "Detalles",
+      noResults: "No hay guías que coincidan. Prueba otra búsqueda.", searchingGuides: "Buscando en las guías…", searchFailed: "No se pudo buscar en las guías. Inténtalo de nuevo.", retrySearch: "Reintentar búsqueda", llmTip: "Sin modelo de IA activo: ejecuta 'python emergency.py prepare' para descargar uno.",
       quick: [
         ["Agua", "¿Cómo purificar agua para beber?"],
         ["Hemorragia", "¿Cómo detener una hemorragia grave?"],
         ["RCP", "¿Cómo hacer RCP (masaje cardíaco)?"],
         ["Diarrea", "¿Cómo preparar suero oral casero?"],
-        ["Fuego", "¿Cómo hacer fuego sin fósforos ni encendedor?"],
+        ["Encender fuego", "¿Cómo hacer fuego sin fósforos ni encendedor?"],
         ["Quemaduras", "¿Qué hacer en caso de quemadura?"],
         ["Comida", "¿Cómo conservar carne sin refrigerador?"],
         ["Alcohol", "¿Cómo hacer alcohol al 70% para desinfectar?"],
@@ -133,6 +151,91 @@
 
   function libraryBooks() { return status && status.kiwix ? status.kiwix.books || [] : []; }
 
+  function libraryLanguage(code) {
+    const names = t("libraryLanguages");
+    return String(code || "").split(/[,;]/).map(part => {
+      const name = part.trim();
+      if (names[name.toLowerCase()]) return names[name.toLowerCase()];
+      try { return new Intl.DisplayNames([lang], {type:"language"}).of(name) || name; }
+      catch (e) { return name; }
+    }).filter(Boolean).join(", ");
+  }
+
+  function libraryRoot(book) {
+    if (!book.served_name || !book.content_url || book.identity_error) return null;
+    return "/kiwix/content/" + encodeURIComponent(book.served_name) +
+      (book.content_url.endsWith("/") ? "/" : "");
+  }
+
+  function addLibraryLimitation(options, label, book, documents) {
+    const row = document.createElement("div");
+    row.className = "library-entry";
+    row.append(label);
+
+    const explanation = document.createElement("p");
+    explanation.className = "library-explanation";
+    explanation.textContent = t("libraryLimits")[documents.state];
+    row.append(explanation);
+
+    const actions = document.createElement("div");
+    actions.className = "library-actions";
+    const href = libraryRoot(book);
+    if (href) {
+      const open = document.createElement("a");
+      open.href = href;
+      open.target = "_blank";
+      open.rel = "noopener";
+      open.textContent = t("libraryOpen");
+      open.setAttribute("aria-label", t("libraryOpen") + ": " + book.title);
+      actions.append(open);
+    }
+    if (documents.state !== "partially_indexed") {
+      const help = document.createElement("details");
+      help.className = "library-help";
+      const title = document.createElement("summary");
+      title.textContent = t(documents.state === "index_needed" ? "libraryHowEnable" : "libraryHowRepair");
+      help.append(title);
+      const advice = document.createElement("p");
+      advice.textContent = t(documents.state === "index_needed" ? "librarySetupIntro" : "libraryRepairAdvice");
+      help.append(advice);
+      if (documents.state === "index_needed") {
+        if (/^[A-Za-z0-9_-]+$/.test(book.name)) {
+          for (const [platform, command] of [
+            ["libraryLinuxMac", "./run.sh"], ["libraryWindows", ".\\run.bat"],
+          ]) {
+            const label = document.createElement("small");
+            label.textContent = t(platform);
+            const code = document.createElement("code");
+            code.textContent = command + " index-libraries --libraries " + book.name + " --prepare-tool";
+            help.append(label, code);
+          }
+        } else {
+          const note = document.createElement("p");
+          note.textContent = t("libraryAskInstaller");
+          help.append(note);
+        }
+      }
+      actions.append(help);
+    }
+    if (actions.children.length) row.append(actions);
+
+    const details = document.createElement("details");
+    details.className = "library-details";
+    const summary = document.createElement("summary");
+    summary.textContent = t("libraryDetails");
+    const facts = document.createElement("p");
+    const lines = [t("libraryArchive") + ": " + book.name,
+      t("librarySearchState") + ": " + documents.state];
+    if (Number.isFinite(documents.pages)) lines.push(t("libraryPagesExamined") + ": " + documents.pages);
+    if (Array.isArray(documents.excluded_pages)) lines.push(t("libraryPagesExcluded") + ": " + documents.excluded_pages.length);
+    if (Array.isArray(documents.failures)) lines.push(t("libraryFilesFailed") + ": " + documents.failures.length);
+    if (documents.reason) lines.push(t("libraryReason") + ": " + documents.reason);
+    facts.textContent = lines.join(" · ");
+    details.append(summary, facts);
+    row.append(details);
+    options.append(row);
+  }
+
   function renderLibraries() {
     const books = libraryBooks();
     const selected = new Set(librarySelection === null ? books.map((b) => b.name) : librarySelection);
@@ -157,12 +260,14 @@
         name.className = "library-name";
         name.textContent = book.title;
         const detail = document.createElement("small");
-        detail.textContent = [book.lang, book.name].filter(Boolean).join(" · ");
+        detail.textContent = [libraryLanguage(book.lang), book.name].filter(Boolean).join(" · ");
         const documents = book.capabilities && book.capabilities.documents;
-        if (documents && documents.state !== "not_applicable") detail.textContent += " · " + retrievalLabel(documents.state);
+        const limitation = documents && t("libraryLimits")[documents.state];
+        if (documents && documents.state !== "not_applicable" && !limitation) detail.textContent += " · " + retrievalLabel(documents.state);
         name.append(detail);
         label.append(checkbox, name);
-        options.append(label);
+        if (limitation) addLibraryLimitation(options, label, book, documents);
+        else options.append(label);
       }
     }
     $("#libraryOptions").querySelectorAll("input").forEach((box) => { box.checked = selected.has(box.dataset.library); });
@@ -525,7 +630,7 @@
       box.className = "retrieval-status";
       container.appendChild(box);
     }
-    const label = {en:"Source search and coverage",pt:"Busca e cobertura das fontes",es:"Búsqueda y cobertura de fuentes"}[lang];
+    const label = {en:"Search details",pt:"Detalhes da busca",es:"Detalles de la búsqueda"}[lang];
     box.open = (report.conflicts || []).some(c => c.resolution === "unresolved");
     box.innerHTML = `<summary>${label}</summary><div>${esc(retrievalSummary(report, sources)).replace(/\n/g, "<br>")}</div>`;
   }
@@ -591,24 +696,50 @@
     };
   }
 
-  async function ask(question) {
+  async function ask(question, retry = null) {
     if (busy || modelSwitching() || !question.trim()) return;
     busy = true;
     $("#send").disabled = true;
-    $("#welcome") && $("#welcome").remove();
-    addMsg("user", esc(question));
-    const w = addMsg("ai", `<div class="md typing">${t("thinking")}</div>`);
+    const request = retry ? retry.request : {
+      q: question, lang, history: chatHistory.map(({ role, content }) => ({ role, content })),
+      use_kiwix: $("#useKiwix").checked,
+      kiwix_books: librarySelection === null ? null : [...librarySelection],
+    };
+    if (!retry) {
+      $("#welcome") && $("#welcome").remove();
+      addMsg("user", esc(question));
+    }
+    const w = retry ? retry.message : addMsg("ai", '<div class="md"></div>');
     const body = w.querySelector(".bubble");
+    if (retry) body.innerHTML = '<div class="md"></div>';
     const out = body.querySelector(".md");
     const renderer = createStreamRenderer(out);
     let text = "", sources = [], started = false, retrieval = null;
     const t0 = Date.now();
+    const progress = document.createElement("div");
+    progress.className = "answer-progress";
+    const progressStage = document.createElement("span");
+    progressStage.setAttribute("role", "status");
+    progressStage.setAttribute("aria-live", "polite");
+    const progressTime = document.createElement("span");
+    progressTime.setAttribute("aria-hidden", "true");
+    progress.append(progressStage, progressTime);
+    updateChat(() => body.appendChild(progress));
+    let stage = retry ? "retryingAnswer" : "searchingSources";
+    const updateProgress = () => {
+      const seconds = Math.floor((Date.now() - t0) / 1000);
+      const message = t(stage) + (seconds >= 30 ? " " + t("takingLonger") : "");
+      if (progressStage.textContent !== message) progressStage.textContent = message;
+      progressTime.textContent = " · " + seconds + "s";
+    };
+    updateProgress();
+    const progressTimer = setInterval(updateProgress, 1000);
+    $("#answerAnnouncement").textContent = "";
     try {
       const resp = await fetch("/api/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ q: question, lang, history: chatHistory, use_kiwix: $("#useKiwix").checked,
-          kiwix_books: librarySelection }),
+        body: JSON.stringify(request),
       });
       if (!resp.ok || !resp.body) throw new Error("HTTP " + resp.status);
       const reader = resp.body.getReader();
@@ -628,7 +759,7 @@
           if (!ev || dataLine === undefined) continue;
           const data = JSON.parse(dataLine);
           if (ev === "retrieval") { retrieval = data; updateChat(() => renderRetrieval(body, retrieval)); }
-          else if (ev === "sources") { sources = data; updateChat(() => { renderSources(body, sources); if (retrieval) renderRetrieval(body, retrieval, sources); }); }
+          else if (ev === "sources") { sources = data; stage = "writingAnswer"; updateProgress(); updateChat(() => { renderSources(body, sources); if (retrieval) renderRetrieval(body, retrieval, sources); }); }
           else if (ev === "token") {
             if (!started) { started = true; text = ""; }
             text += data;
@@ -663,15 +794,43 @@
       updateChat(() => body.appendChild(meta));
       chatHistory.push({ role: "user", content: question }, { role: "assistant", content: text });
       chatHistory = chatHistory.slice(-8);
+      if (completed) $("#answerAnnouncement").textContent = t("answerComplete");
     } catch (e) {
       out.classList.remove("typing");
       renderer.flush();
       if (!started) out.textContent = "";
-      const error = document.createElement("p");
+      const error = document.createElement("div");
       error.className = "stream-error";
-      error.textContent = t("error") + e.message;
+      const message = document.createElement("p");
+      message.textContent = t(e instanceof TypeError ? "answerDisconnected" : "answerFailed");
+      error.appendChild(message);
+      if (started) {
+        const incomplete = document.createElement("p");
+        incomplete.textContent = t("answerIncomplete");
+        error.appendChild(incomplete);
+      }
+      if (e instanceof TypeError) {
+        const hint = document.createElement("p");
+        hint.textContent = t("answerDisconnectedHint");
+        error.appendChild(hint);
+      }
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "link-btn";
+      button.textContent = t("retryAnswer");
+      button.addEventListener("click", () => ask(question, { request, message: w }));
+      error.appendChild(button);
+      const details = document.createElement("details");
+      const summary = document.createElement("summary");
+      summary.textContent = t("errorDetails");
+      const diagnostic = document.createElement("pre");
+      diagnostic.textContent = e.message;
+      details.append(summary, diagnostic);
+      error.appendChild(details);
       updateChat(() => out.appendChild(error));
     } finally {
+      clearInterval(progressTimer);
+      progress.remove();
       busy = false;
       renderModels();
     }
@@ -679,13 +838,27 @@
 
   // ---------------- sidebar search ----------------
   let searchTimer;
-  async function sideSearch(q) {
+  let searchVersion = 0;
+  function queueSideSearch(q) {
+    clearTimeout(searchTimer);
+    const version = ++searchVersion;
     const box = $("#searchResults");
     if (!q.trim()) { box.innerHTML = ""; return; }
-    const res = await api(`/api/search?lang=${lang}&k=8&q=${encodeURIComponent(q)}`);
-    box.innerHTML = res.length
-      ? res.map((r) => `<a href="#" data-guide="${esc(r.doc_id)}" data-anchor="${esc(r.anchor)}">${esc(r.section)}<small>${esc(r.doc_title)}</small></a>`).join("")
-      : `<small style="color:var(--muted);padding:8px;display:block">${t("noResults")}</small>`;
+    box.innerHTML = `<small class="search-notice" role="status">${t("searchingGuides")}</small>`;
+    searchTimer = setTimeout(() => sideSearch(q, version), 180);
+  }
+  async function sideSearch(q, version) {
+    const box = $("#searchResults");
+    try {
+      const res = await api(`/api/search?lang=${lang}&k=8&q=${encodeURIComponent(q)}`);
+      if (version !== searchVersion) return;
+      box.innerHTML = res.length
+        ? res.map((r) => `<a href="#" data-guide="${esc(r.doc_id)}" data-anchor="${esc(r.anchor)}">${esc(r.section)}<small>${esc(r.doc_title)}</small></a>`).join("")
+        : `<small class="search-notice">${t("noResults")}</small>`;
+    } catch (error) {
+      if (version !== searchVersion) return;
+      box.innerHTML = `<div class="search-notice" role="status">${t("searchFailed")}<br><button type="button" class="link-btn" data-retry-search>${t("retrySearch")}</button></div>`;
+    }
   }
 
   // ---------------- language ----------------
@@ -704,20 +877,35 @@
   async function setLang(l) {
     lang = l; store("lang", l);
     applyLang();
+    queueSideSearch($("#filter").value);
     await loadGuides();
     loadStatus();
     if (!$("#guideView").classList.contains("hidden")) showChat();
   }
 
   // ---------------- mobile menu ----------------
-  function openSide() { $("#side").classList.add("open"); $("#scrim").classList.add("open"); }
-  function closeSide() { $("#side").classList.remove("open"); $("#scrim").classList.remove("open"); }
+  function openSide() {
+    $("#side").classList.add("open"); $("#scrim").classList.add("open");
+    $("#menuBtn").setAttribute("aria-expanded", "true");
+    $("#askBtn").focus();
+  }
+  function closeSide() {
+    $("#side").classList.remove("open"); $("#scrim").classList.remove("open");
+    $("#menuBtn").setAttribute("aria-expanded", "false");
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && $("#side").classList.contains("open")) {
+      closeSide();
+      $("#menuBtn").focus();
+    }
+  });
 
   // ---------------- events ----------------
   document.addEventListener("click", (e) => {
     if (!e.target.closest("#modelMenu")) $("#modelMenu").open = false;
     if (!e.target.closest("#libraryMenu")) $("#libraryMenu").open = false;
     if (e.target.closest("#chipLlm, #chipKiwix")) closeSide();
+    if (e.target.closest("[data-retry-search]")) { queueSideSearch($("#filter").value); return; }
     const model = e.target.closest("[data-model-file]");
     if (model) {
       if (!model.disabled) switchModel(model.dataset.modelFile);
@@ -752,7 +940,7 @@
   });
   function autoGrow() { const ta = $("#q"); ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 200) + "px"; }
   $("#q").addEventListener("input", autoGrow);
-  $("#filter").addEventListener("input", (e) => { clearTimeout(searchTimer); searchTimer = setTimeout(() => sideSearch(e.target.value), 180); });
+  $("#filter").addEventListener("input", (e) => queueSideSearch(e.target.value));
   $("#askBtn").addEventListener("click", showChat);
   $("#homeLink").addEventListener("click", (e) => { e.preventDefault(); showChat(); });
   $("#backBtn").addEventListener("click", showChat);

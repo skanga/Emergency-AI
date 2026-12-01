@@ -41,7 +41,7 @@ class KiwixStartupTests(unittest.TestCase):
         return process
 
     def assert_ready(self):
-        self.assertIn('Kiwix ready', '\n'.join(self.messages))
+        self.assertIn('Offline libraries ready', '\n'.join(self.messages))
         self.assertIn('/catalog/v2/entries?count=1', self.http.call_args.args[0])
 
     def test_success_requires_catalog_response_and_retains_owned_process(self):
@@ -52,6 +52,11 @@ class KiwixStartupTests(unittest.TestCase):
         self.app.stop()
         self.process.terminate.assert_called_once()
         self.process.wait.assert_called_once()
+
+    def test_multiple_library_count_uses_plural(self):
+        with patch.object(launcher, 'find_zims', return_value=['/kit/book.zim'] * 10):
+            self.assertTrue(self.app.start_kiwix())
+        self.assertIn('Opening 10 offline libraries', '\n'.join(self.messages))
 
     def test_startup_waits_until_http_ready(self):
         self.http.side_effect = [OSError('not ready'), CATALOG]
@@ -74,7 +79,9 @@ class KiwixStartupTests(unittest.TestCase):
         self.assertEqual(self.spawn.call_args.args[0][1:3], ['--address', 'ipv4'])
         self.assertEqual(self.app.procs, [self.process])
         failed.wait.assert_called_once()
-        self.assertIn('all IPv4 interfaces', '\n'.join(self.messages))
+        self.assertIn('may also be accessible from your local network', '\n'.join(self.messages))
+        self.assertEqual(sum('Opening 1 offline library' in m for m in self.messages), 1)
+        self.assertIn('retrying on all IPv4', (self.logs / 'kiwix.log').read_text())
         self.assert_ready()
 
     def test_non_wsl_does_not_broaden_binding(self):
@@ -95,7 +102,7 @@ class KiwixStartupTests(unittest.TestCase):
         self.assertFalse(self.app.start_kiwix())
         self.assertEqual(self.spawn.call_count, 2)
         self.assertEqual(self.app.procs, [])
-        self.assertNotIn('Kiwix ready', '\n'.join(self.messages))
+        self.assertNotIn('Offline libraries ready', '\n'.join(self.messages))
 
     def test_stale_address_error_does_not_trigger_retry(self):
         (self.logs / 'kiwix.log').write_text(ADDRESS_ERROR)
@@ -154,7 +161,7 @@ class KiwixStartupTests(unittest.TestCase):
             return CATALOG
         self.http.side_effect = response
         self.assertFalse(self.app.start_kiwix())
-        self.assertNotIn('Kiwix ready', '\n'.join(self.messages))
+        self.assertNotIn('Offline libraries ready', '\n'.join(self.messages))
 
     def test_ctrl_c_during_startup_cleans_up_kiwix_and_existing_ai(self):
         ai = self.make_process()
@@ -191,7 +198,7 @@ class KiwixStartupTests(unittest.TestCase):
 
         def say(message):
             self.messages.append(message)
-            if 'retrying on all IPv4' in message:
+            if 'may also be accessible' in message:
                 self.app.stop()
         self.app.say = say
         self.assertFalse(self.app.start_kiwix())

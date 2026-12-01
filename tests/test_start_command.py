@@ -99,6 +99,7 @@ class StartCommandTests(unittest.TestCase):
         self.assertIn('http://192.168.10.25:45678/?lang=en', output.getvalue())
         self.assertNotIn('http://0.0.0.0', output.getvalue())
         self.assertIn('\u2588', output.getvalue())
+        self.assertIn('Scan with a phone on the same network:', output.getvalue())
 
     def test_local_only_and_missing_network_do_not_print_misleading_qr(self):
         for host, ip in (('127.0.0.1', '192.168.10.25'), ('0.0.0.0', None)):
@@ -137,3 +138,77 @@ class StartCommandTests(unittest.TestCase):
                 self.assertEqual(emergency.cmd_start(args, {}), expected)
                 setup.assert_not_called()
                 launcher.assert_not_called()
+
+
+class StartupReadinessTests(unittest.TestCase):
+    def test_summary_reports_actual_availability_and_loading(self):
+        for ai, libraries, loading, expected in (
+            (True, True, False, 'Emergency AI is ready.'),
+            (False, True, False, 'AI is unavailable'),
+            (True, False, False, 'Offline libraries are unavailable'),
+            (False, True, True, 'AI is still loading'),
+        ):
+            with self.subTest(ai=ai, libraries=libraries, loading=loading):
+                engine = Mock()
+                engine.llm.return_value = object() if ai else None
+                engine.kiwix_ok.return_value = libraries
+                launcher = Mock()
+                launcher.llm_process = Mock() if loading else None
+                if loading:
+                    launcher.llm_process.poll.return_value = None
+                messages = emergency.startup_summary(engine, launcher, {}, 'en')
+                self.assertIn(expected, '\n'.join(messages))
+                if not (ai and libraries):
+                    self.assertNotIn('Emergency AI is ready.', messages)
+                    self.assertIn('Built-in guides remain available.', messages)
+
+    def test_disabled_components_are_not_reported_as_failures(self):
+        messages = emergency.startup_summary(Mock(), Mock(),
+                    {'llm_backend': 'none', 'kiwix_enabled': False}, 'en')
+        self.assertIn('AI is turned off.', messages)
+        self.assertIn('Offline libraries are turned off.', messages)
+        self.assertNotIn('unavailable', '\n'.join(messages))
+
+    def test_browser_failure_is_one_actionable_message(self):
+        output = Mock()
+        output.open_browser.return_value = False
+        emergency.launch_browser('http://127.0.0.1:8090/', output, 'en').join(timeout=2)
+        messages = [call.args[0] for call in output.say.call_args_list]
+        failures = [message for message in messages if 'Could not open' in message]
+        self.assertEqual(len(failures), 1)
+        self.assertIn('http://127.0.0.1:8090/', failures[0])
+
+    def test_startup_keeps_hardware_details_and_logs_partial_availability(self):
+        from app.startup_output import StartupOutput
+        args = argparse.Namespace(lang='en', host='127.0.0.1', port=0,
+                                  no_browser=True, no_engines=False)
+        with tempfile.TemporaryDirectory() as folder:
+            transcript = StartupOutput(folder)
+            launcher = Mock(llm_process=None)
+            hardware = 'Starting AI with cuda: NVIDIA Test GPU (8150 MiB, 7033 MiB free)'
+            launcher.start_llm.side_effect = lambda: transcript.say(hardware)
+            engine = Mock()
+            engine.llm.return_value = None
+            engine.kiwix_ok.return_value = True
+            server = Mock(server_address=('127.0.0.1', 45678))
+            server.serve_forever.side_effect = KeyboardInterrupt
+            console = io.StringIO()
+            with patch('app.startup_output.StartupOutput', return_value=transcript), \
+                    patch('app.startup.ensure_ready', return_value={}), \
+                    patch('app.launcher.Launcher', return_value=launcher), \
+                    patch('app.engine.Engine', return_value=engine), \
+                    patch('app.models.ModelManager'), patch('app.server.serve', return_value=server), \
+                    patch.object(emergency, 'platform_key', return_value='linux-x86_64'), \
+                    patch.object(emergency, 'launch_browser') as browser, contextlib.redirect_stdout(console):
+                emergency.cmd_start(args, {})
+            text = console.getvalue()
+            self.assertIn(hardware, text)
+            self.assertIn('linux-x86_64', text)
+            self.assertIn('AI is unavailable', text)
+            self.assertIn('Keep this window open', text)
+            self.assertNotIn('Emergency AI is ready.', text)
+            self.assertIn('AI is unavailable', Path(transcript.path).read_text())
+            self.assertIn(hardware, Path(transcript.path).read_text())
+            browser.assert_not_called()
+            server.server_close.assert_called_once()
+            launcher.stop.assert_called_once()

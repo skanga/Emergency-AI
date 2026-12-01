@@ -20,7 +20,6 @@ import sys
 import time
 import argparse
 import threading
-import webbrowser
 
 if __name__ == '__main__' and not globals().get('_UPGRADE_BOOTSTRAP'):
     from upgrade_recovery import launch
@@ -49,16 +48,102 @@ BANNER = r"""
 """
 
 MSG = {
-    "pt": {"open": "Abra no navegador:", "lan": "Outros aparelhos da rede podem acessar:", "stop": "Pressione Ctrl+C para encerrar.",
+    "pt": {"open": "Neste computador:", "lan": "Outro aparelho na mesma rede:", "stop": "Pressione Ctrl+C para encerrar.",
            "bye": "Encerrando…", "you": "Você", "ai": "IA", "exit": "(digite 'sair' para encerrar)", "src": "Fontes",
            "mode_llm": "modelo", "mode_search": "busca (sem IA generativa)", "mode_fallback": "orientação alternativa baseada em fontes", "starting": "Iniciando…"},
-    "en": {"open": "Open in your browser:", "lan": "Other devices on the network can use:", "stop": "Press Ctrl+C to stop.",
+    "en": {"open": "This computer:", "lan": "Another device on the same network:", "stop": "Press Ctrl+C to stop.",
            "bye": "Shutting down…", "you": "You", "ai": "AI", "exit": "(type 'exit' to quit)", "src": "Sources",
            "mode_llm": "model", "mode_search": "search (no generative AI)", "mode_fallback": "source-backed fallback", "starting": "Starting…"},
-    "es": {"open": "Abre en el navegador:", "lan": "Otros dispositivos de la red pueden acceder:", "stop": "Pulsa Ctrl+C para salir.",
+    "es": {"open": "En este equipo:", "lan": "Otro dispositivo en la misma red:", "stop": "Pulsa Ctrl+C para salir.",
            "bye": "Cerrando…", "you": "Tú", "ai": "IA", "exit": "(escribe 'salir' para terminar)", "src": "Fuentes",
            "mode_llm": "modelo", "mode_search": "búsqueda (sin IA generativa)", "mode_fallback": "orientación alternativa basada en fuentes", "starting": "Iniciando…"},
 }
+
+
+STARTUP_MSG = {
+    'en': {
+        'qr': 'Scan with a phone on the same network:',
+        'keep_open': 'Keep this window open while using Emergency AI.',
+        'ready': 'Emergency AI is ready.',
+        'interface': 'Emergency AI is open with limited features.',
+        'ai_off': 'AI is turned off.',
+        'ai_loading': 'AI is still loading. Built-in guides are available while you wait.',
+        'ai_missing': 'AI is unavailable. You can still browse and search the available guides and libraries.',
+        'libraries_off': 'Offline libraries are turned off.',
+        'libraries_missing': 'Offline libraries are unavailable.',
+        'guides': 'Built-in guides remain available.',
+        'opening': 'Opening your browser…',
+        'manual': 'If it does not open, use the address above.',
+        'browser_failed': 'Could not open your browser automatically. Open this address manually:',
+        'log': 'Startup details:',
+        'no_log': 'Startup details could not be saved.',
+    },
+    'pt': {
+        'qr': 'Leia com um celular na mesma rede:',
+        'keep_open': 'Mantenha esta janela aberta enquanto usa o Emergency AI.',
+        'ready': 'Emergency AI está pronto.',
+        'interface': 'Emergency AI está aberto com recursos limitados.',
+        'ai_off': 'A IA está desativada.',
+        'ai_loading': 'A IA ainda está carregando. Os guias locais estão disponíveis enquanto você espera.',
+        'ai_missing': 'A IA está indisponível. Você ainda pode consultar e pesquisar os guias e bibliotecas disponíveis.',
+        'libraries_off': 'As bibliotecas offline estão desativadas.',
+        'libraries_missing': 'As bibliotecas offline estão indisponíveis.',
+        'guides': 'Os guias incluídos continuam disponíveis.',
+        'opening': 'Abrindo seu navegador…',
+        'manual': 'Se ele não abrir, use o endereço acima.',
+        'browser_failed': 'Não foi possível abrir o navegador automaticamente. Abra este endereço manualmente:',
+        'log': 'Detalhes da inicialização:',
+        'no_log': 'Não foi possível salvar os detalhes da inicialização.',
+    },
+    'es': {
+        'qr': 'Escanea con un teléfono en la misma red:',
+        'keep_open': 'Mantén esta ventana abierta mientras usas Emergency AI.',
+        'ready': 'Emergency AI está listo.',
+        'interface': 'Emergency AI está abierto con funciones limitadas.',
+        'ai_off': 'La IA está desactivada.',
+        'ai_loading': 'La IA todavía está cargando. Las guías locales están disponibles mientras esperas.',
+        'ai_missing': 'La IA no está disponible. Puedes consultar y buscar en las guías y bibliotecas disponibles.',
+        'libraries_off': 'Las bibliotecas sin conexión están desactivadas.',
+        'libraries_missing': 'Las bibliotecas sin conexión no están disponibles.',
+        'guides': 'Las guías incluidas siguen disponibles.',
+        'opening': 'Abriendo tu navegador…',
+        'manual': 'Si no se abre, usa la dirección de arriba.',
+        'browser_failed': 'No se pudo abrir el navegador automáticamente. Abre esta dirección manualmente:',
+        'log': 'Detalles del inicio:',
+        'no_log': 'No se pudieron guardar los detalles del inicio.',
+    },
+}
+
+
+def startup_summary(engine, launcher, settings, lang):
+    m = STARTUP_MSG[lang]
+    messages = []
+    if settings.get('llm_backend') == 'none':
+        messages.append(m['ai_off'])
+    elif not engine.llm():
+        loading = launcher.llm_process is not None and launcher.llm_process.poll() is None
+        messages.append(m['ai_loading' if loading else 'ai_missing'])
+    if not settings.get('kiwix_enabled', True):
+        messages.append(m['libraries_off'])
+    elif not engine.kiwix_ok():
+        messages.append(m['libraries_missing'])
+    if messages:
+        return [m['interface']] + messages + [m['guides']]
+    return [m['ready']]
+
+
+def launch_browser(url, output, lang):
+    m = STARTUP_MSG[lang]
+    output.say('  ' + m['opening'])
+    output.say('  ' + m['manual'])
+
+    def launch():
+        if not output.open_browser(url):
+            output.say('  ' + m['browser_failed'] + ' ' + url)
+
+    thread = threading.Thread(target=launch, name='browser-launch', daemon=True)
+    thread.start()
+    return thread
 
 
 def lan_ip():
@@ -109,6 +194,7 @@ def print_connection_info(host, port, lang, stream=None):
             qr.encode(getattr(stream, 'encoding', None) or 'utf-8')
         except UnicodeEncodeError:
             return  # The clickable URL still works in consoles without block characters.
+        print('\n  ' + STARTUP_MSG[lang]['qr'], file=stream)
         print(qr, file=stream)
 
 
@@ -119,6 +205,8 @@ def cmd_start(args, settings):
     from app.net import open_url
     from app.server import serve
     from app.startup import ensure_ready
+    from app.startup_output import StartupOutput
+    from app.config import LOG_DIR
 
     host = args.host or settings.get("web_host", "0.0.0.0")
     port = args.port if args.port is not None else settings.get("web_port", 8090)
@@ -141,15 +229,20 @@ def cmd_start(args, settings):
         print(f"UI already running: {url}")
         print_connection_info(running_host, port, args.lang)
         if settings.get("open_browser", True) and not args.no_browser:
-            webbrowser.open(url)
+            output = StartupOutput(LOG_DIR)
+            launch_browser(url, output, args.lang).join()
+            print(f"  {STARTUP_MSG[args.lang]['log']} {output.path}" if output.path else STARTUP_MSG[args.lang]['no_log'])
         return 0
 
     m = MSG[args.lang]
-    print(BANNER)
-    print(f"  v{__version__} — {platform_key()}\n")
-    print(m["starting"])
+    output = StartupOutput(LOG_DIR)
+    output.say(BANNER)
+    output.say(f"  v{__version__} — {platform_key()}\n")
+    output.say(m["starting"])
+    output.detail("Engine diagnostics: " + os.path.join(LOG_DIR, "llm.log"))
+    output.detail("Library diagnostics: " + os.path.join(LOG_DIR, "kiwix.log"))
     report = ensure_ready(settings, args.lang) if not args.no_engines else {}
-    launcher = Launcher(settings)
+    launcher = Launcher(settings, say=output.say)
     if not args.no_engines:
         if not report.get("external_llm") and settings.get("llm_backend", "auto") in ("auto", "llamacpp", "openai"):
             launcher.start_llm()
@@ -165,11 +258,17 @@ def cmd_start(args, settings):
         return 1
     port = httpd.server_address[1]
     url = f"http://{browser_host}:{port}/?lang={args.lang}"
-    print_connection_info(httpd.server_address[0], port, args.lang)
-    print(f"  {m['stop']}\n")
-    if settings.get("open_browser", True) and not args.no_browser:
-        threading.Timer(1.0, lambda: webbrowser.open(url)).start()
     try:
+        for message in startup_summary(engine, launcher, settings, args.lang):
+            output.say('  ' + message)
+        print_connection_info(httpd.server_address[0], port, args.lang)
+        output.detail('Application URL: ' + url)
+        if settings.get("open_browser", True) and not args.no_browser:
+            launch_browser(url, output, args.lang)
+        output.say('  ' + STARTUP_MSG[args.lang]['keep_open'])
+        output.say(f"  {m['stop']}\n")
+        output.say(f"  {STARTUP_MSG[args.lang]['log']} {output.path}" if output.path
+                   else STARTUP_MSG[args.lang]['no_log'])
         httpd.serve_forever()
     except KeyboardInterrupt:
         print("\n" + m["bye"])

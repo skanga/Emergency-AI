@@ -4,7 +4,7 @@ const context = vm.createContext({lang:'en', esc:s=>String(s??'').replace(/[<>&"
   document:{createElement:()=>({innerHTML:'',className:''})}});
 const start=source.indexOf('  function retrievalLabel(');
 assert(start>=0,'retrieval UI must exist');
-vm.runInContext(source.slice(start,source.indexOf('  async function ask(question)')),context);
+vm.runInContext(source.slice(start,source.indexOf('  async function ask(')),context);
 const report={libraries:[{name:'medicine',status:'success',attempts:[{status:'success'}],index:{state:'partially_indexed'}}],conflicts:[{resolution:'unresolved',explanation:'References differ.'}]};
 const summary=context.retrievalSummary(report,[{kind:'kiwix',context_omitted:true}]);
 assert(summary.includes('0'));
