@@ -1,10 +1,12 @@
 """Plain-text upgrade selection and previews; no discovery or installation."""
 from collections import Counter
 import re
+import sys
 
 COMPONENTS = ('app', 'model', 'llama', 'python', 'kiwix-tools', 'document-tools', 'kiwix-data', 'drivers')
-NAMES = {'app': 'App', 'llama': 'llama.cpp', 'model': 'Model', 'python': 'Python',
-         'kiwix-tools': 'Kiwix tools', 'document-tools': 'Document tools', 'kiwix-data': 'Kiwix data', 'drivers': 'Drivers'}
+NAMES = {'app': 'Emergency AI application', 'llama': 'AI engine', 'model': 'AI model',
+         'python': 'Application runtime', 'kiwix-tools': 'Offline library reader',
+         'document-tools': 'Document reader', 'kiwix-data': 'Knowledge libraries', 'drivers': 'Device drivers'}
 
 
 def groups(report):
@@ -79,6 +81,20 @@ def label(row):
     return result
 
 
+def friendly_label(row):
+    name = NAMES.get(row['component'], row['component'])
+    old = row.get('installed') or {}
+    if row['component'] == 'llama':
+        backend = old.get('backend', '')
+        name += ' — ' + {'cpu': 'processor', 'cuda': 'NVIDIA graphics',
+                        'vulkan': 'graphics (Vulkan)', 'metal': 'Apple graphics'}.get(backend, 'installed version')
+    if row['component'] == 'kiwix-data':
+        archive = old.get('file') or old.get('collection') or old.get('path', '').split('/')[-1]
+        if archive:
+            name += ' — ' + archive
+    return name
+
+
 def show(report):
     print('Update check: ' + report.get('checked_at', 'unknown time'))
     for row in report['components']:
@@ -94,7 +110,12 @@ def show(report):
 
 def show_summary(report):
     counts = Counter(row['status'] for row in report['components'] if row['status'] != 'available')
-    print('Other inventory: ' + ('; '.join('%s %s' % (count, status) for status, count in sorted(counts.items())) or 'none') + '.')
+    if counts.get('current'):
+        print('%s %s up to date.' % (counts['current'], 'item is' if counts['current'] == 1 else 'items are'))
+    attention = sum(count for status, count in counts.items() if status != 'current')
+    if attention:
+        print('%s %s a separate check.' % (attention, 'item needs' if attention == 1 else 'items need'))
+        print('Use D for details, or --check-updates.' if sys.stdin.isatty() else 'Use --check-updates for details.')
 
 
 def choose_components(report, startup=False):
@@ -107,13 +128,9 @@ def choose_components(report, startup=False):
     while True:
         print('Updates available:')
         for number, (name, rows) in enumerate(choices, 1):
-            versions = {(_identity(row.get('installed') or {}), (row.get('candidate') or {}).get('identity') or 'unknown') for row in rows}
-            version = '%s -> %s' % next(iter(versions)) if len(versions) == 1 else 'multiple installed versions'
-            if name == 'app' and len(versions) == 1:
-                version = ' -> '.join(str(part)[:7] for part in next(iter(versions)))
-            print('  %s. %s  %s; %s' % (number, NAMES[name], version, _size(rows)))
+            print('  %s. %s — %s' % (number, NAMES[name], _size(rows)))
             if name == 'llama':
-                print('     ' + ', '.join(('Vulkan' if row['installed'].get('backend') == 'vulkan' else row['installed'].get('backend', 'unknown').upper()) for row in rows))
+                print('     ' + ', '.join(friendly_label(row).split(' — ', 1)[-1] for row in rows))
         show_summary(report)
         print('\nEnter  ' + ('Start now' if startup else 'Exit without updates'))
         print('A      Update all available, then ' + ('start' if startup else 'exit'))
@@ -127,7 +144,7 @@ def choose_components(report, startup=False):
         except ValueError:
             requested = set(re.split(r'[\s,]+', value.strip().lower()))
             unavailable = requested.intersection(COMPONENTS) - {name for name, _ in choices}
-            show_unchanged([row for row in report['components'] if row['component'] in unavailable])
+            show({'components': [row for row in report['components'] if row['component'] in unavailable]})
             print('Invalid selection. Enter numbers such as 1,2, A, D, or Enter to skip.')
             continue
         if action == 'details':
@@ -137,17 +154,18 @@ def choose_components(report, startup=False):
 
 
 def show_preview(rows, skipped):
-    print('Selected updates (in installation order):')
+    print('Updates ready:')
     for row in rows:
-        print('  %s: %s -> %s; %s' % (label(row), _identity(row.get('installed') or {}),
-                                      (row.get('candidate') or {}).get('identity') or 'unknown', _size([row])))
-        print('    ' + row['reason'])
+        print('  • %s — %s' % (friendly_label(row), _size([row])))
     show_unchanged(skipped)
-    print('Total download: ' + _size(rows) + ' (decimal MB/GB; staging and backups need additional space).')
-    print('Previous files will be retained under runtime/upgrades. Advice quality evaluation: not run.')
-    print('Each update has its own rollback; this selection is not one atomic transaction.')
+    print('Download: ' + _size(rows))
+    print('Your current versions will be backed up. Extra space is needed for the backup.')
 
 
 def show_unchanged(rows):
     for row in rows:
-        print('Leaving %s unchanged (%s): %s' % (label(row), row['status'], row['reason']))
+        status = row['status']
+        reason = {'current': 'already up to date', 'manual': 'needs a manual check',
+                  'unknown': 'version has not been verified', 'unavailable': 'could not check for updates',
+                  'blocked': 'needs attention before updating'}.get(status, 'needs a separate check')
+        print('Keeping %s: %s.' % (friendly_label(row), reason))

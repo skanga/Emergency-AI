@@ -72,6 +72,7 @@ class ToolTests(unittest.TestCase):
                     calls.append(command)
                     process=MagicMock()
                     if command[2]=='127.0.0.1':
+                        kwargs['stdout'].write(b'Kiwix startup banner\n')
                         kwargs['stderr'].write(b'ERROR: IP address is not available on this system: 127.0.0.1')
                         kwargs['stderr'].flush();process.poll.return_value=1
                     else:process.poll.return_value=None

@@ -67,6 +67,7 @@ The **16–64 GB suggestions exclude full Wikipedia and optional archives**. Act
 
 Create a new, empty folder where you want to keep Emergency-AI. Save the installer for your computer in that folder. On GitHub, right-click the download link and choose **Save link as**.
 
+
 | Computer | Download | Run the installer |
 |---|---|---|
 | **Windows** | [install.bat](https://raw.githubusercontent.com/skanga/Emergency-AI/main/install.bat) | Double-click `install.bat`. |
@@ -89,7 +90,7 @@ Downloads can take a long time. Keep the installer window open until it finishes
 
 After installation, open the launcher in your Emergency-AI folder. Use the same launcher on future visits; you do not need to install again.
 
-To maintain an existing kit, use `./run.sh --check-updates` and `./run.sh --upgrade` (Windows: `.\run.bat`). Interactive startup groups available updates: **Enter** starts immediately, **A** selects all available updates, numbers select groups, and **D** shows details. Confirm once before applying. Use `--upgrade --all` for the same selection without starting the app, or `--upgrade --all --yes` for explicit automation. Manual/unknown components stay unchanged. See [upgrades, backups and rollback](docs/upgrades.md) for Git and standalone installations, models, runtimes, drivers and Kiwix data.
+To maintain an existing kit, use `./run.sh --check-updates` and `./run.sh --upgrade` (Windows: `.\run.bat`). Interactive startup groups available updates: **Enter** starts immediately, **A** selects all available updates, numbers select groups, and **D** shows details. Confirm once before applying. Use `--upgrade --all` for the same selection without starting the app, or `--upgrade --all --yes` for explicit automation. Manual/unknown components stay unchanged. See [upgrades, backups and rollback](docs/upgrades.md) for Git and standalone installations, models, runtimes, drivers and Kiwix data. Use `--upgrade --verbose` to also show technical details, or `--undo` for a numbered menu of saved versions. Upgrade logs are retained in `runtime/upgrade-logs/`.
 
 | Computer | Open the app |
 |---|---|

@@ -83,7 +83,8 @@ class UpgradeCliTests(unittest.TestCase):
         args = [sys.executable, str(root.resolve() / 'runtime/upgrades/test-transaction/recover.py'),
                 '--root', str(root.resolve()), '--rollback', 'test-transaction']
         command = subprocess.list2cmdline(args) if os.name == 'nt' else shlex.join(args)
-        self.assertIn('Rollback: ' + command, out.getvalue())
+        self.assertIn('Rollback: ' + command, next((root/'runtime/upgrade-logs').glob('*.log')).read_text())
+        self.assertNotIn(command, out.getvalue())
 
     def test_upgrade_scopes_discovery_to_selected_component(self):
         api=self.api()
@@ -184,9 +185,11 @@ class UpgradeSelectionTests(unittest.TestCase):
             self.assertEqual(api.main(['upgrade', '--all', '--yes'], root=self.root), 0)
         apply.assert_not_called()
         prompt.assert_not_called()
-        self.assertEqual(output.getvalue().count('Other inventory:'), 1)
-        self.assertIn('manual', output.getvalue())
-        self.assertIn('unavailable', output.getvalue())
+        self.assertEqual(output.getvalue().count('item is up to date'), 1)
+        self.assertIn('2 items need a separate check', output.getvalue())
+        details = next((self.root/'runtime/upgrade-logs').glob('*.log')).read_text()
+        self.assertIn('manual', details)
+        self.assertIn('unavailable', details)
 
     def test_invalid_automation_rejected_before_discovery(self):
         api = self.api()
@@ -227,7 +230,7 @@ class UpgradeSelectionTests(unittest.TestCase):
         from tests.test_upgrade_menu import row
         result = {'components': [row('model'), row('python'), self.report()['components'][0]]}
         result['components'][1]['installed']['path'] = 'runtime/python'
-        with patch.object(sys, 'executable', str(self.root / 'runtime/python/bin/python')), patch.object(api, 'apply_record') as apply, contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(ValueError, 'running bundled interpreter'):
+        with patch.object(sys, 'executable', str(self.root / 'runtime/python/bin/python')), patch.object(api, 'apply_record') as apply, contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(ValueError, 'separate system Python'):
             api.perform(self.root, result, ['model', 'python', 'app'], yes=True)
         apply.assert_not_called()
 
@@ -246,7 +249,7 @@ class UpgradeSelectionTests(unittest.TestCase):
         with patch.object(api, 'check', return_value=self.mixed_report()), patch.object(api, 'apply_record', side_effect=['first', ValueError('verification failed')]) as apply, patch.object(api, 'ensure_stopped'), contextlib.redirect_stdout(output), contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(api.main(['upgrade', '--all', '--yes'], root=self.root), 1)
         self.assertEqual(apply.call_count, 2)
-        for text in ('Completed: llama (CPU)', 'Failed: llama (CUDA)', 'Not attempted: llama (Vulkan)', 'Not attempted: app', 'Rollback:'):
+        for text in ('Completed: AI engine — processor', 'Could not update: AI engine — NVIDIA graphics', 'Not attempted: AI engine — graphics (Vulkan)', 'Not attempted: Emergency AI application', '--undo'):
             self.assertIn(text, output.getvalue())
 
     def test_current_peer_is_disclosed_in_selected_preview(self):
@@ -257,8 +260,8 @@ class UpgradeSelectionTests(unittest.TestCase):
         with patch.object(api, 'apply_record', return_value='id') as apply, patch.object(api, 'ensure_stopped'), contextlib.redirect_stdout(output):
             self.assertTrue(api.perform(self.root, report, ['llama'], yes=True))
         self.assertEqual(apply.call_count, 1)
-        self.assertIn('Leaving llama (CUDA)', output.getvalue())
-        self.assertIn('current', output.getvalue())
+        self.assertIn('Keeping AI engine — NVIDIA graphics', output.getvalue())
+        self.assertIn('up to date', output.getvalue())
 
     def test_current_and_unknown_selection_reports_unknown_without_apply(self):
         api = self.api()
@@ -269,13 +272,13 @@ class UpgradeSelectionTests(unittest.TestCase):
         with patch.object(api, 'apply_record') as apply, contextlib.redirect_stdout(output):
             self.assertFalse(api.perform(self.root, report, ['kiwix-data'], yes=True))
         apply.assert_not_called()
-        self.assertIn('zim/custom.zim', output.getvalue())
-        self.assertIn('unknown', output.getvalue())
+        self.assertIn('custom.zim', output.getvalue())
+        self.assertIn('not been verified', output.getvalue())
         self.assertNotIn('Selected components are current', output.getvalue())
 
     def test_pending_blocks_apply_and_clean_startup_failure_can_continue(self):
         api = self.api()
-        with patch.object(api, 'pending', return_value=['pending-id']), patch.object(api, 'apply_record') as apply, contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(ValueError, 'Recover'):
+        with patch.object(api, 'pending', return_value=['pending-id']), patch.object(api, 'apply_record') as apply, contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(ValueError, 'recovery'):
             api.perform(self.root, self.mixed_report(), ['app', 'llama'], yes=True)
         apply.assert_not_called()
         for is_pending in (False, True):

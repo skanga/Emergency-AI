@@ -67,6 +67,7 @@ Las **sugerencias de 16–64 GB excluyen Wikipedia completa y los archivos hist�
 
 Crea una carpeta nueva y vacía donde quieras guardar Emergency-AI. Guarda en ella el instalador correspondiente a tu computadora. En GitHub, haz clic derecho en el enlace de descarga y elige **Guardar enlace como**.
 
+
 | Computadora | Descarga | Ejecutar el instalador |
 |---|---|---|
 | **Windows** | [install.bat](https://raw.githubusercontent.com/skanga/Emergency-AI/main/install.bat) | Haz doble clic en `install.bat`. |
@@ -89,7 +90,7 @@ Las descargas pueden tardar mucho. Mantén abierta la ventana del instalador has
 
 Después de instalar, abre el lanzador de la carpeta Emergency-AI. Usa el mismo lanzador las próximas veces; no necesitas volver a instalar.
 
-Para mantener una instalación existente, usa `./run.sh --check-updates` y `./run.sh --upgrade` (Windows: `.\run.bat`). Al iniciar de forma interactiva, **Enter** abre la aplicación, **A** selecciona todas las actualizaciones disponibles, los números seleccionan grupos y **D** muestra los detalles. Confirma antes de aplicar. `--upgrade --all` actualiza sin abrir la aplicación; `--upgrade --all --yes` permite automatización con aprobación explícita. Los componentes manuales o desconocidos no se modifican. Consulta [actualizaciones, copias de seguridad y reversión](docs/upgrades.md).
+Para mantener una instalación existente, usa `./run.sh --check-updates` y `./run.sh --upgrade` (Windows: `.\run.bat`). Al iniciar de forma interactiva, **Enter** abre la aplicación, **A** selecciona todas las actualizaciones disponibles, los números seleccionan grupos y **D** muestra los detalles. Confirma antes de aplicar. `--upgrade --all` actualiza sin abrir la aplicación; `--upgrade --all --yes` permite automatización con aprobación explícita. Los componentes manuales o desconocidos no se modifican. Consulta [actualizaciones, copias de seguridad y reversión](docs/upgrades.md). Usa `--upgrade --verbose` para mostrar también los detalles técnicos, o `--undo` para elegir una versión anterior guardada. Los registros se conservan en `runtime/upgrade-logs/`.
 
 | Computadora | Abrir la aplicación |
 |---|---|

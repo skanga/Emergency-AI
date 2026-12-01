@@ -67,6 +67,7 @@ As **sugestões de 16–64 GB excluem a Wikipédia completa e os arquivos histó
 
 Crie uma pasta nova e vazia onde deseja guardar o Emergency-AI. Salve nela o instalador correspondente ao seu computador. No GitHub, clique com o botão direito no link de download e escolha **Salvar link como**.
 
+
 | Computador | Download | Executar o instalador |
 |---|---|---|
 | **Windows** | [install.bat](https://raw.githubusercontent.com/skanga/Emergency-AI/main/install.bat) | Clique duas vezes em `install.bat`. |
@@ -89,7 +90,7 @@ Os downloads podem demorar bastante. Mantenha a janela do instalador aberta até
 
 Após a instalação, abra o inicializador na pasta do Emergency-AI. Use o mesmo inicializador nas próximas vezes; não é necessário instalar novamente.
 
-Para manter uma instalação existente, use `./run.sh --check-updates` e `./run.sh --upgrade` (Windows: `.\run.bat`). Na abertura interativa, **Enter** inicia o aplicativo, **A** seleciona todas as atualizações disponíveis, os números selecionam grupos e **D** mostra os detalhes. Confirme antes de aplicar. `--upgrade --all` atualiza sem iniciar o aplicativo; `--upgrade --all --yes` permite automação com aprovação explícita. Componentes manuais ou desconhecidos permanecem inalterados. Veja [atualizações, backups e reversão](docs/upgrades.md).
+Para manter uma instalação existente, use `./run.sh --check-updates` e `./run.sh --upgrade` (Windows: `.\run.bat`). Na abertura interativa, **Enter** inicia o aplicativo, **A** seleciona todas as atualizações disponíveis, os números selecionam grupos e **D** mostra os detalhes. Confirme antes de aplicar. `--upgrade --all` atualiza sem iniciar o aplicativo; `--upgrade --all --yes` permite automação com aprovação explícita. Componentes manuais ou desconhecidos permanecem inalterados. Veja [atualizações, backups e reversão](docs/upgrades.md). Use `--upgrade --verbose` para mostrar também os detalhes técnicos, ou `--undo` para escolher uma versão anterior salva. Os logs ficam em `runtime/upgrade-logs/`.
 
 | Computador | Abrir o aplicativo |
 |---|---|

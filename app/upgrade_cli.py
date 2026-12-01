@@ -9,7 +9,9 @@ import time
 from .updates import check
 from upgrade_recovery import atomic_json, ensure_stopped, maintenance_lock, pending, recovery_command, rollback, safe_path
 
-from .upgrade_menu import COMPONENTS, choose_components, groups, label, show, show_preview, show_summary, show_unchanged
+from .upgrade_menu import COMPONENTS, choose_components, groups, label, show, show_preview, show_summary, show_unchanged, friendly_label
+from .upgrade_output import UpgradeLog, UpgradeError, current_log, failure_message
+
 ALIASES = {'--upgrade': 'upgrade', '--check-updates': 'check-updates', '--rollback': 'rollback', '--adopt': 'adopt', '--plan-migration': 'plan-migration', '--apply-migration': 'apply-migration'}
 
 
@@ -50,7 +52,24 @@ def _selected(report, components, baseline):
     return candidates
 
 
-def perform(root, report, components, yes=False, baseline=None):
+def perform(root, report, components, yes=False, baseline=None, verbose=False):
+    if current_log():
+        return _perform(root, report, components, yes, baseline)
+    with UpgradeLog(root, verbose=verbose) as log:
+        try:
+            return _perform(root, report, components, yes, baseline)
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+            if isinstance(exc, UpgradeError):
+                raise
+            raise UpgradeError(failure_message(exc)) from exc
+        finally:
+            log.say('Details saved to: ' + str(log.path))
+
+
+def _perform(root, report, components, yes=False, baseline=None):
+    log = current_log()
+    log.write(report)
+    log.write('Advice quality evaluation: not run. Each component is a separate transaction.')
     rows = _selected(report, components, baseline)
     skipped = [row for row in report['components'] if row['component'] in components
                and row not in rows]
@@ -70,7 +89,13 @@ def perform(root, report, components, yes=False, baseline=None):
         if not sys.stdin.isatty():
             raise ValueError('Noninteractive upgrades require explicit --component or --all, and --yes')
         try:
-            approved = input('Download, verify and apply these updates? [y/N] ').strip().lower() in ('y', 'yes')
+            while True:
+                answer = input('Update now? [y/N/D for details] ').strip().lower()
+                if answer in ('d', 'details'):
+                    show(report)
+                    continue
+                approved = answer in ('y', 'yes')
+                break
         except EOFError:
             approved = False
         if not approved:
@@ -82,18 +107,30 @@ def perform(root, report, components, yes=False, baseline=None):
         ensure_stopped(root)
         completed = []
         for index, row in enumerate(rows):
+            log.say('[%s/%s] Updating %s' % (index + 1, len(rows), friendly_label(row)))
             try:
-                transaction = apply_record(root, row, baseline)
-            except (OSError, ValueError, RuntimeError, subprocess.SubprocessError, KeyboardInterrupt):
+                with log.capture():
+                    transaction = apply_record(root, row, baseline)
+            except (OSError, ValueError, RuntimeError, subprocess.SubprocessError, KeyboardInterrupt) as exc:
+                import traceback
+                traceback.print_exc(file=log.stream)
                 for done in completed:
-                    print('Completed: ' + label(done))
-                print('Failed: ' + label(row))
+                    log.say('Completed: ' + friendly_label(done))
+                log.say('Could not update: ' + friendly_label(row))
                 for remaining in rows[index + 1:]:
-                    print('Not attempted: ' + label(remaining))
-                raise
+                    log.say('Not attempted: ' + friendly_label(remaining))
+                log.say('Earlier completed updates are kept. Use --undo to restore a previous version.')
+                if isinstance(exc, KeyboardInterrupt):
+                    raise
+                raise UpgradeError(failure_message(exc) + ' Details: ' + str(log.path)) from exc
             completed.append(row)
-            print('%s updated. Rollback: %s' % (label(row), recovery_command(root, transaction)))
+            log.write('%s updated. Rollback: %s' % (label(row), recovery_command(root, transaction)))
+            log.say('      Done.')
             # App is last: no further application imports, checks or installs.
+    log.say('Update complete. ' + ('The selected update was installed.' if len(rows) == 1
+                                   else 'All %s selected updates were installed.' % len(rows)))
+    log.say('Previous versions are saved. To undo an update, run the launcher with --undo.')
+    log.say('To start Emergency AI, open the launcher in your installation folder.')
     return True
 
 
@@ -115,6 +152,7 @@ def main(argv=None, root=None):
     selection.add_argument('--component', choices=COMPONENTS, action='append')
     selection.add_argument('--all', action='store_true', dest='all_available', help='select all automatically available updates')
     p.add_argument('--yes', action='store_true')
+    p.add_argument('--verbose', action='store_true', help='also display technical diagnostics')
     p.add_argument('--baseline', help='immutable original app commit for legacy standalone baseline verification')
     p = sub.add_parser('rollback', help='offline restoration of a retained transaction')
     p.add_argument('--root', help='explicit target installation')
@@ -161,27 +199,14 @@ def main(argv=None, root=None):
                 raise ValueError('Select components explicitly with --component or --all')
             if not sys.stdin.isatty() and not args.yes:
                 raise ValueError('Noninteractive upgrades require explicit --component or --all, and --yes')
+        if args.command == 'upgrade':
+            return _upgrade_command(root, args)
         with maintenance_lock(root, shared=True, reuse=True):
-            result = check(root, timeout=args.timeout if args.command == 'check-updates' else 30,
-                           components=args.component if args.command == 'upgrade' else None)
-        if args.command == 'check-updates':
-            if args.json:
-                print(json.dumps(result, indent=2))
-            else:
-                show(result)
-            return 0
-        if args.component:
-            components = list(dict.fromkeys(args.component))
-        elif args.all_available:
-            components = [name for name, _ in groups(result)]
-            if components:
-                show_summary(result)
-            else:
-                choose_components(result)
+            result = check(root, timeout=args.timeout, components=None)
+        if args.json:
+            print(json.dumps(result, indent=2))
         else:
-            components = choose_components(result)
-        if components:
-            perform(root, result, components, yes=args.yes, baseline=args.baseline)
+            show(result)
         return 0
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
         print('Upgrade stopped: ' + str(exc), file=sys.stderr)
@@ -189,6 +214,34 @@ def main(argv=None, root=None):
     except (EOFError, KeyboardInterrupt):
         print('Cancelled. If activation was interrupted, the next launch will require recovery.')
         return 1
+
+
+def _upgrade_command(root, args):
+    with UpgradeLog(root, verbose=args.verbose) as log:
+        try:
+            print('Checking for updates…')
+            with log.capture(), maintenance_lock(root, shared=True, reuse=True):
+                result = check(root, timeout=30, components=args.component)
+            log.write(result)
+            if args.component:
+                components = list(dict.fromkeys(args.component))
+            elif args.all_available:
+                components = [name for name, _ in groups(result)]
+                if components:
+                    show_summary(result)
+                else:
+                    choose_components(result)
+            else:
+                components = choose_components(result)
+            if components:
+                perform(root, result, components, yes=args.yes, baseline=args.baseline)
+            return 0
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+            if isinstance(exc, UpgradeError):
+                raise
+            raise UpgradeError(failure_message(exc)) from exc
+        finally:
+            log.say('Details saved to: ' + str(log.path))
 
 
 def startup(root, settings):
@@ -199,13 +252,19 @@ def startup(root, settings):
         cache = safe_path(root, 'runtime/update-check.json')
         if cache.exists() and 0 <= time.time() - cache.stat().st_mtime < 86400:
             return False
-        print('Checking for updates (up to 5 seconds; offline startup remains available)...')
-        result = check(root, timeout=5)
-        atomic_json(cache, result)
-        components = choose_components(result, startup=True)
-        return perform(root, result, components) if components else False
+        with UpgradeLog(root) as log:
+            try:
+                print('Checking for updates (up to 5 seconds; offline startup remains available)...')
+                with log.capture():
+                    result = check(root, timeout=5)
+                log.write(result)
+                atomic_json(cache, result)
+                components = choose_components(result, startup=True)
+                return perform(root, result, components) if components else False
+            finally:
+                log.say('Details saved to: ' + str(log.path))
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError, EOFError) as exc:
-        print('Update check/upgrade skipped: %s' % exc)
+        print('Update check/upgrade skipped: ' + failure_message(exc))
         if pending(root):
             raise RuntimeError('An interrupted upgrade needs recovery before startup')
         return False

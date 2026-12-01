@@ -12,6 +12,8 @@ On Linux/macOS use `./run.sh`; on Windows replace it with `.\run.bat`. Direct Py
 ./run.sh --upgrade
 ./run.sh --upgrade --all
 ./run.sh --upgrade --all --yes
+./run.sh --upgrade --all --verbose
+./run.sh --undo
 ./run.sh --upgrade --component app
 ./run.sh --upgrade --component model
 ./run.sh --upgrade --component llama
@@ -40,10 +42,11 @@ When updates are available, startup shows numbered groups instead of every uncha
 
 ```text
 Updates available:
-  1. App  d22579a -> 17bccdc; 1 download size unknown
-  2. llama.cpp  b12719 -> b12870; 292.6 MB
-     CPU, CUDA, Vulkan
-Other inventory: 13 current; 2 manual.
+  1. Emergency AI application — 1 download size unknown
+  2. AI engine — 292.6 MB
+     processor, NVIDIA graphics, graphics (Vulkan)
+13 items are up to date.
+2 items need a separate check. Use D for details, or --check-updates.
 
 Enter  Start now
 A      Update all available, then start
@@ -66,13 +69,20 @@ Choice [Enter]:
 
 When nothing is available, the command prints a compact status summary and exits. Use `--check-updates` for full reasons. Unknown, unavailable, blocked and manual records are not treated as current.
 
-The preview lists exact identities and selected backends/archives, deferred peers, download totals, and backup information before one confirmation. Totals use decimal MB/GB and include CUDA companion packages; unknown sizes are stated separately. They are not estimates of all required disk space. Stop the app and its local engines before applying changes. The updater does not terminate processes.
+The default preview uses friendly names, lists selected engine versions or libraries, and shows download totals and backup information before confirmation. **D** also works at the confirmation prompt, including with `--all` or explicit `--component` flags; it shows the already fetched details without another online check. Totals use decimal MB/GB and include CUDA companion packages; unknown sizes are stated separately. They are not estimates of all required disk space. Stop the app and its local engines before applying changes. The updater does not terminate processes.
 
 `--upgrade --all` selects only available updates and still asks for confirmation. Automated use requires explicit selection and approval: `--upgrade --all --yes` or repeated `--component` flags with `--yes`. `--all` cannot be combined with `--component` or legacy `--baseline`. Manual updates, adoption and legacy migration remain separate procedures. Updates are never applied simply because the startup check found them.
 
 Selected assets/tools/data run first, eligible Python runtimes next, and the app last. Python can update only when the command runs under an interpreter outside every selected Python installation; the whole selection is checked before any update begins. The launcher's bundled interpreter therefore remains manual: use the separate system-Python procedure below. After an app update, startup launches a fresh process; standalone maintenance exits. New candidates offered by the updated app/catalog wait for the next check.
 
-If a later update fails, the output identifies completed, failed and not-attempted rows. Earlier completed transactions remain applied, with their own rollback commands. A cleanly rolled-back failure can still allow ordinary startup; an interrupted transaction requiring recovery blocks it.
+If a later update fails, the output identifies completed, failed and not-attempted rows. Earlier completed updates remain applied, with recovery commands saved in the log. A cleanly rolled-back failure can still allow ordinary startup; an interrupted transaction requiring recovery blocks it.
+
+
+During an update, short messages show the real stage: downloading, checking the download, unpacking, testing, and installing. No progress percentage or completion time is invented. AI engine tests use one predefined turn, closed terminal input and a two-minute timeout. They never require a chat reply. A stalled or failed test stops the update; it does not count as success.
+
+Each pre-start online check and `--upgrade` run writes a unique diagnostic file in `runtime/upgrade-logs/`, including cancelled selections and failures. The final line gives its path. Versions, archive names, checksums from the report, provenance, command arguments, download/probe output, errors and exact retained recovery commands are saved there. `--upgrade --verbose` also displays technical diagnostics; captured probe output appears when the probe exits. `--check-updates` remains the detailed read-only report and `--check-updates --json` keeps its machine-readable format. Logs are retained until you remove them; they may contain local paths and component metadata, so review them before sharing. They do not contain chat history or private document contents.
+
+A successful update reports which selected items completed. It does not certify medical answer quality. The log records that answer-quality evaluation was not run. Model and library files are only replaced when those components were selected; application or engine updates preserve them.
 
 Each available artifact is a separate transaction. Model/runtime checks use the currently installed counterpart; jointly incompatible changes need a manual staged migration. Selecting several categories does not create one atomic group. Unknown/custom artifacts are listed as unchanged while verified peers can update. Temporary-space checks run during staging/activation; the displayed download size is not the full space requirement.
 
@@ -82,9 +92,22 @@ Each applied component receives a transaction ID. Files, checksums, permissions,
 
 Allow space for the download, extraction, old files, retained new files and activation copies. Large-model and ZIM upgrades can need several times the artifact size temporarily. If space is insufficient, the upgrade stops; it does not delete old data to make room.
 
+For a numbered list of saved updates, run:
+
 ```sh
+./run.sh --undo
+```
+
+Choose a backup and confirm restoration. The menu labels the program and engine variant, lists the newest backups first, and includes interrupted updates that need recovery. The displayed date is when the backup journal was last updated. Undo newer updates first. If other interrupted updates remain, the result says recovery is still needed. The menu works offline without importing the application, even when application files are broken.
+
+For explicit recovery or scripts:
+
+```sh
+./run.sh --undo TRANSACTION_ID --yes
 ./run.sh --rollback TRANSACTION_ID
 ```
+
+Windows uses `.\run.bat --undo`; macOS also supports `./run.command --undo`. Noninteractive `--undo` requires both an explicit ID and `--yes`; it never selects a backup automatically. The existing `--rollback ID` command retains its behavior. Undo actions also save a diagnostic log.
 
 Rollback works offline, requires affected services stopped, and refuses to overwrite subsequent file edits. Roll back dependent updates in reverse order. After an interruption the launcher refuses to import a partially updated application and identifies the transaction needing recovery.
 

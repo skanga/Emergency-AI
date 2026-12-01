@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+from .upgrade_output import run_logged, progress
 import tempfile
 import urllib.parse
 
@@ -102,7 +103,7 @@ def verify_tool(root, component, folder, entry):
         verify_document(folder,entry)
         with tempfile.TemporaryDirectory(prefix='pdf-probe-') as temp:
             pdf=Path(temp)/'probe.pdf';pdf.write_bytes(_pdf_bytes())
-            subprocess.run([str(_path(folder,entry['pdfinfo'])),str(pdf)],capture_output=True,check=True,timeout=15)
-            result=subprocess.run([str(_path(folder,entry['binary'])),'-enc','UTF-8',str(pdf),'-'],capture_output=True,check=True,timeout=15)
+            run_logged([str(_path(folder,entry['pdfinfo'])),str(pdf)],capture_output=True,check=True,timeout=15)
+            result=run_logged([str(_path(folder,entry['binary'])),'-enc','UTF-8',str(pdf),'-'],capture_output=True,check=True,timeout=15)
             if b'Emergency AI tool verification' not in result.stdout:
                 raise ValueError('PDF text extraction health check failed')

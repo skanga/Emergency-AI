@@ -18,6 +18,7 @@ import urllib.request
 import zipfile
 
 from .net import USER_AGENT
+from .upgrade_output import current_log, run_logged
 
 
 def _require_https(url):
@@ -142,7 +143,7 @@ def download(url, dest, expected_size=None, sha256=None, retries=5, verify_zim=F
                "-C", "-", "-A", USER_AGENT, "-o", part, url]
         for attempt in range(retries):
             _check_space(dest, _remaining_download(dest, expected_size))
-            rc = subprocess.call(cmd)
+            rc = (run_logged(cmd).returncode if current_log() else subprocess.call(cmd))
             if rc == 0:
                 ok = True
                 break

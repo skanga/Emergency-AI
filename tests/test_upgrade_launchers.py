@@ -36,3 +36,30 @@ class UpgradeLauncherTests(unittest.TestCase):
                     self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                     actual = next(line for line in result.stdout.splitlines() if line.startswith('['))
                     self.assertEqual(json.loads(actual), arguments)
+
+
+    def test_native_launcher_undo_without_application_imports(self):
+        import upgrade_recovery as recovery
+        source = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory(prefix='Emergency undo ') as temp:
+            root = Path(temp)
+            for name in ('run.sh', 'run.command', 'run.bat', 'upgrade_recovery.py'):
+                shutil.copy2(source/name, root/name)
+            (root/'emergency.py').write_text('invalid python !!!')
+            (root/'config').mkdir()
+            (root/'config/settings.json').write_text(json.dumps({'web_port':0,'llm_port':0,'kiwix_port':0}))
+            (root/'original').write_text('old')
+            (root/'new').write_text('new')
+            tx = recovery.Transaction(root, 'app')
+            tx.apply({'original':root/'new'})
+            arguments = ['--undo', tx.id, '--yes', '--root', str(root)]
+            if os.name == 'nt':
+                command = 'cmd.exe /d /s /c ""' + str(root/'run.bat') + '" ' + subprocess.list2cmdline(arguments) + '"'
+            else:
+                launcher = 'run.command' if sys.platform == 'darwin' else 'run.sh'
+                command = ['sh', str(root/launcher), *arguments]
+            result = subprocess.run(command, cwd=temp, stdin=subprocess.DEVNULL,
+                                    capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+            self.assertEqual((root/'original').read_text(),'old')
+            self.assertIn('Previous version restored',result.stdout)

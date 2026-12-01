@@ -18,6 +18,7 @@ from pathlib import Path, PurePosixPath
 
 from .config import platform_key
 from .updates import _read
+from .upgrade_output import progress, run_logged, current_log
 
 
 def _path(root, relative):
@@ -51,7 +52,9 @@ def _download(candidate, stage):
     if not name:
         raise ValueError('Missing artifact filename')
     path = stage / name
+    progress('Downloading…')
     download(url,str(path),expected_size=size,sha256=sha)
+    progress('Checking download…')
     if not path.is_file() or path.stat().st_size!=size or _hash(path)!=sha.lower():
         raise ValueError('Downloaded artifact integrity check failed')
     return path
@@ -100,6 +103,7 @@ def _extract(archive, destination, materialize_links=False):
             _materialize_tar(archive, sanitized)
             return _extract(sanitized, destination)
     from .downloads import extract
+    progress('Unpacking the download…')
     extract(str(archive), str(destination), allow_links=False)
 
 
@@ -109,11 +113,12 @@ def _binary(folder, name):
 
 
 def verify_runtime(folder, executable='llama-server', backend=None):
+    progress('Checking that the updated program runs…')
     from .launcher import _env_for
     binary = _binary(Path(folder),executable)
     if binary is None:
         raise ValueError('Required runtime executable is absent: '+executable)
-    subprocess.run([str(binary),'--version'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True,timeout=30,env=_env_for(str(binary),backend))
+    run_logged([str(binary),'--version'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True,timeout=30,env=_env_for(str(binary),backend))
     return binary
 
 
@@ -127,10 +132,12 @@ def verify_model(root, model, runtime=None, backend=None):
     binary = _binary(folder,'llama-cli')
     if binary is None:
         raise ValueError('Model-load verification needs a managed llama-cli; install a compatible runtime first')
-    command=[str(binary),'-m',str(model),'-n','1','-p','Hello','-c','512','--no-warmup']
+    command=[str(binary),'-m',str(model),'-n','1','-p','Hello','-c','512','--no-warmup',
+             '--single-turn','--simple-io']
     if backend in ('cuda','vulkan','metal'):
         command += ['--n-gpu-layers','auto','--fit','on']
-    subprocess.run(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True,timeout=120,env=_env_for(str(binary),backend))
+    progress('Testing with your installed model… This may take up to two minutes.')
+    run_logged(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True,timeout=120,env=_env_for(str(binary),backend))
 
 
 def _active_model(root):
@@ -330,6 +337,7 @@ def upgrade(root, record, allow_unverified=False):
             elif component=='kiwix-tools':
                 from .upgrade_tools import verify_tool
                 verify_tool(root,component,_path(root,destination),candidate)
+        progress('Saving the previous version and installing the update…')
         return transaction.apply(changes,verify=verify)
 
 
@@ -339,10 +347,10 @@ def verify_python(folder,candidate,app_root=None):
     if not executable.is_file() or not version:
         raise ValueError('Python executable or version identity is missing')
     script="import sys,ssl,sqlite3,importlib; assert '.'.join(map(str,sys.version_info[:2])) == " + repr(version[1]) + "; ssl.create_default_context(); sqlite3.connect(':memory:').execute('select 1'); importlib.import_module('json')"
-    subprocess.run([str(executable),'-I','-B','-c',script],stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True,timeout=30)
+    run_logged([str(executable),'-I','-B','-c',script],stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True,timeout=30)
     if app_root is not None and (Path(app_root)/'emergency.py').is_file():
         probe = "import runpy,sys; root=sys.argv[1]; sys.path.insert(0,root); p=root+'/emergency.py'; sys.argv=[p,'--help']; runpy.run_path(p,init_globals={'_UPGRADE_BOOTSTRAP':True},run_name='__main__')"
-        subprocess.run([str(executable),'-I','-B','-c',probe,str(app_root)],cwd=str(app_root),
+        run_logged([str(executable),'-I','-B','-c',probe,str(app_root)],cwd=str(app_root),
                        stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True,timeout=30)
 
 
@@ -384,7 +392,7 @@ def verify_document(folder,candidate):
         if not _path(Path(folder),name).is_file():
             raise ValueError('Document tools distribution is incomplete: '+name)
     for name in (candidate['binary'],candidate['pdfinfo']):
-        result=subprocess.run([str(_path(Path(folder),name)),'-v'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=False,timeout=30)
+        result=run_logged([str(_path(Path(folder),name)),'-v'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=False,timeout=30)
         output=(result.stdout+result.stderr).decode('utf-8',errors='replace')
         expected=Path(name).stem+' version '+candidate['version']
         if result.returncode not in (0,99) or not re.search(re.escape(expected)+r'(?:\s|$)',output):
@@ -452,9 +460,9 @@ def verify_zim(root,archive,timeout=20,runtime=None,_address='127.0.0.1'):
         port=reserved.getsockname()[1]
     base='http://127.0.0.1:'+str(port)
     deadline=time.monotonic()+timeout
-    with tempfile.TemporaryFile() as diagnostics:
+    with tempfile.TemporaryFile() as diagnostics, tempfile.TemporaryFile() as output:
         process=subprocess.Popen([str(binary),'--address',_address,'--port',str(port),str(archive)],
-                                 stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=diagnostics,env=_env_for(str(binary)))
+                                 stdin=subprocess.DEVNULL,stdout=output,stderr=diagnostics,env=_env_for(str(binary)))
         try:
             while time.monotonic()<deadline:
                 if process.poll() is not None:
@@ -482,3 +490,8 @@ def verify_zim(root,archive,timeout=20,runtime=None,_address='127.0.0.1'):
             except subprocess.TimeoutExpired:
                 process.kill()
                 process.wait(timeout=5)
+            if current_log():
+                diagnostics.seek(0)
+                current_log().write(diagnostics.read().decode('utf-8', errors='replace'))
+                output.seek(0)
+                current_log().write(output.read().decode('utf-8', errors='replace'))

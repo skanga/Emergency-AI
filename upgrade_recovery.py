@@ -432,12 +432,119 @@ def ensure_stopped(root):
             pass
 
 
+def _undo_label(data):
+    names = {'app': 'Emergency AI application', 'llama': 'AI engine', 'model': 'AI model',
+             'python': 'Application runtime', 'kiwix-tools': 'Offline library reader',
+             'document-tools': 'Document reader', 'kiwix-data': 'Knowledge library'}
+    name = names.get(data.get('component'), 'Saved update')
+    if data.get('component') == 'llama':
+        paths = ' '.join(item['path'] for item in data.get('files', []))
+        fallback = 'processor / built-in graphics' if 'runtime/llama.cpp/macos-' in paths else 'processor'
+        backend = next((label for token, label in (('-cuda', 'NVIDIA graphics'),
+                       ('-vulkan', 'graphics (Vulkan)'), ('-metal', 'Apple graphics')) if token in paths), fallback)
+        name += ' — ' + backend
+    return name
+
+
+def undo_menu(argv, root):
+    """Offline numbered recovery, independent of application imports."""
+    from datetime import datetime, timezone
+    import subprocess
+    import traceback
+    parser = argparse.ArgumentParser(description='Undo an update using a saved previous version.')
+    parser.add_argument('transaction_id', nargs='?')
+    parser.add_argument('--root', default=str(root))
+    parser.add_argument('--yes', action='store_true')
+    args = parser.parse_args(argv)
+    root = Path(args.root).expanduser().resolve()
+    if (not args.transaction_id and args.yes) or (not sys.stdin.isatty() and not (args.transaction_id and args.yes)):
+        print('For automatic undo, provide an update ID and --yes. Otherwise use the interactive menu.')
+        return 1
+    log_path = None
+    log_created = False
+    try:
+        if not root.is_dir():
+            raise ValueError('Installation folder does not exist')
+        log_path = safe_path(root, 'runtime/upgrade-logs/undo-' + uuid.uuid4().hex + '.log')
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        with log_path.open('x', encoding='utf-8') as log, maintenance_lock(root):
+            log_created = True
+            try:
+                folder = safe_path(root, 'runtime/upgrades', internal=True)
+                choices = []
+                for path in folder.glob('*/journal.json'):
+                    path = safe_path(root, path.relative_to(root).as_posix(), internal=True)
+                    data = json.loads(path.read_text(encoding='utf-8'))
+                    if data.get('state') in ('committed', 'activating', 'checking', 'rolling_back', 'recovery_failed'):
+                        if not re.fullmatch('[a-f0-9]{32}', path.parent.name):
+                            continue
+                        choices.append((path.stat().st_mtime, path.parent.name, data))
+                choices.sort(reverse=True, key=lambda item:item[0])
+                print(json.dumps(choices, indent=2), file=log)
+                if args.transaction_id:
+                    selected = next((item for item in choices if item[1] == args.transaction_id), None)
+                    if selected is None:
+                        raise ValueError('No restorable backup matches that update ID')
+                else:
+                    if not choices:
+                        print('No saved updates are available to undo.')
+                        return 0
+                    print('Undo an update — newest backups first:')
+                    for index, (changed, identity, data) in enumerate(choices, 1):
+                        date = datetime.fromtimestamp(changed, timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
+                        status = ' — recovery needed' if data['state'] != 'committed' else ''
+                        print('  %s. %s (backup last updated %s)%s' % (index, _undo_label(data), date, status))
+                    print('Undo newer updates first. Changed files or missing backups will stop recovery.')
+                    while True:
+                        value = input('Choose a number, or Enter to exit: ').strip()
+                        if not value:
+                            return 0
+                        if value.isascii() and value.isdigit() and 1 <= int(value) <= len(choices):
+                            selected = choices[int(value)-1]
+                            break
+                        print('Choose one of the displayed numbers.')
+                if not args.yes and input('Restore the previous version of %s? [y/N] ' % _undo_label(selected[2])).strip().lower() not in ('y','yes'):
+                    print('No changes made.')
+                    return 0
+                ensure_stopped(root)
+                print('Restoring the previous version…')
+                print('Recovery command: ' + recovery_command(root, selected[1]), file=log, flush=True)
+                rollback(root, selected[1])
+                if pending(root):
+                    print('Previous version restored. Other updates still need recovery; run --undo again before starting.')
+                else:
+                    print('Previous version restored. You can start Emergency AI again.')
+                print('Restored ' + selected[1], file=log)
+                return 0
+            except BaseException as error:
+                traceback.print_exc(file=log)
+                for detail in (getattr(error, 'stdout', None), getattr(error, 'stderr', None)):
+                    if isinstance(detail, bytes):
+                        detail = detail.decode('utf-8', errors='replace')
+                    if isinstance(detail, str):
+                        print(detail, file=log)
+                raise
+    except (EOFError, KeyboardInterrupt):
+        print('Undo cancelled. If recovery was interrupted, run --undo again before starting.')
+        return 1
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+        print('Could not restore the previous version. Stop the app and check the saved log before retrying.')
+        if not log_created:
+            print('The diagnostic log could not be created. Check folder permissions and free space.')
+        return 1
+    finally:
+        if log_created:
+            print('Details saved to: ' + str(log_path))
+
+
 def launch(argv, root=None):
     """Take the installation lock before importing any application modules."""
     import runpy
     root = Path(root or Path(__file__).resolve().parent)
     argv = list(argv)
     command = argv[0] if argv else ''
+    if command in ('--undo', 'undo'):
+        return undo_menu(argv[1:], root)
     if command in ('--rollback', 'rollback'):
         parser = argparse.ArgumentParser(description='Offline transaction recovery')
         parser.add_argument('transaction_id')

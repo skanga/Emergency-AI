@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+from .upgrade_output import run_logged, progress
 import sys
 import tarfile
 import tempfile
@@ -48,10 +49,11 @@ def verify_source(root):
 
 
 def health(root):
+    progress('Checking that the application starts…')
     # Parent owns the exclusive maintenance lease; this bounded child is its probe.
     probe = "import runpy,sys; p=sys.argv[1]; sys.argv=[p,'--help']; runpy.run_path(p, init_globals={'_UPGRADE_BOOTSTRAP':True}, run_name='__main__')"
-    subprocess.run([sys.executable, '-B', '-c', probe, str(Path(root) / 'emergency.py')],
-                   cwd=str(root), check=True, stdout=subprocess.DEVNULL,
+    run_logged([sys.executable, '-B', '-c', probe, str(Path(root) / 'emergency.py')],
+                   cwd=str(root), check=True, stdout=subprocess.PIPE,
                    stderr=subprocess.PIPE, timeout=30)
 
 
@@ -93,8 +95,8 @@ def apply_standalone(root, fresh, commit, baseline=None, verify=None, preserved_
 
 
 def git(root, *args):
-    return subprocess.check_output(['git', '-C', str(root)] + list(args), text=True,
-                                   stderr=subprocess.STDOUT, timeout=120).strip()
+    return run_logged(['git', '-C', str(root)] + list(args), text=True,
+                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=True, timeout=120).stdout.strip()
 
 
 def apply_git(root, commit, verify=None):
