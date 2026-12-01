@@ -45,10 +45,20 @@ class UpgradePolishTests(unittest.TestCase):
 
     def test_elapsed_reporter_stops_after_real_child_timeout(self):
         out = io.StringIO()
-        with contextlib.redirect_stdout(out), upgrade_output.UpgradeLog(self.root):
-            with self.assertRaises(subprocess.TimeoutExpired):
-                with upgrade_output.model_test_progress('Checking test', interval=.02):
-                    upgrade_output.run_logged([sys.executable, '-c', 'import time; time.sleep(30)'], timeout=.1)
+        reported = threading.Event()
+        with contextlib.redirect_stdout(out), upgrade_output.UpgradeLog(self.root) as log:
+            say = log.say
+
+            def record(message):
+                say(message)
+                if 'Still testing' in message:
+                    reported.set()
+
+            with patch.object(log, 'say', side_effect=record):
+                with self.assertRaises(subprocess.TimeoutExpired):
+                    with upgrade_output.model_test_progress('Checking test', interval=.02):
+                        self.assertTrue(reported.wait(5), 'Progress reporter did not run')
+                        upgrade_output.run_logged([sys.executable, '-c', 'import time; time.sleep(30)'], timeout=.1)
             after = out.getvalue()
         self.assertIn('Still testing', after)
         self.assertIn('Test stopped after', after)
