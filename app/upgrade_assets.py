@@ -219,6 +219,17 @@ def _runtime_changes(root, installed, candidate, stage, component):
     return changes
 
 
+def ensure_external_python(root, installed):
+    """Reject replacing the interpreter executing this process before mutation."""
+    destination=_path(root,installed.get('path',''))
+    try:
+        Path(sys.executable).resolve().relative_to(destination.resolve())
+    except ValueError:
+        pass
+    else:
+        raise ValueError('Use a separate system Python: python3 emergency.py upgrade --component python --yes; the running bundled interpreter cannot replace itself')
+
+
 def upgrade(root, record, allow_unverified=False):
     """Caller holds maintenance lock and has stopped affected managed services."""
     root=Path(root).absolute()
@@ -228,13 +239,7 @@ def upgrade(root, record, allow_unverified=False):
     if record.get('status')!='available' or not installed or not candidate:
         raise ValueError('An available, identified managed asset is required')
     if component=='python':
-        destination=_path(root,installed.get('path',''))
-        try:
-            Path(sys.executable).resolve().relative_to(destination.resolve())
-        except ValueError:
-            pass
-        else:
-            raise ValueError('Use a separate system Python: python3 emergency.py upgrade --component python --yes; the running bundled interpreter cannot replace itself')
+        ensure_external_python(root, installed)
     if component not in ('model','llama','kiwix-tools','document-tools','kiwix-data','python'):
         raise ValueError('Unsupported managed asset component')
     if component in ('kiwix-tools','document-tools'):

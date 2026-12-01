@@ -10,6 +10,8 @@ On Linux/macOS use `./run.sh`; on Windows replace it with `.\run.bat`. Direct Py
 ./run.sh --check-updates
 ./run.sh --check-updates --json
 ./run.sh --upgrade
+./run.sh --upgrade --all
+./run.sh --upgrade --all --yes
 ./run.sh --upgrade --component app
 ./run.sh --upgrade --component model
 ./run.sh --upgrade --component llama
@@ -34,7 +36,43 @@ Use `./run.sh --no-update-check` to skip a startup check. To disable it persiste
 
 The report distinguishes **current**, **available**, **unknown**, **unavailable**, **blocked**, and **manual**. “Current” compares recorded versions; it is not a full disk-integrity or clinical-quality assessment. An offline provider is never reported as current. A custom component is never replaced merely because its filename resembles a known download.
 
-The upgrade command shows the offered identities and download sizes before confirmation. Stop the app and its local engines before applying changes. It does not terminate processes. Automated use requires explicit selection and approval, for example `--upgrade --component app --yes`. Do app/Python updates separately; after either changes, restart the command before selecting other components. No implicit update-all is performed.
+When updates are available, startup shows numbered groups instead of every unchanged component. For example:
+
+```text
+Updates available:
+  1. App  d22579a -> 17bccdc; 1 download size unknown
+  2. llama.cpp  b12719 -> b12870; 292.6 MB
+     CPU, CUDA, Vulkan
+Other inventory: 13 current; 2 manual.
+
+Enter  Start now
+A      Update all available, then start
+1,2    Update selected items, then start
+D      Show full update details
+Choice [Enter]:
+```
+
+Use **A**, then **Y** at confirmation, to apply all automatically available updates. Enter starts immediately. Numbers such as `1,2` or `1 2` select groups; exact component names such as `app,llama` still work. A llama group includes every installed backend with an available update; a Kiwix-data group includes every eligible archive. Current or manual peers are left unchanged. **D** shows the full report and returns to the same menu without another online check. Invalid input prompts again. Enter, **Q**, or end-of-input skips updates.
+
+Standalone `./run.sh --upgrade` uses the same selection menu, with different exit labels:
+
+```text
+Enter  Exit without updates
+A      Update all available, then exit
+1,2    Update selected items, then exit
+D      Show full update details
+Choice [Enter]:
+```
+
+When nothing is available, the command prints a compact status summary and exits. Use `--check-updates` for full reasons. Unknown, unavailable, blocked and manual records are not treated as current.
+
+The preview lists exact identities and selected backends/archives, deferred peers, download totals, and backup information before one confirmation. Totals use decimal MB/GB and include CUDA companion packages; unknown sizes are stated separately. They are not estimates of all required disk space. Stop the app and its local engines before applying changes. The updater does not terminate processes.
+
+`--upgrade --all` selects only available updates and still asks for confirmation. Automated use requires explicit selection and approval: `--upgrade --all --yes` or repeated `--component` flags with `--yes`. `--all` cannot be combined with `--component` or legacy `--baseline`. Manual updates, adoption and legacy migration remain separate procedures. Updates are never applied simply because the startup check found them.
+
+Selected assets/tools/data run first, eligible Python runtimes next, and the app last. Python can update only when the command runs under an interpreter outside every selected Python installation; the whole selection is checked before any update begins. The launcher's bundled interpreter therefore remains manual: use the separate system-Python procedure below. After an app update, startup launches a fresh process; standalone maintenance exits. New candidates offered by the updated app/catalog wait for the next check.
+
+If a later update fails, the output identifies completed, failed and not-attempted rows. Earlier completed transactions remain applied, with their own rollback commands. A cleanly rolled-back failure can still allow ordinary startup; an interrupted transaction requiring recovery blocks it.
 
 Each available artifact is a separate transaction. Model/runtime checks use the currently installed counterpart; jointly incompatible changes need a manual staged migration. Selecting several categories does not create one atomic group. Unknown/custom artifacts are listed as unchanged while verified peers can update. Temporary-space checks run during staging/activation; the displayed download size is not the full space requirement.
 

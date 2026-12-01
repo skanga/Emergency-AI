@@ -157,5 +157,136 @@ class UpgradeCliTests(unittest.TestCase):
         self.assertEqual(apply.call_count, 1)
 
 
+class UpgradeSelectionTests(unittest.TestCase):
+    setUp = UpgradeCliTests.setUp
+    api = UpgradeCliTests.api
+    report = UpgradeCliTests.report
+    def mixed_report(self):
+        from tests.test_upgrade_menu import row
+        report = self.report()
+        report['components'] += [row(backend=b) for b in ('cpu', 'cuda', 'vulkan')]
+        report['components'] += [row('drivers', 'manual'), row('model', 'current'), row('kiwix-data', 'unknown')]
+        return report
+
+    def test_all_noninteractive_only_available_app_last(self):
+        api = self.api()
+        with patch.object(api, 'check', return_value=self.mixed_report()) as check, patch.object(api, 'apply_record', return_value='id') as apply, patch.object(api, 'ensure_stopped'), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(api.main(['--upgrade', '--all', '--yes'], root=self.root), 0)
+        self.assertEqual([c.args[1]['component'] for c in apply.call_args_list], ['llama', 'llama', 'llama', 'app'])
+        check.assert_called_once_with(self.root, timeout=30, components=None)
+
+    def test_all_without_available_is_truthful_noop_without_prompt(self):
+        api = self.api()
+        from tests.test_upgrade_menu import row
+        report = {'components': [row('model', 'current'), row('python', 'manual'), row('drivers', 'unavailable')]}
+        output = io.StringIO()
+        with patch.object(api, 'check', return_value=report), patch.object(api, 'apply_record') as apply, patch('builtins.input') as prompt, contextlib.redirect_stdout(output):
+            self.assertEqual(api.main(['upgrade', '--all', '--yes'], root=self.root), 0)
+        apply.assert_not_called()
+        prompt.assert_not_called()
+        self.assertEqual(output.getvalue().count('Other inventory:'), 1)
+        self.assertIn('manual', output.getvalue())
+        self.assertIn('unavailable', output.getvalue())
+
+    def test_invalid_automation_rejected_before_discovery(self):
+        api = self.api()
+        for argv in (['--all'], ['--yes'], ['--component', 'app'], ['--all', '--baseline', 'a'*40]):
+            with self.subTest(argv=argv), patch('sys.stdin.isatty', return_value=False), patch.object(api, 'check') as check, contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(api.main(['upgrade', *argv], root=self.root), 1)
+                check.assert_not_called()
+        with patch.object(api, 'check') as check, contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            api.main(['upgrade', '--all', '--component', 'app'], root=self.root)
+        check.assert_not_called()
+
+    def test_menu_details_invalid_and_selection_use_one_check_and_confirmation(self):
+        api = self.api()
+        with patch('sys.stdin.isatty', return_value=True), patch('builtins.input', side_effect=['D', '99', '2', 'y']) as prompt, patch.object(api, 'check', return_value=self.mixed_report()) as check, patch.object(api, 'apply_record', return_value='id') as apply, patch.object(api, 'ensure_stopped'), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(api.main(['upgrade'], root=self.root), 0)
+        self.assertEqual(prompt.call_count, 4)
+        check.assert_called_once()
+        self.assertEqual([c.args[1]['component'] for c in apply.call_args_list], ['llama']*3)
+
+    def test_startup_all_numbers_and_legacy_selection(self):
+        api = self.api()
+        for choice in ('A', '1,2', 'app,llama'):
+            with self.subTest(choice=choice), tempfile.TemporaryDirectory() as root, patch('sys.stdin.isatty', return_value=True), patch('builtins.input', side_effect=[choice, 'y']) as prompt, patch.object(api, 'check', return_value=self.mixed_report()) as check, patch.object(api, 'apply_record', return_value='id') as apply, patch.object(api, 'ensure_stopped'), contextlib.redirect_stdout(io.StringIO()):
+                self.assertTrue(api.startup(Path(root), {}))
+                self.assertEqual([c.args[1]['component'] for c in apply.call_args_list], ['llama']*3 + ['app'])
+                self.assertEqual(prompt.call_count, 2)
+                check.assert_called_once_with(Path(root), timeout=5)
+
+    def test_decline_and_eof_never_apply(self):
+        api = self.api()
+        for inputs in ([''], [EOFError()], ['A', 'n'], ['A', EOFError()]):
+            with self.subTest(inputs=inputs), patch('sys.stdin.isatty', return_value=True), patch('builtins.input', side_effect=inputs), patch.object(api, 'check', return_value=self.mixed_report()), patch.object(api, 'apply_record') as apply, contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(api.main(['upgrade'], root=self.root), 0)
+                apply.assert_not_called()
+
+    def test_python_preflight_prevents_every_apply_when_interpreter_is_inside(self):
+        api = self.api()
+        from tests.test_upgrade_menu import row
+        result = {'components': [row('model'), row('python'), self.report()['components'][0]]}
+        result['components'][1]['installed']['path'] = 'runtime/python'
+        with patch.object(sys, 'executable', str(self.root / 'runtime/python/bin/python')), patch.object(api, 'apply_record') as apply, contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(ValueError, 'running bundled interpreter'):
+            api.perform(self.root, result, ['model', 'python', 'app'], yes=True)
+        apply.assert_not_called()
+
+    def test_external_python_runs_before_app_and_after_assets(self):
+        api = self.api()
+        from tests.test_upgrade_menu import row
+        result = {'components': [self.report()['components'][0], row('python'), row('model')]}
+        result['components'][1]['installed']['path'] = 'runtime/python'
+        with patch.object(api, 'apply_record', return_value='id') as apply, patch.object(api, 'ensure_stopped'), contextlib.redirect_stdout(io.StringIO()):
+            self.assertTrue(api.perform(self.root, result, ['model', 'python', 'app'], yes=True))
+        self.assertEqual([c.args[1]['component'] for c in apply.call_args_list], ['model', 'python', 'app'])
+
+    def test_partial_failure_reports_completed_failed_and_not_attempted(self):
+        api = self.api()
+        output = io.StringIO()
+        with patch.object(api, 'check', return_value=self.mixed_report()), patch.object(api, 'apply_record', side_effect=['first', ValueError('verification failed')]) as apply, patch.object(api, 'ensure_stopped'), contextlib.redirect_stdout(output), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(api.main(['upgrade', '--all', '--yes'], root=self.root), 1)
+        self.assertEqual(apply.call_count, 2)
+        for text in ('Completed: llama (CPU)', 'Failed: llama (CUDA)', 'Not attempted: llama (Vulkan)', 'Not attempted: app', 'Rollback:'):
+            self.assertIn(text, output.getvalue())
+
+    def test_current_peer_is_disclosed_in_selected_preview(self):
+        api = self.api()
+        from tests.test_upgrade_menu import row
+        report = {'components': [row(backend='cpu'), row(status='current', backend='cuda')]}
+        output = io.StringIO()
+        with patch.object(api, 'apply_record', return_value='id') as apply, patch.object(api, 'ensure_stopped'), contextlib.redirect_stdout(output):
+            self.assertTrue(api.perform(self.root, report, ['llama'], yes=True))
+        self.assertEqual(apply.call_count, 1)
+        self.assertIn('Leaving llama (CUDA)', output.getvalue())
+        self.assertIn('current', output.getvalue())
+
+    def test_current_and_unknown_selection_reports_unknown_without_apply(self):
+        api = self.api()
+        from tests.test_upgrade_menu import row
+        report = {'components': [row('kiwix-data', 'current'), row('kiwix-data', 'unknown')]}
+        report['components'][1]['installed']['path'] = 'zim/custom.zim'
+        output = io.StringIO()
+        with patch.object(api, 'apply_record') as apply, contextlib.redirect_stdout(output):
+            self.assertFalse(api.perform(self.root, report, ['kiwix-data'], yes=True))
+        apply.assert_not_called()
+        self.assertIn('zim/custom.zim', output.getvalue())
+        self.assertIn('unknown', output.getvalue())
+        self.assertNotIn('Selected components are current', output.getvalue())
+
+    def test_pending_blocks_apply_and_clean_startup_failure_can_continue(self):
+        api = self.api()
+        with patch.object(api, 'pending', return_value=['pending-id']), patch.object(api, 'apply_record') as apply, contextlib.redirect_stdout(io.StringIO()), self.assertRaisesRegex(ValueError, 'Recover'):
+            api.perform(self.root, self.mixed_report(), ['app', 'llama'], yes=True)
+        apply.assert_not_called()
+        for is_pending in (False, True):
+            with self.subTest(pending=is_pending), tempfile.TemporaryDirectory() as root, patch('sys.stdin.isatty', return_value=True), patch('builtins.input', side_effect=['A', 'y']), patch.object(api, 'check', return_value=self.mixed_report()), patch.object(api, 'apply_record', side_effect=ValueError('failed')), patch.object(api, 'pending', side_effect=[[], ['id'] if is_pending else []]), patch.object(api, 'ensure_stopped'), contextlib.redirect_stdout(io.StringIO()):
+                # The initial pending check is followed by the startup recovery check after failure.
+                if is_pending:
+                    with self.assertRaisesRegex(RuntimeError, 'recovery'):
+                        api.startup(Path(root), {})
+                else:
+                    self.assertFalse(api.startup(Path(root), {}))
+
+
 if __name__ == '__main__':
     unittest.main()

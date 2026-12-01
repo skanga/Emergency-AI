@@ -9,7 +9,7 @@ import time
 from .updates import check
 from upgrade_recovery import atomic_json, ensure_stopped, maintenance_lock, pending, recovery_command, rollback, safe_path
 
-COMPONENTS = ('app', 'model', 'llama', 'python', 'kiwix-tools', 'document-tools', 'kiwix-data', 'drivers')
+from .upgrade_menu import COMPONENTS, choose_components, groups, label, show, show_preview, show_summary, show_unchanged
 ALIASES = {'--upgrade': 'upgrade', '--check-updates': 'check-updates', '--rollback': 'rollback', '--adopt': 'adopt', '--plan-migration': 'plan-migration', '--apply-migration': 'apply-migration'}
 
 
@@ -20,21 +20,6 @@ def _settings(root):
         if path.exists():
             settings.update(json.loads(path.read_text(encoding='utf-8')))
     return settings
-
-
-def show(report):
-    print('Update check: ' + report.get('checked_at', 'unknown time'))
-    for row in report['components']:
-        old = row.get('installed') or {}
-        new = row.get('candidate') or {}
-        installed = old.get('commit') or old.get('revision') or old.get('tag') or old.get('file') or old.get('version') or old.get('asset') or 'unknown'
-        candidate = new.get('identity') or 'unknown'
-        size = ('; download %s bytes' % new['size']) if new.get('size') and row['status']=='available' else ''
-        label = row['component']
-        if old.get('platform'):
-            label += ' [' + old['platform'] + ('/' + old['backend'] if old.get('backend') else '') + ']'
-        print('  %s: %s — %s -> %s%s' % (label, row['status'], installed, candidate, size))
-        print('    ' + row['reason'])
 
 
 def apply_record(root, record, baseline=None):
@@ -50,55 +35,65 @@ def _selected(report, components, baseline):
     found = {r['component'] for r in rows}
     if found != set(components):
         raise ValueError('No inventory for: ' + ', '.join(set(components) - found))
-    candidates, skipped = [], []
+    candidates = []
     for row in rows:
         if row['status'] == 'current':
             continue
         adopting = baseline and row['component'] == 'app' and (row.get('candidate') or {}).get('kind') == 'standalone'
         if row['status'] != 'available' and not adopting:
-            skipped.append(row)
             continue
         candidates.append(row)
     for component in components:
         component_rows = [r for r in rows if r['component'] == component]
         if not any(r in candidates or r['status'] == 'current' for r in component_rows):
             raise ValueError('%s cannot be upgraded automatically: %s' % (component, component_rows[0]['reason']))
-    for row in skipped:
-        print('Leaving %s unchanged (%s): %s' % (row['component'], (row.get('installed') or {}).get('path', 'unknown'), row['reason']))
     return candidates
 
 
 def perform(root, report, components, yes=False, baseline=None):
     rows = _selected(report, components, baseline)
+    skipped = [row for row in report['components'] if row['component'] in components
+               and row not in rows]
     if not rows:
-        print('Selected components are current.')
+        print('No available updates in the selection.')
+        show_unchanged(skipped)
         return False
-    labels = []
+    priority = {'python': 1, 'app': 2}
+    rows = sorted(rows, key=lambda row: priority.get(row['component'], 0))
+    # Preflight the entire selection before any transaction, including stale reports.
+    from .upgrade_assets import ensure_external_python
     for row in rows:
-        label = row['component']
-        backend = (row.get('installed') or {}).get('backend')
-        if label == 'llama' and backend:
-            label += ' (' + ('Vulkan' if backend == 'vulkan' else backend.upper()) + ')'
-        labels.append(label)
-    print('Selected: ' + ', '.join(labels))
-    print('Previous files will be retained under runtime/upgrades. Advice quality evaluation: not run.')
+        if row['component'] == 'python':
+            ensure_external_python(root, row.get('installed') or {})
+    show_preview(rows, skipped)
     if not yes:
         if not sys.stdin.isatty():
-            raise ValueError('Noninteractive upgrades require explicit --component and --yes')
-        if input('Download, verify and apply these updates? [y/N] ').strip().lower() not in ('y', 'yes'):
+            raise ValueError('Noninteractive upgrades require explicit --component or --all, and --yes')
+        try:
+            approved = input('Download, verify and apply these updates? [y/N] ').strip().lower() in ('y', 'yes')
+        except EOFError:
+            approved = False
+        if not approved:
             print('No changes made.')
             return False
     with maintenance_lock(root, reuse=True):
         if pending(root):
             raise ValueError('Recover the interrupted transaction before upgrading: ' + ', '.join(pending(root)))
         ensure_stopped(root)
-        for row in rows:
-            transaction = apply_record(root, row, baseline)
-            print('%s updated. Rollback: %s' % (row['component'], recovery_command(root, transaction)))
-            # Do not run old imported modules against a newly replaced application.
-            if row['component'] in ('app', 'python') and row is not rows[-1]:
-                print('Restart the upgrade command to recheck remaining components using the new application.')
-                break
+        completed = []
+        for index, row in enumerate(rows):
+            try:
+                transaction = apply_record(root, row, baseline)
+            except (OSError, ValueError, RuntimeError, subprocess.SubprocessError, KeyboardInterrupt):
+                for done in completed:
+                    print('Completed: ' + label(done))
+                print('Failed: ' + label(row))
+                for remaining in rows[index + 1:]:
+                    print('Not attempted: ' + label(remaining))
+                raise
+            completed.append(row)
+            print('%s updated. Rollback: %s' % (label(row), recovery_command(root, transaction)))
+            # App is last: no further application imports, checks or installs.
     return True
 
 
@@ -116,7 +111,9 @@ def main(argv=None, root=None):
     p.add_argument('--timeout', type=float, default=30)
     p = sub.add_parser('upgrade', help='select, stage, verify and back up component updates')
     p.add_argument('--root', help='explicit target installation, including an older standalone kit')
-    p.add_argument('--component', choices=COMPONENTS, action='append')
+    selection = p.add_mutually_exclusive_group()
+    selection.add_argument('--component', choices=COMPONENTS, action='append')
+    selection.add_argument('--all', action='store_true', dest='all_available', help='select all automatically available updates')
     p.add_argument('--yes', action='store_true')
     p.add_argument('--baseline', help='immutable original app commit for legacy standalone baseline verification')
     p = sub.add_parser('rollback', help='offline restoration of a retained transaction')
@@ -157,26 +154,34 @@ def main(argv=None, root=None):
                 rollback(root, args.transaction_id)
             print('Restored ' + args.transaction_id)
             return 0
-        if args.command == 'upgrade' and not args.component and (args.yes or not sys.stdin.isatty()):
-            raise ValueError('Select components explicitly with --component; no implicit update-all')
+        if args.command == 'upgrade':
+            if args.all_available and args.baseline:
+                raise ValueError('--all cannot be combined with --baseline; select app explicitly')
+            if not args.component and not args.all_available and (args.yes or not sys.stdin.isatty()):
+                raise ValueError('Select components explicitly with --component or --all')
+            if not sys.stdin.isatty() and not args.yes:
+                raise ValueError('Noninteractive upgrades require explicit --component or --all, and --yes')
         with maintenance_lock(root, shared=True, reuse=True):
             result = check(root, timeout=args.timeout if args.command == 'check-updates' else 30,
                            components=args.component if args.command == 'upgrade' else None)
-        if getattr(args, 'json', False):
-            print(json.dumps(result, indent=2))
-        else:
-            show(result)
         if args.command == 'check-updates':
+            if args.json:
+                print(json.dumps(result, indent=2))
+            else:
+                show(result)
             return 0
-        components = args.component
-        if components is None:
-            answer = input('Components to upgrade, comma-separated (Enter to exit): ').strip()
-            if not answer:
-                return 0
-            components = [c.strip() for c in answer.split(',')]
-            if any(c not in COMPONENTS for c in components):
-                raise ValueError('Unknown component selection')
-        perform(root, result, components, yes=args.yes, baseline=args.baseline)
+        if args.component:
+            components = list(dict.fromkeys(args.component))
+        elif args.all_available:
+            components = [name for name, _ in groups(result)]
+            if components:
+                show_summary(result)
+            else:
+                choose_components(result)
+        else:
+            components = choose_components(result)
+        if components:
+            perform(root, result, components, yes=args.yes, baseline=args.baseline)
         return 0
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
         print('Upgrade stopped: ' + str(exc), file=sys.stderr)
@@ -197,15 +202,8 @@ def startup(root, settings):
         print('Checking for updates (up to 5 seconds; offline startup remains available)...')
         result = check(root, timeout=5)
         atomic_json(cache, result)
-        available = [r for r in result['components'] if r['status'] == 'available']
-        if not available:
-            print('No available updates found. Unavailable/unknown components are not confirmed current.')
-            return False
-        show(result)
-        answer = input('Start now [Enter], or type component names to upgrade: ').strip()
-        if not answer:
-            return False
-        return perform(root, result, [c.strip() for c in answer.split(',')])
+        components = choose_components(result, startup=True)
+        return perform(root, result, components) if components else False
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError, EOFError) as exc:
         print('Update check/upgrade skipped: %s' % exc)
         if pending(root):

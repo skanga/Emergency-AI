@@ -122,5 +122,55 @@ class UpgradeBootstrapTests(unittest.TestCase):
         self.assertNotIn(str(root.resolve()), recovery._HELD_LOCKS)
 
 
+    def test_all_selection_applies_backends_then_app_and_hands_off_once(self):
+        from app import upgrade_cli
+        from tests.test_upgrade_menu import row
+        report = {'components': [row('app')] + [row(backend=b) for b in ('cpu', 'cuda', 'vulkan')]}
+        root = self.root / 'kit with spaces'
+        root.mkdir()
+        arguments = ['start', '--port', '8123', '--no-browser']
+        with patch('sys.stdin.isatty', return_value=True), patch('sys.stdout.isatty', return_value=True), \
+                patch('builtins.input', side_effect=['A', 'y']), \
+                patch.object(upgrade_cli, 'check', return_value=report) as check, \
+                patch.object(upgrade_cli, 'apply_record', return_value='id') as apply, \
+                patch.object(upgrade_cli, 'ensure_stopped'), \
+                patch.object(recovery.os, 'execv', side_effect=SystemExit(23)) as execute:
+            with self.assertRaises(SystemExit):
+                recovery.launch(arguments, root=root)
+        self.assertEqual([call.args[1]['component'] for call in apply.call_args_list], ['llama']*3 + ['app'])
+        check.assert_called_once()
+        execute.assert_called_once()
+        command = [sys.executable, str(root / 'emergency.py'), *arguments, '--no-update-check']
+        if sys.platform == 'win32':
+            command = [subprocess.list2cmdline([argument]) for argument in command]
+        self.assertEqual(execute.call_args.args, (sys.executable, command))
+
+    def test_pending_after_failed_selection_blocks_app_even_after_handoff(self):
+        from app import upgrade_cli
+        from tests.test_upgrade_menu import row
+
+        (self.root / 'emergency.py').write_text('raise AssertionError("Pending application must not execute")\n')
+
+        def interrupted_apply(root, record, baseline):
+            transaction = recovery.Transaction(root, record['component'])
+            transaction.data['state'] = 'activating'
+            transaction.save()
+            raise ValueError('activation interrupted')
+
+        with patch('sys.stdin.isatty', return_value=True), patch('sys.stdout.isatty', return_value=True), \
+                patch('builtins.input', side_effect=['A', 'y']), \
+                patch.object(upgrade_cli, 'check', return_value={'components': [row()]}), \
+                patch.object(upgrade_cli, 'apply_record', side_effect=interrupted_apply), \
+                patch.object(upgrade_cli, 'ensure_stopped'), \
+                patch.object(recovery.os, 'execv') as execute:
+            self.assertEqual(recovery.launch(['start'], root=self.root), 1)
+        execute.assert_called_once()
+        # A real exec enters the noninteractive recovery guard in the new process.
+        result = self.run_bootstrap('start', '--no-update-check')
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('Recover interrupted', result.stdout)
+        self.assertNotIn('AssertionError', result.stderr)
+
+
 if __name__ == '__main__':
     unittest.main()

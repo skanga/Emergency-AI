@@ -89,6 +89,8 @@ Os downloads podem demorar bastante. Mantenha a janela do instalador aberta até
 
 Após a instalação, abra o inicializador na pasta do Emergency-AI. Use o mesmo inicializador nas próximas vezes; não é necessário instalar novamente.
 
+Para manter uma instalação existente, use `./run.sh --check-updates` e `./run.sh --upgrade` (Windows: `.\run.bat`). Na abertura interativa, **Enter** inicia o aplicativo, **A** seleciona todas as atualizações disponíveis, os números selecionam grupos e **D** mostra os detalhes. Confirme antes de aplicar. `--upgrade --all` atualiza sem iniciar o aplicativo; `--upgrade --all --yes` permite automação com aprovação explícita. Componentes manuais ou desconhecidos permanecem inalterados. Veja [atualizações, backups e reversão](docs/upgrades.md).
+
 | Computador | Abrir o aplicativo |
 |---|---|
 | **Windows** | Clique duas vezes em `run.bat`. |
