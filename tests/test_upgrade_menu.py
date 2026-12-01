@@ -23,12 +23,13 @@ class UpgradeMenuTests(unittest.TestCase):
                                 ('2 1', ('select', ['app', 'llama'])),
                                 (' A ', ('select', ['app', 'llama'])),
                                 ('all', ('select', ['app', 'llama'])),
+                                ('R', ('recommended', [])),
                                 ('llama', ('select', ['llama'])),
                                 ('', ('skip', [])), ('Q', ('skip', [])),
                                 ('d', ('details', []))]:
             with self.subTest(value=value):
                 self.assertEqual(parse(value, ['app', 'llama']), expected)
-        for value in ('0', '3', '-1', '1-2', 'A,1', 'drivers', '1,,2', ',1', '1,'):
+        for value in ('0', '3', '-1', '1-2', 'A,1', 'R,1', 'drivers', '1,,2', ',1', '1,'):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 parse(value, ['app', 'llama'])
 
@@ -42,6 +43,36 @@ class UpgradeMenuTests(unittest.TestCase):
         self.assertEqual(len(groups[2][1]), 2)
         self.assertEqual(report, before)
         self.assertEqual(self.api().groups({'components': []}), [])
+
+    def test_recommended_selection_keeps_active_engine_and_cpu_fallback(self):
+        from app import upgrade_assets
+        report = {'components': [row('app'), row(backend='cpu'), row(backend='cuda'),
+                                 row(backend='vulkan'), row('kiwix-data')]}
+        output = io.StringIO()
+        with patch.object(upgrade_assets, '_model_runtime', return_value=(None, 'cuda')) as active, \
+                patch('builtins.input', return_value='R'), contextlib.redirect_stdout(output):
+            selected = self.api().choose_components(report, root='/installation')
+        self.assertEqual(selected, ['app', 'llama:cpu', 'llama:cuda', 'kiwix-data'])
+        active.assert_called_once()
+        self.assertIn('recommended', output.getvalue().lower())
+
+    def test_recommended_selection_uses_cpu_when_gpu_is_unavailable(self):
+        from app import upgrade_assets
+        report = {'components': [row('app'), row(backend='cpu'), row(backend='cuda'),
+                                 row(backend='vulkan')]}
+        with patch.object(upgrade_assets, '_model_runtime', return_value=(None, 'cpu')), \
+                patch('builtins.input', return_value='r'), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(self.api().choose_components(report, root='/installation'),
+                             ['app', 'llama:cpu'])
+
+    def test_recommended_selection_without_matching_engine_returns_to_menu(self):
+        from app import upgrade_assets
+        report = {'components': [row(backend='vulkan')]}
+        output = io.StringIO()
+        with patch.object(upgrade_assets, '_model_runtime', return_value=(None, 'cuda')), \
+                patch('builtins.input', side_effect=['R', 'A']), contextlib.redirect_stdout(output):
+            self.assertEqual(self.api().choose_components(report, root='/installation'), ['llama'])
+        self.assertIn('No recommended updates', output.getvalue())
 
     def test_size_includes_cuda_companion_and_unknown_artifacts(self):
         rows = [row(size=100), row(size=None), row(size=0), row(size='20'), row(size=True)]

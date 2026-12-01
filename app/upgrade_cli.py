@@ -32,11 +32,18 @@ def apply_record(root, record, baseline=None):
     return upgrade(root, record)
 
 
+def _matches_selection(row, choice):
+    if row['component'] == choice:
+        return True
+    return (row['component'] == 'llama' and
+            choice == 'llama:' + str((row.get('installed') or {}).get('backend', '')))
+
+
 def _selected(report, components, baseline):
-    rows = [r for r in report['components'] if r['component'] in components]
-    found = {r['component'] for r in rows}
-    if found != set(components):
-        raise ValueError('No inventory for: ' + ', '.join(set(components) - found))
+    rows = [r for r in report['components'] if any(_matches_selection(r, choice) for choice in components)]
+    missing = [choice for choice in components if not any(_matches_selection(r, choice) for r in rows)]
+    if missing:
+        raise ValueError('No inventory for: ' + ', '.join(missing))
     candidates = []
     for row in rows:
         if row['status'] == 'current':
@@ -46,7 +53,7 @@ def _selected(report, components, baseline):
             continue
         candidates.append(row)
     for component in components:
-        component_rows = [r for r in rows if r['component'] == component]
+        component_rows = [r for r in rows if _matches_selection(r, component)]
         if not any(r in candidates or r['status'] == 'current' for r in component_rows):
             raise ValueError('%s cannot be upgraded automatically: %s' % (component, component_rows[0]['reason']))
     return candidates
@@ -71,7 +78,8 @@ def _perform(root, report, components, yes=False, baseline=None):
     log.write(report)
     log.write('Advice quality evaluation: not run. Each component is a separate transaction.')
     rows = _selected(report, components, baseline)
-    skipped = [row for row in report['components'] if row['component'] in components
+    skipped = [row for row in report['components'] if any(_matches_selection(row, choice)
+               for choice in components)
                and row not in rows]
     if not rows:
         print('No available updates in the selection.')
@@ -237,9 +245,9 @@ def _upgrade_command(root, args):
                 if components:
                     show_summary(result)
                 else:
-                    choose_components(result)
+                    choose_components(result, root=root)
             else:
-                components = choose_components(result)
+                components = choose_components(result, root=root)
             if components:
                 perform(root, result, components, yes=args.yes, baseline=args.baseline)
             return 0
@@ -266,7 +274,7 @@ def startup(root, settings):
                     result = check(root, timeout=5)
                 log.write(result)
                 atomic_json(cache, result)
-                components = choose_components(result, startup=True)
+                components = choose_components(result, startup=True, root=root)
                 return perform(root, result, components) if components else False
             finally:
                 log.say('Details saved to: ' + str(log.path))
