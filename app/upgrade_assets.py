@@ -18,7 +18,7 @@ from pathlib import Path, PurePosixPath
 
 from .config import platform_key
 from .updates import _read
-from .upgrade_output import progress, run_logged, current_log
+from .upgrade_output import progress, run_logged, current_log, model_test_progress
 
 
 def _path(root, relative):
@@ -41,7 +41,7 @@ def _hash(path):
     return digest.hexdigest()
 
 
-def _download(candidate, stage):
+def _download(candidate, stage, description=None):
     from .downloads import download
     url = candidate.get('url','')
     sha = candidate.get('sha256','') or ''
@@ -52,7 +52,7 @@ def _download(candidate, stage):
     if not name:
         raise ValueError('Missing artifact filename')
     path = stage / name
-    progress('Downloading…')
+    progress('Downloading' + (' ' + description if description else '') + '…')
     download(url,str(path),expected_size=size,sha256=sha)
     progress('Checking download…')
     if not path.is_file() or path.stat().st_size!=size or _hash(path)!=sha.lower():
@@ -112,8 +112,8 @@ def _binary(folder, name):
     return next((p for p in matches if p.is_file() and not p.is_symlink()),None)
 
 
-def verify_runtime(folder, executable='llama-server', backend=None):
-    progress('Checking that the updated program runs…')
+def verify_runtime(folder, executable='llama-server', backend=None, phase=None):
+    progress('Checking that the %s program runs…' % (phase or 'updated'))
     from .launcher import _env_for
     binary = _binary(Path(folder),executable)
     if binary is None:
@@ -122,7 +122,7 @@ def verify_runtime(folder, executable='llama-server', backend=None):
     return binary
 
 
-def verify_model(root, model, runtime=None, backend=None):
+def verify_model(root, model, runtime=None, backend=None, phase='downloaded'):
     """Require GGUF plus bounded generation with a same-host llama CLI."""
     with open(model,'rb') as stream:
         if stream.read(4)!=b'GGUF':
@@ -136,8 +136,9 @@ def verify_model(root, model, runtime=None, backend=None):
              '--single-turn','--simple-io']
     if backend in ('cuda','vulkan','metal'):
         command += ['--n-gpu-layers','auto','--fit','on']
-    progress('Testing with your installed model… This may take up to two minutes.')
-    run_logged(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True,timeout=120,env=_env_for(str(binary),backend))
+    message = ('Checking the installed version' if phase == 'installed' else 'Testing the downloaded version')
+    with model_test_progress(message + ' with your model'):
+        run_logged(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True,timeout=120,env=_env_for(str(binary),backend))
 
 
 def _active_model(root):
@@ -184,7 +185,7 @@ def _runtime_changes(root, installed, candidate, stage, component):
     destination = _path(root,relative)
     if candidate.get('platform') != platform_key():
         raise ValueError('Runtime platform does not match this host')
-    archive = _download(candidate,stage)
+    archive = _download(candidate,stage,description='AI engine' if component == 'llama' else None)
     fresh = stage/'extracted'
     _extract(archive,fresh,materialize_links=component=='llama')
     executable = {'llama':'llama-server','kiwix-tools':'kiwix-serve','document-tools':'pdftotext'}[component]
@@ -197,7 +198,7 @@ def _runtime_changes(root, installed, candidate, stage, component):
         companion_stage=stage/'companion'
         companion_stage.mkdir()
         companion=stage/'companion-extracted'
-        _extract(_download(candidate['runtime_asset'],companion_stage),companion,materialize_links=True)
+        _extract(_download(candidate['runtime_asset'],companion_stage,description='required NVIDIA support files'),companion,materialize_links=True)
         for library in companion.rglob('*'):
             if library.is_file() and (library.suffix in ('.dll','.dylib','.so') or '.so.' in library.name):
                 target=binary.parent/library.name
@@ -208,7 +209,7 @@ def _runtime_changes(root, installed, candidate, stage, component):
         if preserved.exists():
             raise ValueError('Companion distribution path collision')
         shutil.copytree(companion,preserved)
-    verify_runtime(content,executable,candidate.get('backend'))
+    verify_runtime(content,executable,candidate.get('backend'),phase='downloaded')
     if component=='kiwix-tools':
         from .upgrade_tools import verify_tool
         verify_tool(root,component,content,candidate)
@@ -321,12 +322,12 @@ def upgrade(root, record, allow_unverified=False):
         transaction=Transaction(root,component,preserve_file_links=component in ('llama','python'))
         def verify():
             if component=='model':
-                verify_model(root,_path(root,destination))
+                verify_model(root,_path(root,destination),phase='installed')
             elif component=='llama':
-                verify_runtime(_path(root,destination),backend=candidate.get('backend'))
+                verify_runtime(_path(root,destination),backend=candidate.get('backend'),phase='installed')
                 model=_active_model(root)
                 if model is not None:
-                    verify_model(root,model,runtime=_path(root,destination),backend=candidate.get('backend'))
+                    verify_model(root,model,runtime=_path(root,destination),backend=candidate.get('backend'),phase='installed')
             elif component=='kiwix-data':
                 verify_zim(root,_path(root,destination))
             elif component=='document-tools':

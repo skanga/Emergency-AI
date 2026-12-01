@@ -249,7 +249,7 @@ class UpgradeSelectionTests(unittest.TestCase):
         with patch.object(api, 'check', return_value=self.mixed_report()), patch.object(api, 'apply_record', side_effect=['first', ValueError('verification failed')]) as apply, patch.object(api, 'ensure_stopped'), contextlib.redirect_stdout(output), contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(api.main(['upgrade', '--all', '--yes'], root=self.root), 1)
         self.assertEqual(apply.call_count, 2)
-        for text in ('Completed: AI engine — processor', 'Could not update: AI engine — NVIDIA graphics', 'Not attempted: AI engine — graphics (Vulkan)', 'Not attempted: Emergency AI application', '--undo'):
+        for text in ('Completed: AI engine — CPU version', 'Could not update: AI engine — NVIDIA version', 'Not attempted: AI engine — Vulkan version', 'Not attempted: Emergency AI application', '--undo'):
             self.assertIn(text, output.getvalue())
 
     def test_current_peer_is_disclosed_in_selected_preview(self):
@@ -260,7 +260,7 @@ class UpgradeSelectionTests(unittest.TestCase):
         with patch.object(api, 'apply_record', return_value='id') as apply, patch.object(api, 'ensure_stopped'), contextlib.redirect_stdout(output):
             self.assertTrue(api.perform(self.root, report, ['llama'], yes=True))
         self.assertEqual(apply.call_count, 1)
-        self.assertIn('Keeping AI engine — NVIDIA graphics', output.getvalue())
+        self.assertIn('Keeping AI engine — NVIDIA version', output.getvalue())
         self.assertIn('up to date', output.getvalue())
 
     def test_current_and_unknown_selection_reports_unknown_without_apply(self):

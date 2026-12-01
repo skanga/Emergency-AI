@@ -439,9 +439,9 @@ def _undo_label(data):
     name = names.get(data.get('component'), 'Saved update')
     if data.get('component') == 'llama':
         paths = ' '.join(item['path'] for item in data.get('files', []))
-        fallback = 'processor / built-in graphics' if 'runtime/llama.cpp/macos-' in paths else 'processor'
-        backend = next((label for token, label in (('-cuda', 'NVIDIA graphics'),
-                       ('-vulkan', 'graphics (Vulkan)'), ('-metal', 'Apple graphics')) if token in paths), fallback)
+        fallback = 'CPU / Apple version' if 'runtime/llama.cpp/macos-' in paths else 'CPU version'
+        backend = next((label for token, label in (('-cuda', 'NVIDIA version'),
+                       ('-vulkan', 'Vulkan version'), ('-metal', 'Apple version')) if token in paths), fallback)
         name += ' — ' + backend
     return name
 

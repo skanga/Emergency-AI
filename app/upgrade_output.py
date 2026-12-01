@@ -5,6 +5,8 @@ from datetime import datetime, timezone
 import json
 import subprocess
 import sys
+import threading
+import time
 import traceback
 import uuid
 
@@ -33,6 +35,8 @@ class UpgradeLog:
         self.path = safe_path(root, 'runtime/upgrade-logs/' + stamp + '-' + uuid.uuid4().hex[:8] + '.log')
         self.verbose = verbose
         self.console = sys.stdout
+        self.model_test_limit_shown = False
+        self.output_lock = threading.Lock()
 
     def __enter__(self):
         self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -56,13 +60,15 @@ class UpgradeLog:
 
     def write(self, value):
         text = value if isinstance(value, str) else json.dumps(value, indent=2, default=str)
-        print(text, file=self.stream, flush=True)
-        if self.verbose:
-            print(text, file=self.console, flush=True)
+        with self.output_lock:
+            print(text, file=self.stream, flush=True)
+            if self.verbose:
+                print(text, file=self.console, flush=True)
 
     def say(self, text):
-        print(text, file=self.console, flush=True)
-        print(text, file=self.stream, flush=True)
+        with self.output_lock:
+            print(text, file=self.console, flush=True)
+            print(text, file=self.stream, flush=True)
 
     @contextmanager
     def capture(self):
@@ -79,6 +85,51 @@ def progress(text):
     log = current_log()
     if log:
         log.say('      ' + text)
+
+
+@contextmanager
+def model_test_progress(message, interval=15):
+    """Report measured elapsed time without changing the probe's timeout."""
+    log = current_log()
+    if not log:
+        yield
+        return
+    if not log.model_test_limit_shown:
+        log.say('      Each model test has a two-minute limit.')
+        log.model_test_limit_shown = True
+    log.say('      ' + message + '…')
+    started = time.monotonic()
+    stopped = threading.Event()
+    report_errors = []
+
+    def report():
+        while not stopped.wait(interval):
+            try:
+                log.say('      Still testing… %.1f seconds elapsed.' % (time.monotonic() - started))
+            except Exception as exc:
+                report_errors.append(exc)
+                return
+
+    reporter = threading.Thread(target=report, name='upgrade-model-progress', daemon=True)
+    reporter.start()
+    completed = False
+    try:
+        yield
+        completed = True
+    finally:
+        stopped.set()
+        reporter.join()
+        # Never let a reporting error replace the underlying test failure.
+        if report_errors:
+            if completed:
+                raise report_errors[0]
+        else:
+            elapsed = time.monotonic() - started
+            try:
+                log.say('      Test %s after %.1f seconds.' % ('completed' if completed else 'stopped', elapsed))
+            except Exception:
+                if completed:
+                    raise
 
 
 def run_logged(command, **kwargs):

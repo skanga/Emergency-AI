@@ -91,8 +91,9 @@ class AssetTests(unittest.TestCase):
 
     def test_model_upgrade_and_offline_rollback(self):
         from upgrade_recovery import rollback
-        with patch('app.downloads.download',side_effect=self.download), patch.object(upgrade_assets,'verify_model'):
+        with patch('app.downloads.download',side_effect=self.download), patch.object(upgrade_assets,'verify_model') as verify:
             transaction = upgrade_assets.upgrade(self.root,self.record)
+        self.assertEqual([call.kwargs.get('phase', 'downloaded') for call in verify.call_args_list], ['downloaded', 'installed'])
         self.assertEqual((self.root/'models/old.gguf').read_bytes(),self.payload)
         rollback(self.root,transaction)
         self.assertEqual((self.root/'models/old.gguf').read_bytes(),b'GGUFold')

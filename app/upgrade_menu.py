@@ -1,7 +1,9 @@
 """Plain-text upgrade selection and previews; no discovery or installation."""
 from collections import Counter
 import re
+import shlex
 import sys
+from pathlib import Path
 
 COMPONENTS = ('app', 'model', 'llama', 'python', 'kiwix-tools', 'document-tools', 'kiwix-data', 'drivers')
 NAMES = {'app': 'Emergency AI application', 'llama': 'AI engine', 'model': 'AI model',
@@ -86,8 +88,8 @@ def friendly_label(row):
     old = row.get('installed') or {}
     if row['component'] == 'llama':
         backend = old.get('backend', '')
-        name += ' — ' + {'cpu': 'processor', 'cuda': 'NVIDIA graphics',
-                        'vulkan': 'graphics (Vulkan)', 'metal': 'Apple graphics'}.get(backend, 'installed version')
+        name += ' — ' + {'cpu': 'CPU version', 'cuda': 'NVIDIA version',
+                        'vulkan': 'Vulkan version', 'metal': 'Apple version'}.get(backend, 'installed version')
     if row['component'] == 'kiwix-data':
         archive = old.get('file') or old.get('collection') or old.get('path', '').split('/')[-1]
         if archive:
@@ -157,6 +159,9 @@ def show_preview(rows, skipped):
     print('Updates ready:')
     for row in rows:
         print('  • %s — %s' % (friendly_label(row), _size([row])))
+    if any(row['component'] == 'llama' for row in rows):
+        print('These are alternative versions of the software that runs the AI.')
+        print('Graphics-card versions can make responses faster.')
     show_unchanged(skipped)
     print('Download: ' + _size(rows))
     print('Your current versions will be backed up. Extra space is needed for the backup.')
@@ -169,3 +174,14 @@ def show_unchanged(rows):
                   'unknown': 'version has not been verified', 'unavailable': 'could not check for updates',
                   'blocked': 'needs attention before updating'}.get(status, 'needs a separate check')
         print('Keeping %s: %s.' % (friendly_label(row), reason))
+
+
+def launcher_commands(root):
+    """Commands target the updated installation, even when an external updater ran."""
+    root = Path(root).resolve()
+    if sys.platform == 'win32':
+        start = "& '" + str(root / 'run.bat').replace("'", "''") + "'"
+    else:
+        launcher = 'run.command' if sys.platform == 'darwin' else 'run.sh'
+        start = 'sh ' + shlex.quote(str(root / launcher))
+    return start, start + ' --undo'

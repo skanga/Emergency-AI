@@ -75,7 +75,7 @@ class UpgradeMenuTests(unittest.TestCase):
         output = io.StringIO()
         with contextlib.redirect_stdout(output):
             self.api().show_preview(rows, skipped)
-        for value in ('processor', 'NVIDIA graphics', 'Vulkan', 'custom.zim', 'not been verified', 'backed up', 'at least'):
+        for value in ('CPU version', 'NVIDIA version', 'Vulkan', 'custom.zim', 'not been verified', 'backed up', 'at least'):
             self.assertIn(value, output.getvalue())
 
 

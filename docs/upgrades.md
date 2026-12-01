@@ -44,7 +44,7 @@ When updates are available, startup shows numbered groups instead of every uncha
 Updates available:
   1. Emergency AI application — 1 download size unknown
   2. AI engine — 292.6 MB
-     processor, NVIDIA graphics, graphics (Vulkan)
+     CPU version, NVIDIA version, Vulkan version
 13 items are up to date.
 2 items need a separate check. Use D for details, or --check-updates.
 
@@ -78,11 +78,13 @@ Selected assets/tools/data run first, eligible Python runtimes next, and the app
 If a later update fails, the output identifies completed, failed and not-attempted rows. Earlier completed updates remain applied, with recovery commands saved in the log. A cleanly rolled-back failure can still allow ordinary startup; an interrupted transaction requiring recovery blocks it.
 
 
-During an update, short messages show the real stage: downloading, checking the download, unpacking, testing, and installing. No progress percentage or completion time is invented. AI engine tests use one predefined turn, closed terminal input and a two-minute timeout. They never require a chat reply. A stalled or failed test stops the update; it does not count as success.
+The engine labels describe software: **CPU version**, **NVIDIA version**, **Vulkan version**, or **Apple version**. These are alternatives for running the same AI model; graphics-card versions can make responses faster. The updater does not download processors or replace hardware drivers.
+
+During an update, short messages show the real stage: downloading, checking the download, unpacking, testing, and installing. No progress percentage or completion time is invented. NVIDIA companion packages are labeled as required NVIDIA support files. Tests distinguish the downloaded version from the installed version, keeping both verification stages. AI engine tests use one predefined turn, closed terminal input and a two-minute timeout. The limit is explained once per run; tests report measured elapsed seconds every 15 seconds and when they finish or stop. They never require a chat reply. A stalled or failed test stops the update; it does not count as success.
 
 Each pre-start online check and `--upgrade` run writes a unique diagnostic file in `runtime/upgrade-logs/`, including cancelled selections and failures. The final line gives its path. Versions, archive names, checksums from the report, provenance, command arguments, download/probe output, errors and exact retained recovery commands are saved there. `--upgrade --verbose` also displays technical diagnostics; captured probe output appears when the probe exits. `--check-updates` remains the detailed read-only report and `--check-updates --json` keeps its machine-readable format. Logs are retained until you remove them; they may contain local paths and component metadata, so review them before sharing. They do not contain chat history or private document contents.
 
-A successful update reports which selected items completed. It does not certify medical answer quality. The log records that answer-quality evaluation was not run. Model and library files are only replaced when those components were selected; application or engine updates preserve them.
+A successful update prints copyable start and undo commands for the target installation, including paths with spaces. Windows commands are labeled for PowerShell; Linux and macOS commands use `sh`. A successful update reports which selected items completed. It does not certify medical answer quality. The log records that answer-quality evaluation was not run. Model and library files are only replaced when those components were selected; application or engine updates preserve them.
 
 Each available artifact is a separate transaction. Model/runtime checks use the currently installed counterpart; jointly incompatible changes need a manual staged migration. Selecting several categories does not create one atomic group. Unknown/custom artifacts are listed as unchanged while verified peers can update. Temporary-space checks run during staging/activation; the displayed download size is not the full space requirement.
 

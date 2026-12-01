@@ -9,7 +9,7 @@ import time
 from .updates import check
 from upgrade_recovery import atomic_json, ensure_stopped, maintenance_lock, pending, recovery_command, rollback, safe_path
 
-from .upgrade_menu import COMPONENTS, choose_components, groups, label, show, show_preview, show_summary, show_unchanged, friendly_label
+from .upgrade_menu import COMPONENTS, choose_components, groups, label, show, show_preview, show_summary, show_unchanged, friendly_label, launcher_commands
 from .upgrade_output import UpgradeLog, UpgradeError, current_log, failure_message
 
 ALIASES = {'--upgrade': 'upgrade', '--check-updates': 'check-updates', '--rollback': 'rollback', '--adopt': 'adopt', '--plan-migration': 'plan-migration', '--apply-migration': 'apply-migration'}
@@ -101,6 +101,8 @@ def _perform(root, report, components, yes=False, baseline=None):
         if not approved:
             print('No changes made.')
             return False
+    start_command, undo_command = launcher_commands(root)
+    command_shell = " (PowerShell)" if sys.platform == "win32" else ""
     with maintenance_lock(root, reuse=True):
         if pending(root):
             raise ValueError('Recover the interrupted transaction before upgrading: ' + ', '.join(pending(root)))
@@ -129,8 +131,10 @@ def _perform(root, report, components, yes=False, baseline=None):
             # App is last: no further application imports, checks or installs.
     log.say('Update complete. ' + ('The selected update was installed.' if len(rows) == 1
                                    else 'All %s selected updates were installed.' % len(rows)))
-    log.say('Previous versions are saved. To undo an update, run the launcher with --undo.')
-    log.say('To start Emergency AI, open the launcher in your installation folder.')
+    log.say('Previous versions are saved. Undo an update' + command_shell + ':')
+    log.say('  ' + undo_command)
+    log.say('Start Emergency AI' + command_shell + ':')
+    log.say('  ' + start_command)
     return True
 
 

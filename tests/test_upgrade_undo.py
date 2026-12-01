@@ -80,6 +80,6 @@ class UpgradeUndoTests(unittest.TestCase):
 
     def test_old_macos_backup_does_not_infer_graphics_backend(self):
         data={'component':'llama','files':[{'path':'runtime/llama.cpp/macos-arm64/llama-cli'}]}
-        self.assertIn('processor / built-in graphics',recovery._undo_label(data))
+        self.assertIn('CPU / Apple version',recovery._undo_label(data))
         data['files'][0]['path']='runtime/llama.cpp/linux-x86_64/llama-cli'
-        self.assertEqual(recovery._undo_label(data),'AI engine — processor')
+        self.assertEqual(recovery._undo_label(data),'AI engine — CPU version')

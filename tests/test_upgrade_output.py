@@ -25,7 +25,7 @@ class UpgradeOutputTests(unittest.TestCase):
         with contextlib.redirect_stdout(out):
             upgrade_menu.show_preview([row(backend='cpu'), row(backend='cuda')], [])
         self.assertIn('AI engine', out.getvalue())
-        self.assertIn('processor', out.getvalue())
+        self.assertIn('CPU version', out.getvalue())
         self.assertNotIn('linux-x86_64', out.getvalue())
         self.assertNotIn('provider reason', out.getvalue())
         self.assertNotIn('atomic', out.getvalue())
