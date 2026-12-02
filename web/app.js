@@ -420,6 +420,11 @@
 
   const modelSwitching = () => modelRequest || (modelState && ["queued", "stopping", "loading"].includes(modelState.phase));
 
+  function modelDisplayName(filename) {
+    const installed = modelState && modelState.models || [];
+    return installed.find(model => model.file === filename)?.name || filename;
+  }
+
   function renderModelChip() {
     const chip = $("#chipLlm");
     let label;
@@ -432,7 +437,7 @@
       chip.className = "chip mid";
     } else {
       const active = modelState && modelState.active || status && status.llm && status.llm.model;
-      label = active ? t("llmOn") + active.replace(/\.gguf$/i, "") : t("llmOff");
+      label = active ? t("llmOn") + modelDisplayName(active).replace(/\.gguf$/i, "") : t("llmOff");
       chip.className = status && status.llm ? "chip on" : "chip mid";
     }
     chip.querySelector("span").textContent = label;
@@ -483,9 +488,9 @@
     else if (!items.length) state.textContent = t("modelEmpty");
     else if (modelState.phase === "queued") state.textContent = t("modelQueued");
     else if (modelState.phase === "stopping") state.textContent = t("modelStopping");
-    else if (modelState.phase === "loading") state.textContent = t("modelLoading").replace("{model}", modelState.target).replace("{seconds}", Math.floor(modelState.elapsed));
+    else if (modelState.phase === "loading") state.textContent = t("modelLoading").replace("{model}", modelDisplayName(modelState.target)).replace("{seconds}", Math.floor(modelState.elapsed));
     else if (modelState.phase === "error") state.textContent = t("modelFailed") + (modelState.error || "");
-    else state.textContent = modelState.active ? t("modelReady").replace("{model}", modelState.active) : t("modelChoose");
+    else state.textContent = modelState.active ? t("modelReady").replace("{model}", modelDisplayName(modelState.active)) : t("modelChoose");
   }
 
   async function loadModels() {

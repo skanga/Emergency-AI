@@ -86,6 +86,12 @@ def inventory(root):
     models = sorted((root / 'models').glob('*.gguf'))
     for path in models:
         relative = path.relative_to(root).as_posix()
+        if path.is_symlink():
+            reason = ('Linked model is user-managed; automatic model upgrades leave its target unchanged.'
+                      if path.is_file() else 'Linked model target is unavailable; reconnect its drive or repair the link.')
+            rows.append(_row('model', {'path':relative, 'file':path.name, 'linked':True},
+                             status='manual', reason=reason))
+            continue
         meta = model_meta if model_meta.get('path') == relative else {}
         recognized = next((m.get('id') for m in model_catalog if m.get('file') == path.name), None)
         rows.append(_row('model', dict(meta, path=relative, file=path.name, size=path.stat().st_size,
@@ -164,6 +170,8 @@ def _app(row, timeout, fetch_json=None):
 def _model(row, app, timeout, fetch_json=None):
     fetch_json = fetch_json or _json
     installed = row['installed'] or {}
+    if installed.get('linked'):
+        return row
     if not installed.get('id') or not installed.get('sha256'):
         reason = ('Recognized catalog model %s; installed bytes are not verified. Run --adopt --component model with the same --root.'
                   % installed['recognized_model']) if installed.get('recognized_model') else 'Custom or unverified model; no replacement is inferred from its filename.'

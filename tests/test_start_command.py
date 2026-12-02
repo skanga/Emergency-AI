@@ -141,6 +141,23 @@ class StartCommandTests(unittest.TestCase):
 
 
 class StartupReadinessTests(unittest.TestCase):
+    def test_summary_names_the_running_model_using_catalog_title(self):
+        engine = Mock()
+        engine.llm.return_value = object()
+        engine.kiwix_ok.return_value = True
+        launcher = Mock(llm_model='Qwen_Qwen3.5-9B-Q4_K_M.gguf')
+        messages = emergency.startup_summary(engine, launcher, {}, 'en')
+        self.assertIn('AI model: Qwen3.5 9B (Q4_K_M)', messages)
+        self.assertNotIn('Qwen_Qwen3.5-9B-Q4_K_M.gguf', '\n'.join(messages))
+
+    def test_summary_does_not_name_a_model_when_ai_is_unavailable(self):
+        engine = Mock()
+        engine.llm.return_value = None
+        engine.kiwix_ok.return_value = True
+        launcher = Mock(llm_model='Qwen_Qwen3.5-9B-Q4_K_M.gguf', llm_process=None)
+        messages = emergency.startup_summary(engine, launcher, {}, 'en')
+        self.assertFalse(any('AI model:' in message for message in messages))
+
     def test_summary_reports_actual_availability_and_loading(self):
         for ai, libraries, loading, expected in (
             (True, True, False, 'Emergency AI is ready.'),

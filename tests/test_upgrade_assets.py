@@ -89,6 +89,21 @@ class AssetTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'symlink|managed'):
             upgrade_assets.upgrade(self.root,self.record)
 
+    def test_model_upgrade_does_not_follow_external_file_symlink(self):
+        external = tempfile.TemporaryDirectory()
+        self.addCleanup(external.cleanup)
+        target = Path(external.name)/'old.gguf'
+        target.write_bytes(b'GGUFold')
+        link = self.root/'models/old.gguf'
+        link.unlink()
+        try:
+            link.symlink_to(target)
+        except (OSError, NotImplementedError) as error:
+            self.skipTest('File symlinks unavailable: '+str(error))
+        with self.assertRaisesRegex(ValueError,'symlink|managed'):
+            upgrade_assets.upgrade(self.root,self.record)
+        self.assertEqual(target.read_bytes(),b'GGUFold')
+
     def test_model_upgrade_and_offline_rollback(self):
         from upgrade_recovery import rollback
         with patch('app.downloads.download',side_effect=self.download), patch.object(upgrade_assets,'verify_model') as verify:

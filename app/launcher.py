@@ -108,7 +108,15 @@ def find_kiwix_serve():
 
 
 def find_model(settings):
-    files = sorted(glob.glob(os.path.join(MODELS_DIR, "*.gguf")))
+    files = {}
+    for path in sorted(glob.glob(os.path.join(MODELS_DIR, "*.gguf"))):
+        try:
+            if os.path.isfile(path):
+                size = os.path.getsize(path)
+                if size > 0:
+                    files[path] = size
+        except OSError:
+            continue
     if not files:
         return None
     wanted = settings.get("model_file")
@@ -124,7 +132,7 @@ def find_model(settings):
                 if os.path.basename(f) == m.get("file"):
                     return f
     # Otherwise, use the largest available model (usually the best one the user downloaded).
-    return max(files, key=os.path.getsize)
+    return max(files, key=files.get)
 
 
 def find_zims():

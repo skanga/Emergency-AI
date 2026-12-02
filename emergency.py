@@ -69,6 +69,7 @@ STARTUP_MSG = {
         'ai_off': 'AI is turned off.',
         'ai_loading': 'AI is still loading. Built-in guides are available while you wait.',
         'ai_missing': 'AI is unavailable. You can still browse and search the available guides and libraries.',
+        'model': 'AI model: {name}',
         'libraries_off': 'Offline libraries are turned off.',
         'libraries_missing': 'Offline libraries are unavailable.',
         'guides': 'Built-in guides remain available.',
@@ -86,6 +87,7 @@ STARTUP_MSG = {
         'ai_off': 'A IA está desativada.',
         'ai_loading': 'A IA ainda está carregando. Os guias locais estão disponíveis enquanto você espera.',
         'ai_missing': 'A IA está indisponível. Você ainda pode consultar e pesquisar os guias e bibliotecas disponíveis.',
+        'model': 'Modelo de IA: {name}',
         'libraries_off': 'As bibliotecas offline estão desativadas.',
         'libraries_missing': 'As bibliotecas offline estão indisponíveis.',
         'guides': 'Os guias incluídos continuam disponíveis.',
@@ -103,6 +105,7 @@ STARTUP_MSG = {
         'ai_off': 'La IA está desactivada.',
         'ai_loading': 'La IA todavía está cargando. Las guías locales están disponibles mientras esperas.',
         'ai_missing': 'La IA no está disponible. Puedes consultar y buscar en las guías y bibliotecas disponibles.',
+        'model': 'Modelo de IA: {name}',
         'libraries_off': 'Las bibliotecas sin conexión están desactivadas.',
         'libraries_missing': 'Las bibliotecas sin conexión no están disponibles.',
         'guides': 'Las guías incluidas siguen disponibles.',
@@ -116,20 +119,30 @@ STARTUP_MSG = {
 
 
 def startup_summary(engine, launcher, settings, lang):
+    from app.models import model_catalog_names
+
     m = STARTUP_MSG[lang]
     messages = []
+    model = None
     if settings.get('llm_backend') == 'none':
         messages.append(m['ai_off'])
-    elif not engine.llm():
-        loading = launcher.llm_process is not None and launcher.llm_process.poll() is None
-        messages.append(m['ai_loading' if loading else 'ai_missing'])
+    else:
+        llm = engine.llm()
+        if llm:
+            model = launcher.llm_model
+            if not model and callable(getattr(llm, 'describe', None)):
+                model = llm.describe().get('model')
+        else:
+            loading = launcher.llm_process is not None and launcher.llm_process.poll() is None
+            messages.append(m['ai_loading' if loading else 'ai_missing'])
     if not settings.get('kiwix_enabled', True):
         messages.append(m['libraries_off'])
     elif not engine.kiwix_ok():
         messages.append(m['libraries_missing'])
-    if messages:
-        return [m['interface']] + messages + [m['guides']]
-    return [m['ready']]
+    summary = [m['interface']] + messages + [m['guides']] if messages else [m['ready']]
+    if model:
+        summary.insert(1, m['model'].format(name=model_catalog_names().get(model, model)))
+    return summary
 
 
 def launch_browser(url, output, lang):
