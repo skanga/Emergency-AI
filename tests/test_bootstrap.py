@@ -151,7 +151,7 @@ cp "$BOOTSTRAP_FIXTURES/$source" "$out"
         self.env["BOOTSTRAP_FAIL"] = "1" if fail else "0"
         self.env["BOOTSTRAP_REPLY"] = reply or ""
         self.env["BOOTSTRAP_OPEN_REPLY"] = open_reply
-        timeout = 90 if platform_key() == 'windows-arm64' else 30
+        timeout = 90 if platform_key().startswith('windows-') else 30
         try:
             return subprocess.run(command, env=self.env, cwd=cwd, text=True,
                                   input=(reply + "\n" + open_reply + "\n") if reply is not None else "",
@@ -448,6 +448,14 @@ cp "$BOOTSTRAP_FIXTURES/$source" "$out"
         with patch.object(subprocess, 'run', side_effect=timeout):
             with self.assertRaisesRegex(AssertionError, 'waiting for setup.*prompt failed'):
                 self.run_installer(reply='y')
+
+    def test_windows_installers_share_sufficient_timeout(self):
+        for platform in ('windows-x86_64', 'windows-arm64'):
+            with self.subTest(platform=platform), \
+                    patch(__name__ + '.platform_key', return_value=platform), \
+                    patch.object(subprocess, 'run', return_value=subprocess.CompletedProcess([], 0)) as run:
+                self.run_installer(reply='y')
+                self.assertEqual(run.call_args.kwargs['timeout'], 90)
 
     def test_declining_offer_does_not_start_setup(self):
         result = self.run_installer(reply="n")
