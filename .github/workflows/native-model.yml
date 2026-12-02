@@ -1,0 +1,85 @@
+name: Native model upgrade
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '19 5 * * 1'
+permissions:
+  contents: read
+
+jobs:
+  linux-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/native-model-cache
+          key: native-model-${{ runner.os }}-${{ runner.arch }}-b12751-b12887-lfm3-3793e1e6
+      - name: Upgrade and roll back with a real GGUF
+        shell: bash
+        env:
+          EMERGENCY_NATIVE_MODEL_TESTS: '1'
+          EMERGENCY_NATIVE_MODEL_CACHE: ${{ runner.temp }}/native-model-cache
+          EMERGENCY_NATIVE_MODEL_EVIDENCE: ${{ runner.temp }}/native-model-evidence.json
+          PYTHONUTF8: '1'
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python -B -m unittest tests.test_native_model_upgrade -v 2>&1 | tee native-model.log
+          exit ${PIPESTATUS[0]}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-model-linux
+          path: |
+            native-model.log
+            ${{ runner.temp }}/native-model-evidence.json
+
+  other-platforms:
+    if: github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04-arm
+            python: '3.11'
+          - os: windows-latest
+            python: '3.11'
+          - os: windows-11-arm
+            python: '3.14'
+          - os: macos-15
+            python: '3.11'
+          - os: macos-15-intel
+            python: '3.11'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/native-model-cache
+          key: native-model-${{ runner.os }}-${{ runner.arch }}-b12751-b12887-lfm3-3793e1e6
+      - name: Upgrade and roll back with a real GGUF
+        shell: bash
+        env:
+          EMERGENCY_NATIVE_MODEL_TESTS: '1'
+          EMERGENCY_NATIVE_MODEL_CACHE: ${{ runner.temp }}/native-model-cache
+          EMERGENCY_NATIVE_MODEL_EVIDENCE: ${{ runner.temp }}/native-model-evidence.json
+          PYTHONUTF8: '1'
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python -B -m unittest tests.test_native_model_upgrade -v 2>&1 | tee native-model.log
+          exit ${PIPESTATUS[0]}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-model-${{ matrix.os }}
+          path: |
+            native-model.log
+            ${{ runner.temp }}/native-model-evidence.json

@@ -34,7 +34,7 @@ def pinned_release(url, timeout):
 
 class NativeRuntimeMetadataTests(unittest.TestCase):
     def test_pins_select_verified_artifacts_for_every_native_ci_platform(self):
-        for platform in ('linux-x86_64', 'linux-arm64', 'macos-x86_64', 'macos-arm64', 'windows-x86_64'):
+        for platform in ('linux-x86_64', 'linux-arm64', 'macos-x86_64', 'macos-arm64', 'windows-x86_64', 'windows-arm64'):
             with self.subTest(platform=platform), tempfile.TemporaryDirectory() as temp, patch.object(updates, 'platform_key', return_value=platform), patch.object(updates, '_json', side_effect=AssertionError('Live metadata forbidden')):
                 python = updates._tool(updates._row('python', {
                     'platform': platform, 'path': 'runtime/python/'+platform,
