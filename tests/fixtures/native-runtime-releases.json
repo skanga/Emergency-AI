@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "notes": "Test-only release pins, fetched from official GitHub tag APIs on 2026-11-26. Native tests verify these artifacts, not upstream newest. Metadata is an exact subset; sizes and SHA-256 digests are publisher-provided. Refresh by fetching both tagged releases and retaining exact platform/backend and CPython 3.12 install_only assets.",
+  "notes": "Test-only release pins, fetched from official GitHub tag APIs on 2026-11-26 (b12751 and Python) and 2026-12-02 (b12887 and Windows ARM additions). Native tests verify these artifacts, not upstream newest. Metadata is an exact subset; sizes and SHA-256 digests are publisher-provided. Refresh by fetching both tagged releases and retaining exact platform/backend and CPython 3.12 install_only assets.",
   "llama": {
     "tag_name": "b12751",
     "draft": false,
@@ -36,6 +36,56 @@
         "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12751/llama-b12751-bin-win-cpu-x64.zip",
         "size": 25238820,
         "digest": "sha256:09c916f56fb8ba4758fcfb6ce4e88eb628180c8214342556d1dab27cef730b85"
+      },
+      {
+        "name": "llama-b12751-bin-win-cpu-arm64.zip",
+        "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12751/llama-b12751-bin-win-cpu-arm64.zip",
+        "size": 13305403,
+        "digest": "sha256:1a6e0769fc9cc8cac45a4002666577e4975625789a5c1dee169484d98d208820"
+      }
+    ]
+  },
+  "llama_next": {
+    "tag_name": "b12887",
+    "draft": false,
+    "prerelease": true,
+    "source_url": "https://api.github.com/repos/ggml-org/llama.cpp/releases/tags/b12887",
+    "assets": [
+      {
+        "name": "llama-b12887-bin-ubuntu-x64.tar.gz",
+        "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12887/llama-b12887-bin-ubuntu-x64.tar.gz",
+        "size": 23611552,
+        "digest": "sha256:f4c45856f2afe0505333cd04893526c506ba76b90a98a32ce56319cfb517b620"
+      },
+      {
+        "name": "llama-b12887-bin-ubuntu-arm64.tar.gz",
+        "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12887/llama-b12887-bin-ubuntu-arm64.tar.gz",
+        "size": 19148875,
+        "digest": "sha256:b5ec57412ee5256654b69cb366a671400f7d275ba6dee26fa0b9bca4588c82fc"
+      },
+      {
+        "name": "llama-b12887-bin-macos-x64.tar.gz",
+        "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12887/llama-b12887-bin-macos-x64.tar.gz",
+        "size": 12709024,
+        "digest": "sha256:7be3e5f7b84d56ca0d0ed638238e254c3d58a9fcaa7054cd3b323712f1883bd8"
+      },
+      {
+        "name": "llama-b12887-bin-macos-arm64.tar.gz",
+        "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12887/llama-b12887-bin-macos-arm64.tar.gz",
+        "size": 16978103,
+        "digest": "sha256:d850c2c7d0a38ff672b1f205e9ad00d1ce8988a20096f712afeccd7ee32b0d8a"
+      },
+      {
+        "name": "llama-b12887-bin-win-cpu-x64.zip",
+        "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12887/llama-b12887-bin-win-cpu-x64.zip",
+        "size": 25430120,
+        "digest": "sha256:540f7319af587d106f64de930eeb6707d3a32a08b87becfddeb08e6068f47c4e"
+      },
+      {
+        "name": "llama-b12887-bin-win-cpu-arm64.zip",
+        "browser_download_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12887/llama-b12887-bin-win-cpu-arm64.zip",
+        "size": 13457258,
+        "digest": "sha256:b764b4298a4e3e936aab4b3f6259d158cb7b6303b30c809f49c2b8a6e561bdc7"
       }
     ]
   },
@@ -74,6 +124,12 @@
         "browser_download_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.12.16%2B20261124-x86_64-pc-windows-msvc-install_only.tar.gz",
         "size": 47497711,
         "digest": "sha256:8152ff5b6c6c044ddbbaa3531dda59cb9ce5bd6cb670d4c9ac2e3ab91afa8778"
+      },
+      {
+        "name": "cpython-3.12.16+20261124-aarch64-pc-windows-msvc-install_only.tar.gz",
+        "browser_download_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.12.16%2B20261124-aarch64-pc-windows-msvc-install_only.tar.gz",
+        "size": 44736746,
+        "digest": "sha256:f1c1944f9eb00be38022fcb64fcf7b985e482c0adea3071e06f4201206e1e480"
       }
     ]
   }

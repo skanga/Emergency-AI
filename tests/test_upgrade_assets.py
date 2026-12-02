@@ -161,6 +161,97 @@ class AssetTests(unittest.TestCase):
         rollback(self.root,transaction)
         self.assertEqual((folder/exe('llama-server')).read_bytes(),b'old engine')
 
+    def test_llama_upgrade_reads_external_selected_model_without_changing_it(self):
+        import io
+        import tarfile
+        from app.config import platform_key
+        from upgrade_recovery import rollback
+
+        external = tempfile.TemporaryDirectory()
+        self.addCleanup(external.cleanup)
+        target = Path(external.name)/'external.gguf'
+        target.write_bytes(b'GGUFexternal')
+        link = self.root/'models/linked.gguf'
+        try:
+            link.symlink_to(target)
+        except (OSError, NotImplementedError) as error:
+            self.skipTest('File symlinks unavailable: '+str(error))
+        (self.root/'config').mkdir()
+        (self.root/'config/settings.local.json').write_text('{"model_file":"linked.gguf"}')
+
+        relative = 'runtime/llama.cpp/'+platform_key()
+        folder = self.root/relative
+        folder.mkdir(parents=True)
+        (folder/exe('llama-server')).write_bytes(b'old')
+        payload = io.BytesIO()
+        with tarfile.open(fileobj=payload, mode='w:gz') as archive:
+            for name in (exe('llama-server'), exe('llama-cli')):
+                member = tarfile.TarInfo('package/'+name)
+                member.size = 3
+                archive.addfile(member, io.BytesIO(b'new'))
+        self.payload = payload.getvalue()
+        record = {'component':'llama','status':'available',
+                  'installed':{'path':relative,'tag':'b1'},
+                  'candidate':{'path':relative,'tag':'b2','asset':'new.tar.gz',
+                               'platform':platform_key(),'url':'https://example.com/new.tar.gz',
+                               'size':len(self.payload),'sha256':hashlib.sha256(self.payload).hexdigest()}}
+        with patch('app.downloads.download', side_effect=self.download), \
+                patch('app.upgrade_assets.subprocess.run'), \
+                patch.object(upgrade_assets, 'verify_model') as model_check:
+            transaction = upgrade_assets.upgrade(self.root, record)
+        self.assertEqual(model_check.call_count, 1)
+        self.assertEqual(model_check.call_args.args[1], link)
+        self.assertTrue(link.is_symlink())
+        self.assertEqual(target.read_bytes(), b'GGUFexternal')
+        rollback(self.root, transaction)
+        self.assertTrue(link.is_symlink())
+        self.assertEqual(target.read_bytes(), b'GGUFexternal')
+
+    def test_selected_broken_model_link_stops_llama_before_download(self):
+        (self.root/'config').mkdir()
+        (self.root/'config/settings.local.json').write_text('{"model_file":"broken.gguf"}')
+        try:
+            (self.root/'models/broken.gguf').symlink_to(self.root/'missing.gguf')
+        except (OSError, NotImplementedError) as error:
+            self.skipTest('File symlinks unavailable: '+str(error))
+        with patch('app.downloads.download') as download:
+            with self.assertRaisesRegex(ValueError, 'Selected model is missing'):
+                upgrade_assets.upgrade(self.root, self._llama_record())
+        download.assert_not_called()
+
+    def test_selected_model_name_cannot_traverse_parent(self):
+        (self.root/'config').mkdir()
+        (self.root/'config/settings.local.json').write_text('{"model_file":"../outside.gguf"}')
+        with patch('app.downloads.download') as download:
+            with self.assertRaisesRegex(ValueError, 'Selected model filename'):
+                upgrade_assets.upgrade(self.root, self._llama_record())
+        download.assert_not_called()
+
+    def test_model_directory_link_is_not_treated_as_a_selected_model(self):
+        external = tempfile.TemporaryDirectory()
+        self.addCleanup(external.cleanup)
+        (Path(external.name)/'outside.gguf').write_bytes(b'GGUFexternal')
+        (self.root/'models/old.gguf').unlink()
+        (self.root/'models').rmdir()
+        try:
+            (self.root/'models').symlink_to(external.name, target_is_directory=True)
+        except (OSError, NotImplementedError) as error:
+            self.skipTest('Directory symlinks unavailable: '+str(error))
+        with self.assertRaisesRegex(ValueError, 'Managed paths must not traverse a symlink'):
+            upgrade_assets._active_model(self.root)
+
+    def _llama_record(self):
+        from app.config import platform_key
+        relative = 'runtime/llama.cpp/'+platform_key()
+        folder = self.root/relative
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder/exe('llama-server')).write_bytes(b'old')
+        return {'component':'llama','status':'available',
+                'installed':{'path':relative,'tag':'b1'},
+                'candidate':{'path':relative,'tag':'b2','asset':'new.tar.gz',
+                             'platform':platform_key(),'url':'https://example.com/new.tar.gz',
+                             'size':3,'sha256':'0'*64}}
+
     def test_failed_installed_engine_model_check_rolls_back(self):
         import io
         import tarfile

@@ -273,8 +273,31 @@ Successful downloads, checksums, startup and one-token generation establish oper
 
 ## Cross-platform regression checks
 
-The ordinary suite runs on native Ubuntu x86_64, Windows x86_64 and Apple Silicon macOS under Python 3.11 and 3.14, plus Ubuntu ARM64 and Intel macOS under 3.11 and Windows ARM64 under 3.14. It covers transaction interruption and rollback, read-only files, shared/exclusive maintenance locks, paths with spaces, Windows restart quoting, Git CRLF/filter conversions, platform selection and preservation of user data. POSIX execute-bit checks run on POSIX; Windows read-only attributes are tested separately.
+The ordinary suite runs on native Ubuntu x86_64, Windows x86_64 and Apple Silicon macOS under Python 3.11 and 3.14, plus Ubuntu ARM64 and Intel macOS under 3.11 and Windows ARM64 under 3.14. macOS ARM uses the pinned `macos-15` runner image; `macos-15-intel` covers Intel. Python 3.8 and 3.10 also run startup, status and offline-search compatibility checks. The suite covers transaction interruption and rollback, read-only files, shared/exclusive maintenance locks, paths with spaces, Windows restart quoting, Git CRLF/filter conversions, platform selection and preservation of user data. POSIX execute-bit checks run on POSIX; Windows read-only attributes are tested separately. Every `tests/test_*.js` browser script is discovered and run on each main CI platform.
 
 The native integration tests download verified artifacts into disposable temporary installations. They exercise capability checks, adoption, activation and exact offline rollback; they never target the installed kit. Enable them with `EMERGENCY_NATIVE_TOOL_TESTS=1` and run `python -m unittest tests.test_native_tool_upgrades tests.test_native_runtime_upgrades -v`. On PowerShell set `$env:EMERGENCY_NATIVE_TOOL_TESTS='1'` first; on Command Prompt use `set EMERGENCY_NATIVE_TOOL_TESTS=1`.
 
-The runtime tests use test-only pinned publisher metadata for llama b12751 and Python 20261124, so CI does not consume GitHub metadata API quota or silently change its test releases. Artifact downloads still require HTTPS and the recorded size/SHA-256. These tests reinstall the same selected distribution, forcing primary executable replacement through a read-only attribute change and checking complete byte/permission restoration. They do not establish compatibility with every historical release, GPU driver, local model or archive. Missing native packages remain manual, and advice quality evaluation is separate. See the repository’s [Tests workflow](https://github.com/skanga/Emergency-AI/actions/workflows/tests.yml) for native execution results. Xpdf remains the production PDF extractor; experimental extraction/layout validation is not enabled.
+The runtime tests use test-only pinned publisher metadata for llama b12751 and Python 20261124, so CI does not consume GitHub metadata API quota or silently change its test releases. Windows ARM64 has reviewed CPU llama and Python 3.12 pins and runs these native tests; Kiwix and document-tool packages without reviewed Windows ARM64 artifacts remain manual. Artifact downloads still require HTTPS and the recorded size/SHA-256. These tests reinstall the same selected distribution, forcing primary executable replacement through a read-only attribute change and checking complete byte/permission restoration. They do not establish compatibility with every historical release, GPU driver, local model or archive. See the repository’s [Tests workflow](https://github.com/skanga/Emergency-AI/actions/workflows/tests.yml) for native execution results. Xpdf remains the production PDF extractor; experimental extraction/layout validation is not enabled.
+
+The separate [Native model upgrade workflow](https://github.com/skanga/Emergency-AI/actions/workflows/native-model.yml) runs weekly on Linux x86_64 and can be started manually for Linux ARM64, Windows x86_64/ARM64 and macOS ARM64/Intel. It uses pinned llama b12751 and b12887 CPU builds plus the catalog's verified LFM3 GGUF. It loads the model with the old binary, upgrades through the production transaction, checks the installed binary and model, then rolls back and loads the model again. Its artifact contains the test log and JSON with build and model hashes. This is an operational test, not an emergency-advice quality evaluation.
+
+For an accelerator or a host-driver change, run the hardware smoke test on the machine in question from a Git checkout. For example:
+
+```sh
+python -B tests/manual/platform_smoke.py --root /path/to/Emergency --model your-model.gguf --backend cuda --output /path/to/evidence-after.json
+```
+
+Use `cpu`, `cuda`, `vulkan` or `metal` as the backend. Run it before and after a manual driver update and keep both JSON files. The test records the installed engine and model hashes, host and driver details when available, the device probe, the backend actually selected, health and a bounded one-token generation. A fallback to another backend fails the test. Run on real WSL2/NVIDIA, native Windows/NVIDIA, Vulkan and Apple Silicon/Metal hosts before claiming those combinations work. An unavailable runner or machine is **missing evidence**, not a pass; a cancelled job before its first step is a runner-allocation problem, not a test failure. Host driver installation and rollback remain host-managed.
+
+For each release candidate, record the result of each gate rather than assuming a configured workflow passed:
+
+| Platform | Unit/browser + rollback | Native artifact | Real model upgrade | Accelerator/driver smoke |
+| --- | --- | --- | --- | --- |
+| Linux x86_64 | CI result | CI result | Scheduled workflow result | Manual CPU/CUDA/Vulkan result |
+| Linux ARM64 | CI result | CI result | Manual workflow result | Manual CPU/Vulkan result |
+| Windows x86_64 | CI result | CI result | Manual workflow result | Manual CPU/CUDA/Vulkan result |
+| Windows ARM64 | CI result | CI result for llama/Python; other tools manual | Manual workflow result | Manual CPU/available backend result |
+| macOS ARM64 | CI result | CI result | Manual workflow result | Manual CPU/Metal result |
+| macOS Intel | CI result | CI result | Manual workflow result | Manual CPU result |
+
+Replace each “result” with `pass`, `manual pass`, `missing` or `unsupported`, and link the corresponding CI run or saved JSON. Release claims cover only rows with evidence. Advice quality evaluation remains separate.

@@ -144,13 +144,16 @@ def verify_model(root, model, runtime=None, backend=None, phase='downloaded'):
 def _active_model(root):
     settings = _read(root/'config/settings.json')
     settings.update(_read(root/'config/settings.local.json'))
+    models_dir = _path(root, 'models')
     name = settings.get('model_file')
     if name:
-        path = _path(root,'models/'+name)
-        if not path.is_file():
+        if not isinstance(name, str) or PurePosixPath(name).name != name or '\\' in name or ':' in name or not name.endswith('.gguf'):
+            raise ValueError('Selected model filename must be one GGUF name')
+        path = models_dir/name
+        if not path.is_file() or path.stat().st_size == 0:
             raise ValueError('Selected model is missing')
         return path
-    models = sorted((root/'models').glob('*.gguf'))
+    models = sorted(p for p in models_dir.glob('*.gguf') if p.is_file() and p.stat().st_size > 0)
     if not models:
         return None
     catalog=_read(root/'config/models.json')
@@ -265,6 +268,8 @@ def upgrade(root, record, allow_unverified=False):
     old=_path(root,installed.get('path',''))
     if not old.exists():
         raise ValueError('Installed managed asset is missing')
+    if component=='llama':
+        _active_model(root)
     if component in ('model','kiwix-data'):
         if not installed.get('sha256') or _hash(old)!=installed['sha256']:
             raise ValueError('Installed asset differs from recorded identity')
