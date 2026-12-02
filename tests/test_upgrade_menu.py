@@ -74,6 +74,34 @@ class UpgradeMenuTests(unittest.TestCase):
             self.assertEqual(self.api().choose_components(report, root='/installation'), ['llama'])
         self.assertIn('No recommended updates', output.getvalue())
 
+    def test_startup_menu_combines_updates_and_actions(self):
+        report = {'components': [row('app', size=None), row(backend='cpu', size=23_700_000),
+                                 row(backend='cuda', size=677_200_000),
+                                 row(backend='vulkan', size=35_900_000),
+                                 row('drivers', status='manual')]}
+        output = io.StringIO()
+        with patch('builtins.input', return_value='') as prompt, contextlib.redirect_stdout(output):
+            self.assertEqual(self.api().choose_components(report, startup=True), [])
+        text = output.getvalue()
+        self.assertIn('[Enter] Start Emergency AI without updating', text)
+        self.assertIn('[1] Update Emergency AI application', text)
+        self.assertIn('[2] Update FULL AI engine — 736.8 MB (includes CPU, NVIDIA, Vulkan)', text)
+        self.assertIn('[R] Update recommended versions only (skip unused AI engines)', text)
+        self.assertIn('[A] Update all available', text)
+        self.assertIn('[D] Show full update details', text)
+        self.assertNotIn('1,2    Update selected items', text)
+        self.assertNotIn('Use D for details', text)
+        self.assertIn('Starting without updates…', text)
+        prompt.assert_called_once_with('Choice (you can combine numbers, such as 1,2) [Enter = start without updating]: ')
+
+    def test_standalone_menu_enter_exits_without_updating(self):
+        output = io.StringIO()
+        with patch('builtins.input', return_value='') as prompt, contextlib.redirect_stdout(output):
+            self.assertEqual(self.api().choose_components({'components': [row()]}), [])
+        self.assertIn('[Enter] Exit without updating', output.getvalue())
+        self.assertIn('Exiting without updates.', output.getvalue())
+        prompt.assert_called_once_with('Choice (you can combine numbers, such as 1,2) [Enter = exit without updating]: ')
+
     def test_size_includes_cuda_companion_and_unknown_artifacts(self):
         rows = [row(size=100), row(size=None), row(size=0), row(size='20'), row(size=True)]
         rows[0]['candidate']['runtime_asset'] = {'size': 250}
@@ -86,7 +114,7 @@ class UpgradeMenuTests(unittest.TestCase):
             self.assertEqual(self.api().choose_components(report), ['llama'])
         self.assertIn('provider reason', output.getvalue())
         self.assertIn('Invalid selection', output.getvalue())
-        self.assertIn('Exit without updates', output.getvalue())
+        self.assertIn('[Enter] Exit without updating', output.getvalue())
 
     def test_skip_eof_and_no_available_never_require_a_selection(self):
         for answer in ('', 'quit', EOFError()):
