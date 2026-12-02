@@ -80,6 +80,8 @@ For a lightweight Apache-licensed alternative, choose `qwen35-2b`. `qwen3-4b` of
 
 Sampler presets accompany the verified filenames, so model-specific sampling is used during normal llama.cpp inference. Explicit backend/model settings take priority. Weights are pinned to artifact revisions and hashes; the separate llama.cpp runtime is still refreshed to the latest compatible release on preparation.
 
+You can link a GGUF file from another drive into `models/` instead of copying it. For example, in WSL: `ln -s "/mnt/c/Users/you/Models/Other.gguf" "models/Other.gguf"`. The target must remain mounted and readable. Restart the app; the linked model appears in the browser's model picker and can be selected there. The app does not copy the model through the link, and automatic model upgrades do not replace its external target.
+
 A larger model or a different quantizer does not guarantee a better answer. The bundled source content still needs the review recorded in [content review backlog](../TODO.md).
 
 ## Optional archived libraries

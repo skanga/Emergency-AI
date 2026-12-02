@@ -11,6 +11,11 @@ from .launcher import find_llama_server, port_in_use
 from .net import get_json
 
 
+def model_catalog_names():
+    catalogue = load_json(os.path.join(CONFIG_DIR, 'models.json'), {}) or {}
+    return {model['file']: model['name'] for model in catalogue.get('models', [])}
+
+
 class ModelManager:
     def __init__(self, engine, launcher, enabled=True):
         self.engine = engine
@@ -28,17 +33,15 @@ class ModelManager:
         self.worker = None
 
     def _models(self):
-        catalogue = load_json(os.path.join(CONFIG_DIR, 'models.json'), {}) or {}
-        names = {m['file']: m['name'] for m in catalogue.get('models', [])}
-        root = os.path.realpath(MODELS_DIR)
+        names = model_catalog_names()
         models = []
         for path in sorted(glob.glob(os.path.join(MODELS_DIR, '*.gguf'))):
             filename = os.path.basename(path)
             shard = re.search(r'-(\d{5})-of-\d{5}\.gguf$', filename)
             if shard and shard[1] != '00001':
                 continue
-            # Never accept a path outside the installed-model directory, including symlinks.
-            if os.path.dirname(os.path.realpath(path)) != root or not os.path.isfile(path):
+            # A model may be a file link to another drive; the launcher accepts it too.
+            if not os.path.isfile(path):
                 continue
             try:
                 size = os.path.getsize(path)

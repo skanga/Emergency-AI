@@ -44,6 +44,49 @@ class ModelSwitchTests(unittest.TestCase):
                 self.manager.request(value)
         self.launcher.stop_llm.assert_not_called()
 
+    def test_external_model_symlink_can_be_selected_and_loaded(self):
+        external = tempfile.TemporaryDirectory()
+        self.addCleanup(external.cleanup)
+        target = Path(external.name) / 'Windows model.gguf'
+        target.write_bytes(b'GGUFexternal')
+        link = self.root / 'external.gguf'
+        try:
+            link.symlink_to(target)
+        except (OSError, NotImplementedError) as error:
+            self.skipTest('File symlinks unavailable: ' + str(error))
+
+        with patch('app.launcher.MODELS_DIR', str(self.root)):
+            self.assertEqual(launcher.find_model({'model_file': link.name}), str(link))
+        self.assertIn(link.name, [model['file'] for model in self.manager.status()['models']])
+        with patch.object(self.manager, '_wait_ready'):
+            self.manager.request(link.name)
+            self.manager.worker.join(3)
+        self.assertEqual(self.manager.status()['active'], link.name)
+        self.launcher.start_llm.assert_called_once_with(link.name)
+        self.assertEqual(target.read_bytes(), b'GGUFexternal')
+
+    def test_broken_model_symlink_is_not_selectable(self):
+        link = self.root / 'missing.gguf'
+        try:
+            link.symlink_to(self.root / 'missing-target.gguf')
+        except (OSError, NotImplementedError) as error:
+            self.skipTest('File symlinks unavailable: ' + str(error))
+        self.assertNotIn(link.name, [model['file'] for model in self.manager.status()['models']])
+        with self.assertRaises(ValueError):
+            self.manager.request(link.name)
+        with patch('app.launcher.MODELS_DIR', str(self.root)):
+            self.assertNotEqual(launcher.find_model({'model_file': link.name}), str(link))
+
+    def test_startup_ignores_a_broken_model_symlink_when_it_is_the_only_model(self):
+        with tempfile.TemporaryDirectory() as folder:
+            link = Path(folder) / 'missing.gguf'
+            try:
+                link.symlink_to(Path(folder) / 'missing-target.gguf')
+            except (OSError, NotImplementedError) as error:
+                self.skipTest('File symlinks unavailable: ' + str(error))
+            with patch('app.launcher.MODELS_DIR', folder):
+                self.assertIsNone(launcher.find_model({}))
+
     def test_switch_waits_for_answer_then_unloads_before_loading_and_persists(self):
         self.assertTrue(self.manager.begin_answer())
         entered, release = threading.Event(), threading.Event()

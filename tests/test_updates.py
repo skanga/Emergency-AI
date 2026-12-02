@@ -32,6 +32,29 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual(model['installed']['path'], 'models/custom.gguf')
         json.dumps(result)
 
+    def test_linked_model_is_unmanaged_even_with_a_recorded_identity(self):
+        (self.root / 'models').mkdir()
+        target = self.root / 'external.gguf'
+        target.write_bytes(b'GGUFexternal')
+        link = self.root / 'models/known.gguf'
+        try:
+            link.symlink_to(target)
+        except (OSError, NotImplementedError) as error:
+            self.skipTest('File symlinks unavailable: ' + str(error))
+        self.write('runtime/installation.json', {'components': {'model': {
+            'path': 'models/known.gguf', 'id': 'known', 'file': 'known.gguf', 'sha256': 'a' * 64,
+        }}})
+        row = next(item for item in updates.inventory(self.root)['components'] if item['component'] == 'model')
+        self.assertEqual(row['status'], 'manual')
+        self.assertIn('linked', row['reason'].lower())
+        checked = updates._model(row, {}, 1)
+        self.assertEqual(checked['status'], 'manual')
+        self.assertIsNone(checked['candidate'])
+
+        target.unlink()
+        missing = next(item for item in updates.inventory(self.root)['components'] if item['component'] == 'model')
+        self.assertEqual(missing['status'], 'manual')
+
     def test_llama_selection_shares_one_request_and_skips_other_providers(self):
         for backend in ('cpu', 'cuda', 'vulkan'):
             suffix = '' if backend == 'cpu' else '-' + backend
