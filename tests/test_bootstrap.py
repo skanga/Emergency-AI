@@ -452,7 +452,7 @@ cp "$BOOTSTRAP_FIXTURES/$source" "$out"
     def test_windows_installers_share_sufficient_timeout(self):
         for platform in ('windows-x86_64', 'windows-arm64'):
             with self.subTest(platform=platform), \
-                    patch('tests.test_bootstrap.platform_key', return_value=platform), \
+                    patch(__name__ + '.platform_key', return_value=platform), \
                     patch.object(subprocess, 'run', return_value=subprocess.CompletedProcess([], 0)) as run:
                 self.run_installer(reply='y')
                 self.assertEqual(run.call_args.kwargs['timeout'], 90)
