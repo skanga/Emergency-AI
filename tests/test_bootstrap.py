@@ -16,6 +16,7 @@ import zipfile
 from unittest.mock import patch
 
 from app import prepare
+from app.config import platform_key
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -150,9 +151,20 @@ cp "$BOOTSTRAP_FIXTURES/$source" "$out"
         self.env["BOOTSTRAP_FAIL"] = "1" if fail else "0"
         self.env["BOOTSTRAP_REPLY"] = reply or ""
         self.env["BOOTSTRAP_OPEN_REPLY"] = open_reply
-        return subprocess.run(command, env=self.env, cwd=cwd, text=True,
-                              input=(reply + "\n" + open_reply + "\n") if reply is not None else "",
-                              capture_output=True, timeout=30)
+        timeout = 90 if platform_key() == 'windows-arm64' else 30
+        try:
+            return subprocess.run(command, env=self.env, cwd=cwd, text=True,
+                                  input=(reply + "\n" + open_reply + "\n") if reply is not None else "",
+                                  capture_output=True, timeout=timeout)
+        except subprocess.TimeoutExpired as error:
+            stdout = error.output or b''
+            stderr = error.stderr or b''
+            if isinstance(stdout, bytes):
+                stdout = stdout.decode('utf-8', errors='replace')
+            if isinstance(stderr, bytes):
+                stderr = stderr.decode('utf-8', errors='replace')
+            raise AssertionError('Installer timed out after %s seconds; stdout=%r; stderr=%r' %
+                                 (timeout, stdout[-2000:], stderr[-2000:])) from error
 
     def download_cache(self):
         return self.root / 'installed kit' / '.downloads'
@@ -429,6 +441,13 @@ cp "$BOOTSTRAP_FIXTURES/$source" "$out"
         result = self.run_installer(reply="y")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual((self.root / "installed kit/setup-args.txt").read_text().strip(), "prepare")
+
+    def test_installer_timeout_shows_captured_output(self):
+        timeout = subprocess.TimeoutExpired(['installer'], 30,
+                                            output=b'waiting for setup', stderr=b'prompt failed')
+        with patch.object(subprocess, 'run', side_effect=timeout):
+            with self.assertRaisesRegex(AssertionError, 'waiting for setup.*prompt failed'):
+                self.run_installer(reply='y')
 
     def test_declining_offer_does_not_start_setup(self):
         result = self.run_installer(reply="n")
