@@ -38,35 +38,30 @@ Use `./run.sh --no-update-check` to skip a startup check. To disable it persiste
 
 The report distinguishes **current**, **available**, **unknown**, **unavailable**, **blocked**, and **manual**. “Current” compares recorded versions; it is not a full disk-integrity or clinical-quality assessment. An offline provider is never reported as current. A custom component is never replaced merely because its filename resembles a known download.
 
-When updates are available, startup shows numbered groups instead of every unchanged component. For example:
+When updates are available, startup puts the updates and actions in one menu instead of listing them separately. For example:
 
 ```text
 Updates available:
-  1. Emergency AI application — download size isn’t available yet
-  2. AI engine — 292.6 MB
-     CPU version, NVIDIA version, Vulkan version
 13 items are up to date.
-2 items need a separate check. Use D for details, or --check-updates.
+2 items need a separate check.
 
-Enter  Start now
-A      Update all available, then start
-R      Update recommended versions (skip unused AI engines), then start
-1,2    Update selected items, then start
-D      Show full update details
-Choice [Enter]:
+Choose what to do:
+  [Enter] Start Emergency AI without updating
+  [1] Update Emergency AI application — download size isn’t available yet
+  [2] Update FULL AI engine — 292.6 MB (includes CPU, NVIDIA, Vulkan)
+  [R] Update recommended versions only (skip unused AI engines)
+  [A] Update all available
+  [D] Show full update details
+Choice (you can combine numbers, such as 1,2) [Enter = start without updating]:
 ```
 
-Use **A**, then **Enter** at confirmation, to apply all automatically available updates. **R** includes available updates but selects only the AI engine this computer can use and the CPU fallback; it skips other AI engine versions. The confirmation preview lists the exact versions and download size before anything changes. At the initial selection menu, Enter starts immediately. Numbers such as `1,2` or `1 2` select groups; exact component names such as `app,llama` still work. A llama group includes every installed backend with an available update; a Kiwix-data group includes every eligible archive. Current or manual peers are left unchanged. **D** shows the full report and returns to the same menu without another online check. Invalid input prompts again. At the initial selection menu, Enter, **Q**, or end-of-input skips updates.
+Use **A**, then **Enter** at confirmation, to apply all automatically available updates. **R** includes available updates but selects only the AI engine this computer can use and the CPU fallback; it skips other AI engine versions. The confirmation preview lists the exact versions and download size before anything changes. At the initial selection menu, Enter starts the app without updates and prints “Starting without updates…”. Numbers such as `1,2` or `1 2` select groups; exact component names such as `app,llama` still work. A FULL AI engine choice includes every installed backend with an available update; a Kiwix-data group includes every eligible archive. Current or manual peers are left unchanged. **D** shows the full report and returns to the same menu without another online check. Invalid input prompts again. At the initial selection menu, Enter, **Q**, or end-of-input skips updates.
 
-Standalone `./run.sh --upgrade` uses the same selection menu, with different exit labels:
+Standalone `./run.sh --upgrade` uses the same menu. Its default exits without updating:
 
 ```text
-Enter  Exit without updates
-A      Update all available, then exit
-R      Update recommended versions (skip unused AI engines), then exit
-1,2    Update selected items, then exit
-D      Show full update details
-Choice [Enter]:
+  [Enter] Exit without updating
+Choice (you can combine numbers, such as 1,2) [Enter = exit without updating]:
 ```
 
 When nothing is available, the command prints a compact status summary and exits. Use `--check-updates` for full reasons. Unknown, unavailable, blocked and manual records are not treated as current.

@@ -9,6 +9,7 @@ COMPONENTS = ('app', 'model', 'llama', 'python', 'kiwix-tools', 'document-tools'
 NAMES = {'app': 'Emergency AI application', 'llama': 'AI engine', 'model': 'AI model',
          'python': 'Application runtime', 'kiwix-tools': 'Offline library reader',
          'document-tools': 'Document reader', 'kiwix-data': 'Knowledge libraries', 'drivers': 'Device drivers'}
+ENGINE_NAMES = {'cpu': 'CPU', 'cuda': 'NVIDIA', 'vulkan': 'Vulkan', 'metal': 'Apple'}
 
 
 def groups(report):
@@ -88,8 +89,7 @@ def friendly_label(row):
     old = row.get('installed') or {}
     if row['component'] == 'llama':
         backend = old.get('backend', '')
-        name += ' — ' + {'cpu': 'CPU version', 'cuda': 'NVIDIA version',
-                        'vulkan': 'Vulkan version', 'metal': 'Apple version'}.get(backend, 'installed version')
+        name += ' — ' + (ENGINE_NAMES[backend] + ' version' if backend in ENGINE_NAMES else 'installed version')
     if row['component'] == 'kiwix-data':
         archive = old.get('file') or old.get('collection') or old.get('path', '').split('/')[-1]
         if archive:
@@ -110,14 +110,15 @@ def show(report):
         print('    ' + row['reason'])
 
 
-def show_summary(report):
+def show_summary(report, menu=False):
     counts = Counter(row['status'] for row in report['components'] if row['status'] != 'available')
     if counts.get('current'):
         print('%s %s up to date.' % (counts['current'], 'item is' if counts['current'] == 1 else 'items are'))
     attention = sum(count for status, count in counts.items() if status != 'current')
     if attention:
         print('%s %s a separate check.' % (attention, 'item needs' if attention == 1 else 'items need'))
-        print('Use D for details, or --check-updates.' if sys.stdin.isatty() else 'Use --check-updates for details.')
+        if not menu:
+            print('Use D for details, or --check-updates.' if sys.stdin.isatty() else 'Use --check-updates for details.')
 
 
 def recommended_components(choices, root):
@@ -148,18 +149,26 @@ def choose_components(report, startup=False, root=None):
         return []
     while True:
         print('Updates available:')
+        show_summary(report, menu=True)
+        print('\nChoose what to do:')
+        print('  [Enter] ' + ('Start Emergency AI without updating' if startup else 'Exit without updating'))
         for number, (name, rows) in enumerate(choices, 1):
-            print('  %s. %s — %s' % (number, NAMES[name], _size(rows) or 'download size isn’t available yet'))
+            title = 'FULL AI engine' if name == 'llama' else NAMES[name]
+            size = _size(rows) or 'download size isn’t available yet'
+            option = '  [%s] Update %s — %s' % (number, title, size)
             if name == 'llama':
-                print('     ' + ', '.join(friendly_label(row).split(' — ', 1)[-1] for row in rows))
-        show_summary(report)
-        print('\nEnter  ' + ('Start now' if startup else 'Exit without updates'))
-        print('A      Update all available, then ' + ('start' if startup else 'exit'))
-        print('R      Update recommended versions (skip unused AI engines), then ' + ('start' if startup else 'exit'))
-        print('1,2    Update selected items, then ' + ('start' if startup else 'exit'))
-        print('D      Show full update details')
+                variants = ', '.join(dict.fromkeys(
+                    ENGINE_NAMES.get((row.get('installed') or {}).get('backend'), 'installed')
+                    for row in rows))
+                option += ' (includes ' + variants + ')'
+            print(option)
+        print('  [R] Update recommended versions only (skip unused AI engines)')
+        print('  [A] Update all available')
+        print('  [D] Show full update details')
         try:
-            value = input('Choice [Enter]: ')
+            default = 'start' if startup else 'exit'
+            prompt = 'Choice (you can combine numbers, such as 1,2) [Enter = ' + default + ' without updating]: '
+            value = input(prompt)
             action, selected = parse_choice(value, [name for name, _ in choices])
         except EOFError:
             return []
@@ -167,7 +176,7 @@ def choose_components(report, startup=False, root=None):
             requested = set(re.split(r'[\s,]+', value.strip().lower()))
             unavailable = requested.intersection(COMPONENTS) - {name for name, _ in choices}
             show({'components': [row for row in report['components'] if row['component'] in unavailable]})
-            print('Invalid selection. Enter numbers such as 1,2, A, D, or Enter to skip.')
+            print('Invalid selection. Enter a number, 1,2, R, A, or D; press Enter to skip updates.')
             continue
         if action == 'details':
             show(report)
@@ -177,6 +186,9 @@ def choose_components(report, startup=False, root=None):
                 print('No recommended updates for this computer. Choose A to include every AI engine version.')
                 continue
             return selected
+        elif action == 'skip':
+            print('Starting without updates…' if startup else 'Exiting without updates.')
+            return []
         else:
             return selected
 
