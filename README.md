@@ -44,7 +44,7 @@ https://github.com/user-attachments/assets/653a4d45-961d-4599-a794-f7ebf48aed10
 
 The installer includes Python, the software that runs the app. You do not need to install Python or Git separately.
 
-### Approximate disk space
+### Approximate disk space requirements
 
 These are suggested drive capacities, not guaranteed installation sizes:
 
