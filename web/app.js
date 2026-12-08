@@ -642,7 +642,7 @@
 
   let sourceSequence = 0;
   const sourceScopes = new WeakMap();
-  function renderSources(container, sources) {
+  function renderSources(container, sources, info = {}) {
     container.querySelector?.('.sources')?.remove();
     if (!sources || !sources.length) return;
     const box = document.createElement("div");
@@ -666,11 +666,30 @@
       }
       return `<a class="src" id="src-${scope}-${s.n}" data-source-number="${s.n}" href="#" data-guide="${esc(s.doc_id)}" data-anchor="${esc(s.anchor)}"><span class="num">[${s.n}]</span><span>${label}</span><span class="tag">${t("kit")}</span></a>`;
     };
-    const included = sources.filter(s => !s.context_omitted).map(render).join("");
-    const omitted = sources.filter(s => s.context_omitted).map(render).join("");
-    const notUsed = {en:"Not used in this answer",pt:"Não usadas nesta resposta",es:"No usadas en esta respuesta"}[lang];
-    box.innerHTML = `<h4>${t("sources")}</h4>` + included + (omitted ? `<details><summary>${notUsed}</summary>${omitted}</details>` : "");
-    container.appendChild(box);
+    const labels = {
+      en: {sources:"Sources cited", other:"Other references found", why:"Why this answer was shown", blocked:"The AI draft failed a citation or safety check. The answer above comes from the cited reference material.", fallback:"A complete AI answer was unavailable. The answer above comes from the cited reference material.", model:"The AI used local passages. Check the cited material for support."},
+      pt: {sources:"Fontes citadas", other:"Outras referências encontradas", why:"Por que esta resposta foi exibida", blocked:"O rascunho da IA falhou em uma verificação de citação ou segurança. A resposta acima vem do material citado.", fallback:"Uma resposta completa da IA não estava disponível. A resposta acima vem do material citado.", model:"A IA usou trechos locais. Consulte o material citado para conferir a resposta."},
+      es: {sources:"Fuentes citadas", other:"Otras referencias encontradas", why:"Por qué se mostró esta respuesta", blocked:"El borrador de la IA falló una comprobación de citas o de seguridad. La respuesta anterior procede del material citado.", fallback:"No había una respuesta completa de la IA. La respuesta anterior procede del material citado.", model:"La IA utilizó fragmentos locales. Consulte el material citado para comprobar la respuesta."},
+    }[lang];
+    const fallback = sources.some(s => s.fallback_evidence);
+    const generated = info.mode === "llm" && info.sources_supplied;
+    if (fallback || generated) {
+      const ids = new Set(info.generation?.validation?.citation_ids || []);
+      const cited = sources.filter(s => fallback ? s.fallback_evidence : ids.has(s.n));
+      const others = sources.filter(s => !cited.includes(s));
+      const why = fallback ? (info.reason === "answer_validation_failed" ? labels.blocked : labels.fallback) : labels.model;
+      box.innerHTML = (cited.length ? `<h4>${labels.sources}</h4>` + cited.map(render).join("") : "")
+        + `<details><summary>${labels.why}</summary><p>${why}</p></details>`
+        + (others.length ? `<details><summary>${labels.other}</summary>${others.map(render).join("")}</details>` : "");
+    } else {
+      const included = sources.filter(s => !s.context_omitted).map(render).join("");
+      const omitted = sources.filter(s => s.context_omitted).map(render).join("");
+      const notUsed = {en:"Not used in this answer",pt:"Não usadas nesta resposta",es:"No usadas en esta respuesta"}[lang];
+      box.innerHTML = `<h4>${t("sources")}</h4>` + included + (omitted ? `<details><summary>${notUsed}</summary>${omitted}</details>` : "");
+    }
+    const search = container.querySelector?.(".retrieval-status");
+    if (search) container.insertBefore(box, search);
+    else container.appendChild(box);
   }
 
   function updateChat(update) {
@@ -706,7 +725,7 @@
     busy = true;
     $("#send").disabled = true;
     const request = retry ? retry.request : {
-      q: question, lang, history: chatHistory.map(({ role, content }) => ({ role, content })),
+      q: question, lang, compact: true, history: chatHistory.map(({ role, content }) => ({ role, content })),
       use_kiwix: $("#useKiwix").checked,
       kiwix_books: librarySelection === null ? null : [...librarySelection],
     };
@@ -784,7 +803,7 @@
       }
       renderer.flush();
       out.classList.remove("typing");
-      updateChat(() => renderSources(body, sources));
+      updateChat(() => renderSources(body, sources, info));
       const meta = document.createElement("div");
       meta.className = "meta";
       const secs = info.seconds ?? ((Date.now() - t0) / 1000).toFixed(1);
@@ -925,7 +944,14 @@
     if (c) {
       e.preventDefault();
       const src = c.closest(".bubble").querySelector(`[data-source-number="${c.dataset.cite}"]`);
-      if (src) { src.scrollIntoView({ block: "center" }); src.classList.add("flash"); setTimeout(() => src.classList.remove("flash"), 1700); }
+      if (src) {
+        for (let node = src; node && node !== c.closest(".bubble"); node = node.parentElement) {
+          if (node.tagName === "DETAILS") node.open = true;
+        }
+        src.scrollIntoView({ block: "center" });
+        src.classList.add("flash");
+        setTimeout(() => src.classList.remove("flash"), 1700);
+      }
       return;
     }
     const q = e.target.closest("[data-q]");

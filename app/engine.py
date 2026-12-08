@@ -245,7 +245,7 @@ class Engine:
         return "\n".join(parts)
 
     @staticmethod
-    def _fallback(sources, lang, conflicts, question, history):
+    def _fallback(sources, lang, conflicts, question, history, compact=False):
         """Revalidate a catalog composition independently of any generated draft."""
         text, meta = fallback_answer(sources, lang, conflicts)
         if not text:
@@ -267,9 +267,15 @@ class Engine:
         if not rendered:
             meta.update(status='blocked', used_source_ids=[], fallback_evidence_ids=[])
             return '', sources, meta
+        if compact:
+            if len(used) == 1:
+                # The browser displays this source directly below the validated text.
+                number = next(s['n'] for s in restored if s['id'] in used)
+                rendered = rendered.replace(f' [{number}]', '')
+            return rendered, restored, meta
         return rendered + i18n.GUIDANCE_FALLBACK[lang].rstrip(), restored, meta
 
-    def answer(self, question, lang="en", history=None, use_kiwix=True, use_llm=True, kiwix_books=None):
+    def answer(self, question, lang="en", history=None, use_kiwix=True, use_llm=True, kiwix_books=None, compact=False):
         """Event generator: ('sources', [...]), ('token', str), ('done', {...})."""
         lang = lang if lang in i18n.SYSTEM_PROMPT else "en"
         t0 = time.time()
@@ -317,8 +323,9 @@ class Engine:
                     rationale=conflict['explanation']))
         if reviewed_omitted and not blocked:
             notices.append(i18n.REVIEWED_SOURCE_OMITTED[lang])
+        generation_notices = []
         if fit_error:
-            notices.append(fit_error)
+            generation_notices.append(fit_error)
         if llm:
             chunks = []
             failed = False
@@ -340,15 +347,15 @@ class Engine:
                     if self._llm is llm:
                         self._llm_checked = 0
                 failed = True
-                notices.append(i18n.LLM_ERROR[lang].format(err=str(e)[:120]))
+                generation_notices.append(i18n.LLM_ERROR[lang].format(err=str(e)[:120]))
             if generation.get('incomplete'):
                 key = 'limit' if generation.get('finish_reason') == 'length' else 'interrupted'
-                notices.append(i18n.INCOMPLETE_ANSWER[lang][key])
+                generation_notices.append(i18n.INCOMPLETE_ANSWER[lang][key])
             if oversized:
                 generation.update(incomplete=True, finish_reason='validation_limit',
                                   validation={'status':'blocked', 'issues':['answer_size_limit'], 'claim_support':'not_verified'})
                 mode, reason = 'search', 'answer_validation_failed'
-                notices.append(i18n.ANSWER_WITHHELD[lang])
+                generation_notices.append(i18n.ANSWER_WITHHELD[lang])
                 need_fallback = True
             elif failed or generation.get('incomplete') or not ''.join(chunks).strip():
                 generation['validation'] = {'status':'not_run', 'issues':['generation_incomplete'],
@@ -360,18 +367,19 @@ class Engine:
                 generation['validation'] = validation
                 if validation['status'] == 'blocked':
                     mode, reason = 'search', 'answer_validation_failed'
-                    notices.append(i18n.ANSWER_WITHHELD[lang])
+                    generation_notices.append(i18n.ANSWER_WITHHELD[lang])
                     need_fallback = True
                 else:
                     yield 'token', rendered
                     note = i18n.SOURCES_SUPPLIED_NOTE if sources_supplied else i18n.UNGROUNDED_NOTE
-                    notices.append(note[lang])
+                    if not compact or not sources_supplied:
+                        notices.append(note[lang])
         elif use_llm:
             need_fallback = True
         elif not blocked and not reviewed_omitted:
             yield "token", self.extractive_answer(lang, sources, model_unavailable=model_unavailable)
         if need_fallback:
-            help_text, fallback_sources, fallback = self._fallback(sources, lang, conflicts, question, history)
+            help_text, fallback_sources, fallback = self._fallback(sources, lang, conflicts, question, history, compact)
             if help_text:
                 sources = fallback_sources
                 mode = 'fallback'
@@ -381,6 +389,8 @@ class Engine:
                 yield 'token', help_text
             elif reason in ('model_unavailable', 'generation_failed'):
                 yield 'token', self.extractive_answer(lang, sources, model_unavailable=model_unavailable)
+        if not compact or mode != 'fallback':
+            notices.extend(generation_notices)
         if notices:
             yield 'token', '\n\n' + '\n\n'.join(note.strip() for note in notices)
         if self.is_medical(question):

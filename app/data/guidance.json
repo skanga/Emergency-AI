@@ -151,11 +151,11 @@
       ],
       "additional_references": [],
       "translations": {
-        "en": "If water may contain fuel or toxic chemicals, do not drink it. Boiling or adding disinfectant cannot make water containing fuel or toxic chemicals safe. Obtain bottled water or another safe supply and contact local health authorities for advice.",
-        "pt": "Se a água pode conter combustível ou produtos químicos tóxicos, não a beba. Ferver ou adicionar desinfetante não torna segura a água com combustível ou produtos químicos tóxicos. Obtenha água engarrafada ou outra fonte segura e consulte as autoridades locais de saúde.",
-        "es": "Si el agua puede contener combustible o sustancias químicas tóxicas, no la beba. Hervir o añadir desinfectante no vuelve segura el agua con combustible o sustancias químicas tóxicas. Consiga agua embotellada u otra fuente segura y consulte a las autoridades sanitarias locales."
+        "en": "Boiling or disinfecting water contaminated with fuel or toxic chemicals cannot make it safe.\n\nIf water may contain fuel or toxic chemicals, do not drink it. Obtain bottled water or another safe supply and contact local health authorities for advice.",
+        "pt": "Ferver ou desinfetar água contaminada com combustível ou produtos químicos tóxicos não a torna potável.\n\nSe a água pode conter combustível ou produtos químicos tóxicos, não a beba. Obtenha água engarrafada ou outra fonte segura e consulte as autoridades locais de saúde.",
+        "es": "Hervir o desinfectar agua contaminada con combustible o sustancias químicas tóxicas no la hace potable.\n\nSi el agua puede contener combustible o sustancias químicas tóxicas, no la beba. Consiga agua embotellada u otra fuente segura y consulte a las autoridades sanitarias locales."
       },
-      "content_hash": "4c2ce6782f0015e71e85b3a28b2e1b211d0b2d8d6029605049ba326a524aa1f5"
+      "content_hash": "a264f0771d83bd9f6bb707bfc79b4e8ca27ec2c1d04a51b32d03e18adb3d160b"
     },
     {
       "id": "burn-cooling",

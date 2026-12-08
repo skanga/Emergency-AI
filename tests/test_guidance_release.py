@@ -43,10 +43,33 @@ class GuidanceReleaseTests(unittest.TestCase):
                     'smell of gasoline. Will boiling it to make it safe to drink?')
         events = self.events(question=question)
         tokens = [data for kind, data in events if kind == 'token']
-        self.assertTrue(tokens[0].startswith('If water may contain fuel or toxic chemicals, do not drink it'))
+        self.assertTrue(tokens[0].startswith('Boiling or disinfecting water contaminated with fuel'))
         text = ''.join(tokens)
         self.assertLess(text.index('Obtain bottled water'), text.index('Source-backed fallback guidance'))
         self.assertLess(text.index('Obtain bottled water'), text.index('Generated answer withheld'))
+        self.assertNotIn('UNRELEASED', text)
+
+    def test_compact_water_card_uses_one_inspectable_source(self):
+        events = self.events(question='Floodwater got into our drinking water well and now '
+                             'the water has a smell of gasoline. Will boiling it to make it safe to drink?',
+                             compact=True)
+        text = ''.join(v for k, v in events if k == 'token')
+        self.assertTrue(text.startswith('Boiling or disinfecting water'))
+        self.assertIn('do not drink it', text)
+        self.assertIn('bottled water', text)
+        self.assertNotIn('withheld', text)
+        self.assertNotIn('fallback guidance', text)
+        self.assertNotIn('UNRELEASED', text)
+        self.assertNotRegex(text, r'\[\d+\]')
+        sources = [v for k, v in events if k == 'sources'][-1]
+        self.assertEqual([s['guidance_unit'] for s in sources if s.get('fallback_evidence')],
+                         ['water-chemical'])
+        self.assertEqual(events[-1][1]['reason'], 'answer_validation_failed')
+
+    def test_compact_card_keeps_warning_when_no_fallback_exists(self):
+        events = self.events(question='Who manages our office visitor log?', compact=True)
+        text = ''.join(v for k, v in events if k == 'token')
+        self.assertIn('Generated answer withheld', text)
         self.assertNotIn('UNRELEASED', text)
 
     def test_incomplete_answer_produces_complete_fallback(self):

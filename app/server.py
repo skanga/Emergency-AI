@@ -270,7 +270,7 @@ def make_handler(engine, settings, models=None):
                     or any(not isinstance(h, dict) or h.get("role") not in ("user", "assistant")
                            or not isinstance(h.get("content"), str) or len(h["content"]) > 16000
                            for h in history)
-                    or any(k in body and not isinstance(body[k], bool) for k in ("use_llm", "use_kiwix"))
+                    or any(k in body and not isinstance(body[k], bool) for k in ("use_llm", "use_kiwix", "compact"))
                     or ("lang" in body and body["lang"] not in LANGS)):
                 return self._send(400, {"error": "invalid question, history or options"})
             acquired = models.begin_answer() if models else answer_slot.acquire(blocking=False)
@@ -307,6 +307,7 @@ def make_handler(engine, settings, models=None):
                     use_kiwix=body.get("use_kiwix", True),
                     use_llm=body.get("use_llm", True),
                     kiwix_books=body.get("kiwix_books"),
+                    compact=body.get("compact", False),
                 ):
                     emit(kind, data)
             except (BrokenPipeError, ConnectionResetError):

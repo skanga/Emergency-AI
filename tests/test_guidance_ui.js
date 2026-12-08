@@ -17,3 +17,14 @@ assert(boxes[0].innerHTML.includes('https://example.org/reference'));
 assert(!boxes[0].innerHTML.includes('javascript:'));
 assert(!boxes[0].innerHTML.includes('data-guide'));
 assert(boxes[0].innerHTML.includes('Fallback evidence'));
+const card = {appendChild:x=>boxes.push(x)};
+const refs = [
+  {kind:'kit', n:1, doc_title:'Other guide', section:'Water'},
+  {kind:'guidance', n:2, doc_title:'CDC', section:'Fuel in water', text:'Use safe water', fallback_evidence:true}
+];
+context.renderSources(card, refs, {mode:'fallback', reason:'answer_validation_failed'});
+const html = boxes.at(-1).innerHTML;
+assert(html.indexOf('CDC') < html.indexOf('Other references found'));
+assert(html.indexOf('Other references found') < html.indexOf('Other guide'));
+assert(html.includes('<details><summary>Why this answer was shown</summary><p>The AI draft failed'));
+assert(html.includes('<details><summary>Other references found</summary>'));

@@ -154,10 +154,11 @@ def fallback_answer(sources, lang, conflicts):
                 or type(number) is not int or number < 1 or number in used_numbers
                 or any(source.get(key) != value for key, value in expected.items())):
             continue
-        sentences = re.split(r"(?<=[.!?])\s+", expected["text"])
-        lines.append(" ".join(f"{sentence[:-1]} [{number}]{sentence[-1]}"
-                              if sentence.endswith((".", "!", "?"))
-                              else f"{sentence} [{number}]" for sentence in sentences))
+        for paragraph in expected['text'].split('\n\n'):
+            sentences = re.split(r"(?<=[.!?])\s+", paragraph)
+            lines.append(" ".join(f"{sentence[:-1]} [{number}]{sentence[-1]}"
+                                  if sentence.endswith((".", "!", "?"))
+                                  else f"{sentence} [{number}]" for sentence in sentences))
         used_numbers.add(number)
         meta['used_source_ids'].append(source['id'])
         if source.get('context_omitted') or source.get('context_included') is False:
