@@ -9,7 +9,7 @@ QUESTION = 'My husband is unconscious after taking insulin. Should I give him ju
 
 
 class GuidanceReleaseTests(unittest.TestCase):
-    def events(self, draft='UNRELEASED [S999].', ending='stop', model=True, **kw):
+    def events(self, draft='UNRELEASED [S999].', ending='stop', model=True, question=QUESTION, **kw):
         engine = Engine({'kiwix_enabled':False})
         llm = Mock()
         llm.options.return_value = {'context':8192, 'max_tokens':2048, 'context_margin':256}
@@ -20,7 +20,7 @@ class GuidanceReleaseTests(unittest.TestCase):
             info.update(finish_reason=ending, incomplete=ending != 'stop')
         llm.stream_chat.side_effect = stream
         with patch.object(engine, 'llm', return_value=llm if model else None):
-            return list(engine.answer(QUESTION, use_kiwix=False, **kw))
+            return list(engine.answer(question, use_kiwix=False, **kw))
 
     def assert_fallback(self, events):
         text = ''.join(data for kind,data in events if kind == 'token')
@@ -37,6 +37,17 @@ class GuidanceReleaseTests(unittest.TestCase):
         done = self.assert_fallback(self.events())
         self.assertEqual(done['reason'], 'answer_validation_failed')
         self.assertEqual(done['generation']['validation']['status'], 'blocked')
+
+    def test_water_answer_precedes_fallback_and_validation_notices(self):
+        question = ('Floodwater got into our drinking water well and now the water has a '
+                    'smell of gasoline. Will boiling it to make it safe to drink?')
+        events = self.events(question=question)
+        tokens = [data for kind, data in events if kind == 'token']
+        self.assertTrue(tokens[0].startswith('If water may contain fuel or toxic chemicals, do not drink it'))
+        text = ''.join(tokens)
+        self.assertLess(text.index('Obtain bottled water'), text.index('Source-backed fallback guidance'))
+        self.assertLess(text.index('Obtain bottled water'), text.index('Generated answer withheld'))
+        self.assertNotIn('UNRELEASED', text)
 
     def test_incomplete_answer_produces_complete_fallback(self):
         done = self.assert_fallback(self.events(ending='length'))

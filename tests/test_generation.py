@@ -209,7 +209,7 @@ class GenerationTests(unittest.TestCase):
         self.assertIn('Full passage.', text)
         self.assertIn('Incomplete answer', text)
         self.assertNotIn('no language model running', text)
-        self.assertIn('instructions.\n\n**Source passages**', text)
+        self.assertLess(text.index('Full passage.'), text.index('Incomplete answer'))
         self.assertEqual(info['mode'], 'search')
 
     def test_launcher_uses_same_model_context_override(self):

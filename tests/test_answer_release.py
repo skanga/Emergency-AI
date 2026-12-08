@@ -47,7 +47,8 @@ class AnswerReleaseTests(unittest.TestCase):
 
     def test_valid_citation_maps_to_display_id_without_claiming_entailment(self):
         text, _, info = self.run_answer('A supported statement [S7].', sources=[source(7)])
-        self.assertIn('A supported statement [7].', text)
+        self.assertTrue(text.startswith('A supported statement [7].'))
+        self.assertIn('Local passages supplied', text)
         validation = info['generation']['validation']
         self.assertEqual(validation['status'], 'passed')
         self.assertEqual(validation['citation_ids'], [7])
