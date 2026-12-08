@@ -43,10 +43,10 @@ class GuidanceReleaseTests(unittest.TestCase):
                     'smell of gasoline. Will boiling it to make it safe to drink?')
         events = self.events(question=question)
         tokens = [data for kind, data in events if kind == 'token']
-        self.assertTrue(tokens[0].startswith('Boiling or disinfecting water contaminated with fuel'))
+        self.assertTrue(tokens[0].startswith('Do not drink water that may contain fuel'))
         text = ''.join(tokens)
-        self.assertLess(text.index('Obtain bottled water'), text.index('Source-backed fallback guidance'))
-        self.assertLess(text.index('Obtain bottled water'), text.index('Generated answer withheld'))
+        self.assertLess(text.index('Use bottled water'), text.index('Source-backed fallback guidance'))
+        self.assertLess(text.index('Use bottled water'), text.index('Generated answer withheld'))
         self.assertNotIn('UNRELEASED', text)
 
     def test_compact_water_card_uses_one_inspectable_source(self):
@@ -54,8 +54,8 @@ class GuidanceReleaseTests(unittest.TestCase):
                              'the water has a smell of gasoline. Will boiling it to make it safe to drink?',
                              compact=True)
         text = ''.join(v for k, v in events if k == 'token')
-        self.assertTrue(text.startswith('Boiling or disinfecting water'))
-        self.assertIn('do not drink it', text)
+        self.assertTrue(text.startswith('Do not drink water'))
+        self.assertIn('even after boiling', text)
         self.assertIn('bottled water', text)
         self.assertNotIn('withheld', text)
         self.assertNotIn('fallback guidance', text)

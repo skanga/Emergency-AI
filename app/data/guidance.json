@@ -149,13 +149,19 @@
       "contraindications": [
         "microbial disinfection as chemical decontamination"
       ],
-      "additional_references": [],
+      "additional_references": [
+        {
+          "title": "CDC: How to disinfect wells after an emergency",
+          "url": "https://www.cdc.gov/water-emergency/about/how-to-disinfect-wells-after-an-emergency.html",
+          "checked_at": "2026-12-08"
+        }
+      ],
       "translations": {
-        "en": "Boiling or disinfecting water contaminated with fuel or toxic chemicals cannot make it safe.\n\nIf water may contain fuel or toxic chemicals, do not drink it. Obtain bottled water or another safe supply and contact local health authorities for advice.",
-        "pt": "Ferver ou desinfetar água contaminada com combustível ou produtos químicos tóxicos não a torna potável.\n\nSe a água pode conter combustível ou produtos químicos tóxicos, não a beba. Obtenha água engarrafada ou outra fonte segura e consulte as autoridades locais de saúde.",
-        "es": "Hervir o desinfectar agua contaminada con combustible o sustancias químicas tóxicas no la hace potable.\n\nSi el agua puede contener combustible o sustancias químicas tóxicas, no la beba. Consiga agua embotellada u otra fuente segura y consulte a las autoridades sanitarias locales."
+        "en": "Do not drink water that may contain fuel or toxic chemicals, even after boiling or disinfecting it.\n\nA gasoline smell is a reason to suspect fuel contamination. Use bottled water or another safe supply. If this is well water, ask your local health department about testing before using the well again.",
+        "pt": "Não beba água que possa conter combustível ou produtos químicos tóxicos, mesmo depois de fervê-la ou desinfetá-la.\n\nCheiro de gasolina é motivo para suspeitar de contaminação por combustível. Use água engarrafada ou de outra fonte segura. Se a água for de poço, consulte a autoridade de saúde local sobre a análise da água antes de voltar a usar o poço.",
+        "es": "No beba agua que pueda contener combustible o sustancias químicas tóxicas, incluso después de hervirla o desinfectarla.\n\nEl olor a gasolina es motivo para sospechar contaminación por combustible. Use agua embotellada u otra fuente segura. Si el agua es de pozo, consulte al departamento de salud local sobre las pruebas antes de volver a usar el pozo."
       },
-      "content_hash": "a264f0771d83bd9f6bb707bfc79b4e8ca27ec2c1d04a51b32d03e18adb3d160b"
+      "content_hash": "e3e0d990f72aa68ffb432fd02e35006e49133afe7cc1c091a5195649d6d69f83"
     },
     {
       "id": "burn-cooling",

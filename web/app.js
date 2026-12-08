@@ -649,6 +649,7 @@
     box.className = "sources";
     if (!sourceScopes.has(container)) sourceScopes.set(container, ++sourceSequence);
     const scope = sourceScopes.get(container);
+    const singleFallback = sources.filter(s => s.fallback_evidence).length === 1;
     const render = (s) => {
       let label = esc(s.doc_title) + " › " + esc(s.section);
       if (s.issued) label += " · " + ({en:"Snapshot",pt:"Arquivo",es:"Archivo"}[lang]) + ": " + esc(s.issued.slice(0, 10));
@@ -657,9 +658,13 @@
         const tag = s.fallback_evidence
           ? {en:"Fallback evidence",pt:"Fonte da orientação alternativa",es:"Fuente de orientación alternativa"}[lang]
           : {en:"Source-backed guidance",pt:"Orientação baseada em fontes",es:"Orientación basada en fuentes"}[lang];
-        const publisher = /^https:\/\//i.test(s.url || "")
-          ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.doc_title)}</a>` : "";
-        return `<details class="src" id="src-${scope}-${s.n}" data-source-number="${s.n}"><summary>[${s.n}] ${label} · ${tag}</summary><p>${esc(s.original_text || s.text)}</p>${publisher}</details>`;
+        const links = [{title:s.doc_title, url:s.url}, ...(s.additional_references || [])]
+          .filter(ref => /^https:\/\//i.test(ref.url || ""))
+          .map(ref => `<a href="${esc(ref.url)}" target="_blank" rel="noopener">${esc(ref.title)}</a>`).join("<br>");
+        const short = singleFallback && s.fallback_evidence;
+        const sourceLabel = {en:"Source", pt:"Fonte", es:"Fuente"}[lang];
+        const summary = short ? `${sourceLabel}: ${esc(s.doc_title.split(":")[0])} · ${esc(s.section)}` : `[${s.n}] ${label} · ${tag}`;
+        return `<details class="src${short ? " single-guidance" : ""}" id="src-${scope}-${s.n}" data-source-number="${s.n}"><summary>${summary}</summary>${short ? `<p>[${s.n}] ${label}</p>` : ""}<p>${esc(s.original_text || s.text)}</p>${links}</details>`;
       }
       if (s.kind === "kiwix") {
         return `<a class="src" id="src-${scope}-${s.n}" data-source-number="${s.n}" href="/kiwix${esc(s.link)}" target="_blank" rel="noopener"><span class="num">[${s.n}]</span><span>${label}</span><span class="tag">${t("kiwix")}</span></a>`;
@@ -667,9 +672,9 @@
       return `<a class="src" id="src-${scope}-${s.n}" data-source-number="${s.n}" href="#" data-guide="${esc(s.doc_id)}" data-anchor="${esc(s.anchor)}"><span class="num">[${s.n}]</span><span>${label}</span><span class="tag">${t("kit")}</span></a>`;
     };
     const labels = {
-      en: {sources:"Sources cited", other:"Other references found", why:"Why this answer was shown", blocked:"The AI draft failed a citation or safety check. The answer above comes from the cited reference material.", fallback:"A complete AI answer was unavailable. The answer above comes from the cited reference material.", model:"The AI used local passages. Check the cited material for support."},
-      pt: {sources:"Fontes citadas", other:"Outras referências encontradas", why:"Por que esta resposta foi exibida", blocked:"O rascunho da IA falhou em uma verificação de citação ou segurança. A resposta acima vem do material citado.", fallback:"Uma resposta completa da IA não estava disponível. A resposta acima vem do material citado.", model:"A IA usou trechos locais. Consulte o material citado para conferir a resposta."},
-      es: {sources:"Fuentes citadas", other:"Otras referencias encontradas", why:"Por qué se mostró esta respuesta", blocked:"El borrador de la IA falló una comprobación de citas o de seguridad. La respuesta anterior procede del material citado.", fallback:"No había una respuesta completa de la IA. La respuesta anterior procede del material citado.", model:"La IA utilizó fragmentos locales. Consulte el material citado para comprobar la respuesta."},
+      en: {sources:"Sources cited", other:"Other references found", details:"Answer details", search:"Search details", blocked:"The AI draft failed a citation or safety check. The answer above comes from the cited reference material.", fallback:"A complete AI answer was unavailable. The answer above comes from the cited reference material.", model:"The AI used local passages. Check the cited material for support."},
+      pt: {sources:"Fontes citadas", other:"Outras referências encontradas", details:"Detalhes da resposta", search:"Detalhes da busca", blocked:"O rascunho da IA falhou em uma verificação de citação ou segurança. A resposta acima vem do material citado.", fallback:"Uma resposta completa da IA não estava disponível. A resposta acima vem do material citado.", model:"A IA usou trechos locais. Consulte o material citado para conferir a resposta."},
+      es: {sources:"Fuentes citadas", other:"Otras referencias encontradas", details:"Detalles de la respuesta", search:"Detalles de la búsqueda", blocked:"El borrador de la IA falló una comprobación de citas o de seguridad. La respuesta anterior procede del material citado.", fallback:"No había una respuesta completa de la IA. La respuesta anterior procede del material citado.", model:"La IA utilizó fragmentos locales. Consulte el material citado para comprobar la respuesta."},
     }[lang];
     const fallback = sources.some(s => s.fallback_evidence);
     const generated = info.mode === "llm" && info.sources_supplied;
@@ -678,9 +683,12 @@
       const cited = sources.filter(s => fallback ? s.fallback_evidence : ids.has(s.n));
       const others = sources.filter(s => !cited.includes(s));
       const why = fallback ? (info.reason === "answer_validation_failed" ? labels.blocked : labels.fallback) : labels.model;
-      box.innerHTML = (cited.length ? `<h4>${labels.sources}</h4>` + cited.map(render).join("") : "")
-        + `<details><summary>${labels.why}</summary><p>${why}</p></details>`
-        + (others.length ? `<details><summary>${labels.other}</summary>${others.map(render).join("")}</details>` : "");
+      const searchReport = info.retrieval;
+      const searchText = searchReport ? esc(retrievalSummary(searchReport, sources)).replace(/\n/g, "<br>") : "";
+      box.innerHTML = (cited.length && !singleFallback ? `<h4>${labels.sources}</h4>` : "") + cited.map(render).join("")
+        + `<details class="answer-details"><summary>${labels.details}</summary><p>${why}</p>`
+        + (others.length ? `<h4>${labels.other}</h4>${others.map(render).join("")}` : "")
+        + (searchText ? `<h4>${labels.search}</h4><p>${searchText}</p>` : "") + "</details>";
     } else {
       const included = sources.filter(s => !s.context_omitted).map(render).join("");
       const omitted = sources.filter(s => s.context_omitted).map(render).join("");
@@ -690,6 +698,10 @@
     const search = container.querySelector?.(".retrieval-status");
     if (search) container.insertBefore(box, search);
     else container.appendChild(box);
+    if (info.mode && (fallback || generated)) {
+      search?.remove();
+      return box.querySelector?.(".answer-details");
+    }
   }
 
   function updateChat(update) {
@@ -803,7 +815,8 @@
       }
       renderer.flush();
       out.classList.remove("typing");
-      updateChat(() => renderSources(body, sources, info));
+      let details;
+      updateChat(() => { details = renderSources(body, sources, info); });
       const meta = document.createElement("div");
       meta.className = "meta";
       const secs = info.seconds ?? ((Date.now() - t0) / 1000).toFixed(1);
@@ -815,7 +828,7 @@
         ? {en:"Source-backed fallback",pt:"Orientação alternativa baseada em fontes",es:"Orientación alternativa basada en fuentes"}[lang]
         : t(modeKey);
       meta.textContent = (completed ? modeLabel + " · " : "") + secs + "s";
-      updateChat(() => body.appendChild(meta));
+      updateChat(() => (details || body).appendChild(meta));
       chatHistory.push({ role: "user", content: question }, { role: "assistant", content: text });
       chatHistory = chatHistory.slice(-8);
       if (completed) $("#answerAnnouncement").textContent = t("answerComplete");

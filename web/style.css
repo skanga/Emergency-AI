@@ -146,6 +146,8 @@ a { color: var(--accent); }
 .typing::after { content: "▍"; animation: blink 1s steps(2) infinite; color: var(--accent); }
 @keyframes blink { 50% { opacity: 0; } }
 .sources { margin-top: 10px; display: grid; gap: 6px; }
+.bubble:has(.single-guidance) > .md > p:first-child:has(+ p) { font-weight: 700; }
+.answer-details { font-size: 14px; color: var(--muted); }
 .sources h4 { margin: 4px 0 0; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .src { display: flex; gap: 10px; align-items: baseline; padding: 8px 10px; border-radius: 8px; background: var(--panel-2);
   text-decoration: none; color: var(--ink); font-size: 14px; }
