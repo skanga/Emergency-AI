@@ -267,7 +267,7 @@ class Engine:
         if not rendered:
             meta.update(status='blocked', used_source_ids=[], fallback_evidence_ids=[])
             return '', sources, meta
-        return i18n.GUIDANCE_FALLBACK[lang] + rendered, restored, meta
+        return rendered + i18n.GUIDANCE_FALLBACK[lang].rstrip(), restored, meta
 
     def answer(self, question, lang="en", history=None, use_kiwix=True, use_llm=True, kiwix_books=None):
         """Event generator: ('sources', [...]), ('token', str), ('done', {...})."""
@@ -305,22 +305,21 @@ class Engine:
         report["included"] = sum(not s.get("context_omitted") for s in sources)
         yield "retrieval", report
         yield "sources", sources
+        notices = []
         if blocked:
             notice = i18n.POLICY_UNAVAILABLE if any(c['detection_basis'] == 'policy_error' for c in conflicts) else i18n.CONFLICT_UNRESOLVED
-            yield 'token', notice[lang]
+            notices.append(notice[lang])
         else:
             for conflict in conflicts:
                 versions = ', '.join(f"{sid} ({version})" for sid, version in conflict['versions'].items())
-                yield 'token', i18n.CONFLICT_REVIEWED[lang].format(
+                notices.append(i18n.CONFLICT_REVIEWED[lang].format(
                     preferred=conflict['preferred_source'], versions=versions,
-                    rationale=conflict['explanation'])
+                    rationale=conflict['explanation']))
         if reviewed_omitted and not blocked:
-            yield 'token', i18n.REVIEWED_SOURCE_OMITTED[lang]
+            notices.append(i18n.REVIEWED_SOURCE_OMITTED[lang])
         if fit_error:
-            yield "token", fit_error
+            notices.append(fit_error)
         if llm:
-            note = i18n.SOURCES_SUPPLIED_NOTE if sources_supplied else i18n.UNGROUNDED_NOTE
-            yield 'token', note[lang]
             chunks = []
             failed = False
             oversized = False
@@ -341,15 +340,15 @@ class Engine:
                     if self._llm is llm:
                         self._llm_checked = 0
                 failed = True
-                yield "token", i18n.LLM_ERROR[lang].format(err=str(e)[:120])
+                notices.append(i18n.LLM_ERROR[lang].format(err=str(e)[:120]))
             if generation.get('incomplete'):
                 key = 'limit' if generation.get('finish_reason') == 'length' else 'interrupted'
-                yield 'token', i18n.INCOMPLETE_ANSWER[lang][key] + '\n\n'
+                notices.append(i18n.INCOMPLETE_ANSWER[lang][key])
             if oversized:
                 generation.update(incomplete=True, finish_reason='validation_limit',
                                   validation={'status':'blocked', 'issues':['answer_size_limit'], 'claim_support':'not_verified'})
                 mode, reason = 'search', 'answer_validation_failed'
-                yield 'token', i18n.ANSWER_WITHHELD[lang]
+                notices.append(i18n.ANSWER_WITHHELD[lang])
                 need_fallback = True
             elif failed or generation.get('incomplete') or not ''.join(chunks).strip():
                 generation['validation'] = {'status':'not_run', 'issues':['generation_incomplete'],
@@ -361,10 +360,12 @@ class Engine:
                 generation['validation'] = validation
                 if validation['status'] == 'blocked':
                     mode, reason = 'search', 'answer_validation_failed'
-                    yield 'token', i18n.ANSWER_WITHHELD[lang]
+                    notices.append(i18n.ANSWER_WITHHELD[lang])
                     need_fallback = True
                 else:
                     yield 'token', rendered
+                    note = i18n.SOURCES_SUPPLIED_NOTE if sources_supplied else i18n.UNGROUNDED_NOTE
+                    notices.append(note[lang])
         elif use_llm:
             need_fallback = True
         elif not blocked and not reviewed_omitted:
@@ -380,6 +381,8 @@ class Engine:
                 yield 'token', help_text
             elif reason in ('model_unavailable', 'generation_failed'):
                 yield 'token', self.extractive_answer(lang, sources, model_unavailable=model_unavailable)
+        if notices:
+            yield 'token', '\n\n' + '\n\n'.join(note.strip() for note in notices)
         if self.is_medical(question):
             yield "token", i18n.MEDICAL_FOOTER[lang]
         yield "done", {"mode": mode, "seconds": round(time.time() - t0, 1),
