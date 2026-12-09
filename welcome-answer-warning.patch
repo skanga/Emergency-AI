@@ -1,0 +1,38 @@
+--- a/web/app.js
++++ b/web/app.js
+@@ -7,6 +7,7 @@
+       title: "Emergency AI", subtitle: "Conhecimento e assistência offline quando os serviços ficam indisponíveis.", ask: "Perguntar à IA", filter: "Buscar nos guias…", filterLabel: "Buscar nos guias", questionLabel: "Sua pergunta",
+       index: "Índice", foot: "Imprima os guias críticos: papel não precisa de energia.", emerg: "Emergência?",
+       emergTxt: "Se houver telefone: SAMU 192 · Bombeiros 193 · Europa 112 · EUA 911",
++      emergTxt2: "AVISO: As respostas não são garantidas. Use por sua conta e risco",
+       hello: "Como posso ajudar?",
+       modelLabel: "Modelo de IA", modelProgress: "Carregando modelo", modelLoadingShort: "Carregando…", modelQueuedShort: "Troca na fila…",
+       modelNote: "Aplica-se a todos os navegadores conectados a este servidor. Apenas um modelo fica carregado por vez.",
+@@ -88,6 +89,7 @@
+       title: "Emergency AI", subtitle: "Conocimiento y asistencia sin internet cuando los servicios dejan de funcionar.", ask: "Preguntar a la IA", filter: "Buscar en las guías…", filterLabel: "Buscar en las guías", questionLabel: "Tu pregunta",
+       index: "Índice", foot: "Imprime las guías críticas: el papel no necesita energía.", emerg: "¿Emergencia?",
+       emergTxt: "Si hay teléfono: 112 Europa · 911 gran parte de América · Brasil 192/193",
++      emergTxt2: "ADVERTENCIA: Las respuestas no están garantizadas. Úsalo bajo tu propia responsabilidad",
+       hello: "¿Cómo puedo ayudar?",
+       modelLabel: "Modelo de IA", modelProgress: "Cargando modelo", modelLoadingShort: "Cargando…", modelQueuedShort: "Cambio en espera…",
+       modelNote: "Se aplica a todos los navegadores conectados a este servidor. Solo se carga un modelo a la vez.",
+--- a/web/index.html
++++ b/web/index.html
+@@ -70,6 +70,7 @@
+           <div class="sos">
+             <b data-i18n="emerg">Emergency?</b>
+             <span data-i18n="emergTxt">If phones work: US/Canada 911 · Europe 112 · UK 999 · Brazil 192/193</span>
++            <span class="sos-warning" data-i18n="emergTxt2">WARNING: Answers are not guaranteed. Use at your own risk</span>
+           </div>
+           <h1 data-i18n="hello">How can I help?</h1>
+           <p class="lead" data-i18n="helloTxt">Offline knowledge and assistance when services go down. Answers cite the kit guides and offline libraries.</p>
+--- a/web/style.css
++++ b/web/style.css
+@@ -132,6 +132,7 @@
+ .lead { color: var(--muted); margin: 0 0 18px; }
+ .sos { display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 10px 14px; border-radius: 10px;
+   background: var(--danger-soft); color: var(--danger); font-size: 14px; }
++.sos-warning { flex-basis: 100%; }
+ .quick { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+ .quick button { text-align: left; padding: 12px 14px; border: 1px solid var(--line); background: var(--panel);
+   border-radius: 10px; font-size: 14.5px; box-shadow: var(--shadow); }

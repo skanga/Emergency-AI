@@ -1,0 +1,27 @@
+diff --git a/web/app.js b/web/app.js
+index 05e986c..c651727 100644
+--- a/web/app.js
++++ b/web/app.js
+@@ -549,15 +549,19 @@
+     renderLibraries();
+   }
+ 
++  function tocTitle(title) {
++    return title.replace(/^([^:—]+?)\s+—\s+/, "$1: ");
++  }
++
+   async function loadGuides() {
+     guides = await api("/api/guides?lang=" + lang);
+     const toc = $("#toc");
+     toc.innerHTML = "";
+     guides.forEach((g, idx) => {
+       const d = document.createElement("details");
+-      const num = g.extra ? "+" : String(idx).padStart(2, "0");
+-      d.innerHTML = `<summary data-guide="${esc(g.id)}"><span class="n">${num}</span><span>${esc(g.title)}</span></summary>` +
+-        g.sections.map((s) => `<a href="#" data-guide="${esc(g.id)}" data-anchor="${esc(s.anchor)}">${esc(s.title)}</a>`).join("");
++      const num = String(idx).padStart(2, "0");
++      d.innerHTML = `<summary data-guide="${esc(g.id)}"><span class="n">${num}:</span> <span>${esc(tocTitle(g.title))}</span></summary>` +
++        g.sections.map((s) => `<a href="#" data-guide="${esc(g.id)}" data-anchor="${esc(s.anchor)}">${esc(tocTitle(s.title))}</a>`).join("");
+       toc.appendChild(d);
+     });
+   }
