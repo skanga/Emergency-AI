@@ -57,7 +57,8 @@ class OpenAICompatible(GenerationClient):
         self.base_url = base_url.rstrip("/")
         self.root_url = self.base_url[:-3] if self.base_url.endswith('/v1') else self.base_url
         self.model = model
-        self.backend = backend
+        self.probe_llamacpp = backend in ('auto', 'llamacpp')
+        self.backend = 'openai' if backend == 'auto' else backend
         self.settings = {'llm_max_tokens': max_tokens, 'llm_temperature': temperature}
         self.settings.update(settings or {})
         self.server_context = None
@@ -99,20 +100,19 @@ class OpenAICompatible(GenerationClient):
         try:
             data = get_json(self.base_url + "/models", timeout=2)
             models = data.get("data") or data.get("models") or []
-            if models:
-                first = models[0]
-                self.model = first.get("id") or first.get("name") or self.model
-            if self.backend in ('auto', 'llamacpp'):
-                auto = self.backend == 'auto'
-                if auto:
-                    self.backend = 'openai'
+            if not isinstance(models, list) or not models:
+                return False
+            model = models[0].get("id") or models[0].get("name")
+            if not isinstance(model, str) or not model.strip():
+                return False
+            self.model = model
+            if self.probe_llamacpp:
                 try:
                     props = get_json(self.root_url + '/props', timeout=2)
                     context = props.get('default_generation_settings', {}).get('n_ctx')
                     if type(context) is int and context > 0:
                         self.server_context = context
-                        if auto:
-                            self.backend = 'llamacpp'
+                        self.backend = 'llamacpp'
                 except (OSError, ValueError, TypeError, AttributeError, HTTPException):
                     pass
             return True

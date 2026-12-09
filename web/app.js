@@ -506,7 +506,7 @@
       modelUnavailable = false;
       modelState = next;
       renderModels();
-      if ((activeChanged || oldPhase !== next.phase) && ["ready", "error"].includes(next.phase)) loadStatus();
+      if (!document.hidden && (activeChanged || oldPhase !== next.phase) && ["ready", "error"].includes(next.phase)) loadStatus();
     } catch (e) {
       if (request !== modelFetch) return;
       modelUnavailable = true;
@@ -536,9 +536,23 @@
     }
   }
 
-  async function pollModels() {
-    if (!modelRequest) await loadModels();
-    setTimeout(pollModels, modelSwitching() ? 1000 : 3000);
+  let modelPollTimer, statusPollTimer;
+  let pollGeneration = 0;
+  function updatePolling() {
+    const generation = ++pollGeneration;
+    clearTimeout(modelPollTimer);
+    clearInterval(statusPollTimer);
+    if (document.hidden) return;
+
+    async function pollModels() {
+      if (!modelRequest) await loadModels();
+      // A visibility change can retire this loop while the request is in flight.
+      if (generation === pollGeneration)
+        modelPollTimer = setTimeout(pollModels, modelSwitching() ? 1000 : 3000);
+    }
+    loadStatus();
+    pollModels();
+    statusPollTimer = setInterval(loadStatus, 20000);
   }
 
   async function loadStatus() {
@@ -1035,7 +1049,6 @@
       .sort((a, b) => b.id.length - a.id.length)[0];
     if (guide) openGuide(guide.id, h.slice(guide.id.length + 1));
   });
-  loadStatus();
-  pollModels();
-  setInterval(loadStatus, 20000);
+  document.addEventListener("visibilitychange", updatePolling);
+  updatePolling();
 })();
