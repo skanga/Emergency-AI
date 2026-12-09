@@ -190,6 +190,17 @@ class GenerationTests(unittest.TestCase):
         self.assertEqual(client.backend, 'openai')
         self.assertEqual(client.thinking_params(), {})
 
+    def test_auto_backend_recovers_after_props_warmup(self):
+        client = OpenAICompatible('http://localhost/v1', backend='auto')
+        models = {'data': [{'id': 'test.gguf'}]}
+        props = {'default_generation_settings': {'n_ctx': 4096}}
+        with patch('app.llm.get_json', side_effect=[models, OSError('loading'), models, props]):
+            self.assertTrue(client.available())
+            self.assertEqual(client.backend, 'openai')
+            self.assertTrue(client.available())
+            self.assertEqual(client.backend, 'llamacpp')
+            self.assertEqual(client.options()['context'], 4096)
+
     def test_invalid_profiles_are_rejected(self):
         from app.generation import generation_options
         for overrides in ({'max_tokens': -1}, {'context': True}, {'temperature': float('nan')},

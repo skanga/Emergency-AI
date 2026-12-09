@@ -141,6 +141,18 @@ class StartCommandTests(unittest.TestCase):
 
 
 class StartupReadinessTests(unittest.TestCase):
+    def test_launcher_checks_for_ready_model_on_occupied_port(self):
+        from app.launcher import Launcher
+        for response, ready in (({'status': 'ok'}, False), ({'data': []}, False),
+                                ({'data': [{'id': 'local-model'}]}, True)):
+            with self.subTest(response=response), patch('app.launcher.port_in_use', return_value=True), \
+                    patch('app.llm.get_json', return_value=response) as probe:
+                messages = []
+                launcher = Launcher({'llm_port': 8123}, say=messages.append)
+                self.assertEqual(launcher.start_llm(), ready)
+                probe.assert_called_once_with('http://127.0.0.1:8123/v1/models', timeout=2)
+                self.assertIn('already running' if ready else 'occupied', messages[0])
+
     def test_summary_names_the_running_model_using_catalog_title(self):
         engine = Mock()
         engine.llm.return_value = object()

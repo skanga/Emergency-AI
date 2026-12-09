@@ -14,6 +14,7 @@ import xml.etree.ElementTree as ET
 
 from .config import LOG_DIR, MODELS_DIR, RUNTIME_DIR, ZIM_DIR, exe, is_windows, load_json, platform_key, CONFIG_DIR
 from .net import get_json, get_text
+from .llm import OpenAICompatible
 
 _WSL_LIB_DIR = "/usr/lib/wsl/lib"
 _WSL_DRIVERS_DIR = "/usr/lib/wsl/drivers"
@@ -246,6 +247,9 @@ class Launcher:
     def start_llm(self, model_file=None):
         port = int(self.settings.get("llm_port", 8091))
         if port_in_use(port):
+            if not OpenAICompatible(f"http://127.0.0.1:{port}/v1").available():
+                self.say(f"  • Port {port} is occupied, but no ready AI model responded at /v1/models.")
+                return False
             self.say(f"  • AI engine is already running on port {port}.")
             return True
         binary, kind = find_llama_server()
